@@ -10,6 +10,7 @@ from pathlib import Path
 import tempfile
 
 DEFAULT_DIRECTORY = Path(__file__).resolve().parent / 'saves'
+LEGACY_DIRECTORY = DEFAULT_DIRECTORY.parent.parent / 'saves'
 SLOT_COUNT = 3
 
 
@@ -58,7 +59,10 @@ def validate_state(value):
 
 class SaveStore:
     def __init__(self, directory=None):
-        self.directory = Path(directory) if directory is not None else Path(os.environ.get('PICKAXE_SAVE_DIR', DEFAULT_DIRECTORY))
+        default_directory = DEFAULT_DIRECTORY
+        if not default_directory.exists() and LEGACY_DIRECTORY.is_dir():
+            default_directory = LEGACY_DIRECTORY
+        self.directory = Path(directory) if directory is not None else Path(os.environ.get('PICKAXE_SAVE_DIR', default_directory))
 
     def path(self, slot):
         if type(slot) is not int or not 1 <= slot <= SLOT_COUNT:
