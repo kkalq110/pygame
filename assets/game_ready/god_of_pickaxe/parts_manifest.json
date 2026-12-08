@@ -1,0 +1,121 @@
+{
+  "blend": "god_of_pickaxe_refined.blend",
+  "fps": 120,
+  "parts": [
+    {
+      "scene": "01_Uncharged_Prepare",
+      "start": 1,
+      "end": 144
+    },
+    {
+      "scene": "02_Uncharged_Slam",
+      "start": 145,
+      "end": 225
+    },
+    {
+      "scene": "03_Charged_Prepare",
+      "start": 401,
+      "end": 580
+    },
+    {
+      "scene": "04_Charged_Slam",
+      "start": 581,
+      "end": 681
+    }
+  ],
+  "motion_source": "C:\\Users\\kkalq\\Desktop\\pygame\\docs\\god_of_pickaxe_normal_rebuild_20261009\\revision_14\\normal_motion.glb",
+  "prepare_shared": true,
+  "impact_anchor": [
+    -3.229454517364502,
+    -0.15723085403442383,
+    0.02500000037252903
+  ],
+  "runtime": {
+    "charge_motion": "common_charge_motion.glb",
+    "slam_motion": "common_slam_motion.glb",
+    "shared_prepare_effect": "prepare_effect.glb",
+    "shared_prepare_timeline": "prepare_effect_timeline.json",
+    "release_condition": "fully_charged boolean",
+    "impact_by_condition": {
+      "false": "uncharged_impact",
+      "true": "charged_impact"
+    },
+    "effect_origin": "independent: place impact at weapon-tip XY projected to floor; prepare follows hand/weapon attachment supplied by game",
+    "helper": "god_of_pickaxe_runtime.py",
+    "timing_helper": "god_of_pickaxe_timing.py",
+    "prepare_envelope": "prepare_sample(elapsed, timing); sample clock and group shrink factor",
+    "body_sample": "motion_time(elapsed, timing); common canonical Actor, distinct reference clocks"
+  },
+  "geometry": "42 straight volumetric uncharged spikes; nonoscillating charged strike spikes; 8 physical ascending black belts; 40 extra outer ring teeth.",
+  "reference_frames": [
+    52,
+    79
+  ],
+  "frame_hold": 1,
+  "reference_to_native": {
+    "uncharged": "145 + 4*(source_frame-75), start source39/native1",
+    "charged": "581 + 4*(source_frame-52), start source7/native401"
+  },
+  "mesh_count": 272,
+  "vertices": 73018,
+  "camera_projection_textures": 0,
+  "motion": {
+    "time_step": 0.008333333333333333,
+    "shell_deformation": "native Geometry Nodes / identical runtime vertex equation on exported basis",
+    "straight_columns": 9,
+    "ground_teeth": 25,
+    "ground_collar_teeth": 67,
+    "lift_shards": 28,
+    "shell_peel_begin_reference": 65.2,
+    "shell_lift_begin_reference": 66.3,
+    "shell_end_reference": 72.3,
+    "all_effect_end_reference": 77,
+    "floor_min_z": 0.025,
+    "ascending_surface_bands": 8,
+    "outer_ring_teeth": 40,
+    "peak_oscillation": false,
+    "shell_flow_clock": "held after full burst until .47s post-impact; resumes with deliberate peel/lift",
+    "surface_band_schedule": {
+      "birth": ".17 + .022*i seconds after impact",
+      "lifetime": 0.175,
+      "last_end": 0.499,
+      "reason": "All 8 complete northward/world-Z ascent before sphere contraction; no downward reversal."
+    }
+  },
+  "timing": {
+    "uncharged": {
+      "reference_start": 39,
+      "reference_rise": 54,
+      "reference_prepare_end": 66,
+      "reference_impact": 75,
+      "reference_end": 95,
+      "rise": 0.5,
+      "prepare_fade_start": 0.8333333333333334,
+      "prepare_end": 0.9,
+      "impact": 1.2,
+      "effect_duration": 0.6666666666666666,
+      "duration": 1.8666666666666667,
+      "native_offset": 0
+    },
+    "charged": {
+      "reference_start": 7,
+      "reference_rise": 23,
+      "reference_prepare_end": 39,
+      "reference_impact": 52,
+      "reference_end": 77,
+      "rise": 0.5333333333333333,
+      "prepare_fade_start": 0.9666666666666667,
+      "prepare_end": 1.0666666666666667,
+      "impact": 1.5,
+      "effect_duration": 0.8333333333333334,
+      "duration": 2.3333333333333335,
+      "native_offset": 400
+    }
+  },
+  "motion_source_preserved": true,
+  "source_impact_time": 1.0333333333333334,
+  "impact_time_by_variant": {
+    "uncharged": 1.2,
+    "charged": 1.5
+  }
+}

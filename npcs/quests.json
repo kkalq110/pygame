@@ -1,0 +1,1186 @@
+{
+ "schema_version": 1,
+ "owner": "claude",
+ "updated": "2026-11-27",
+ "note": "Original AS2 quest flow (SQ1/SQ2). Texts, counters and gold are verbatim from the SWF scripts. Order, start requirements and the accept prompt are data so they can be tuned later. 'adjustable' marks values that are design choices, not original facts.",
+ "flags": {
+  "MQ": {
+   "initial": 0,
+   "source": "swf_code: _global.MQ main-quest stage. 0 new game, 1 좀비회상, 2 zombie hint, 3 muscle man, 5 pub rumour (no MQ 4 in the original), 6 house wife, 7 chapel priest, 8 dying man, 9 key, 10 cult boss defeated (good-ending condition MQ >= 10), 11 cult leader confession, 12 ambush at the exit, 13 last words. See audit/p8_MQ_FLOW.md"
+  },
+  "던전": {
+   "initial": 1,
+   "source": "swf_code: _global.던전 boss-clear stage: 2 fy4 big flower, 3 gs4 big flower, 4 sn4 boss, 5 gi4 seokcheonhong, 6 arrival in the walled city, 7 wt5 moray, 8 mi5 mine boss, 9 br2 boss (audit/p8_CITY_SQ_FLOW.md 0). Raised by events, never lowered."
+  },
+  "상자1": {
+   "initial": 0,
+   "source": "swf_code: _global.상자1 = true when treasure chest 1 is opened"
+  },
+  "상자2": {
+   "initial": 0,
+   "source": "swf_code: _global.상자2 = true when treasure chest 2 is opened"
+  },
+  "상자3": {
+   "initial": 0,
+   "source": "swf_code: _global.상자3 = true when treasure chest 3 is opened"
+  },
+  "상자4": {
+   "initial": 0,
+   "source": "swf_code: _global.상자4 = true when treasure chest 4 is opened"
+  },
+  "상자5": {
+   "initial": 0,
+   "source": "swf_code: _global.상자5 = true when treasure chest 5 is opened"
+  },
+  "상자6": {
+   "initial": 0,
+   "source": "swf_code: _global.상자6 = true when treasure chest 6 is opened"
+  },
+  "상자7": {
+   "initial": 0,
+   "source": "swf_code: _global.상자7 = true when treasure chest 7 is opened"
+  },
+  "상자8": {
+   "initial": 0,
+   "source": "swf_code: _global.상자8 = true when treasure chest 8 is opened"
+  },
+  "좀비보물": {
+   "initial": 0,
+   "source": "swf_code: _global.좀비보물 = true after paying the hunched zombie 300 gold"
+  },
+  "좀비뒤짐": {
+   "initial": 0,
+   "source": "swf_code: _global.좀비뒤짐 = true when the hunched zombie dies after 좀비보물 (frame_130/PlaceObject2_2334_12); it is not placed again"
+  },
+  "보물넘기기": {
+   "initial": 0,
+   "source": "swf_code: clip-local 보물넘기기 = true after the zombie's 2nd line (reset on map load in the original; kept as a flag here - adjustable)"
+  },
+  "비밀통로": {
+   "initial": 0,
+   "source": "swf_code: _global.비밀통로 = true when the chapel wall (DefineSprite_2985, hp 100) is broken; it stays open"
+  },
+  "감시자처치": {
+   "initial": 0,
+   "source": "project flag for the original load check `_root.gmm.hp <= 0` in 감금실 (frame_350/PlaceObject2_2348_134); set by defeated:cult_warden while MQ == 7"
+  },
+  "남편구출": {
+   "initial": 0,
+   "source": "swf_code: _global.남편구출 = true when the dying man is checked at MQ >= 9 (frame_350/PlaceObject2_2348_134)"
+  },
+  "남편구출확인": {
+   "initial": 0,
+   "source": "swf_code: _global.남편구출확인 = true when the house wife hears it (frame_285/PlaceObject2_2348_146)"
+  },
+  "SQ4": {
+   "initial": 0,
+   "source": "swf_code: _global.SQ4 (0 none, 2 introducing, 3 rewarded) frame_275/PlaceObject2_2348_146"
+  },
+  "SQ6": {
+   "initial": 0,
+   "source": "swf_code: _global.SQ6 (0 none, 2 at the mine, 3 rewarded) frame_270/PlaceObject2_2348_22, frame_485/PlaceObject2_2348_134"
+  },
+  "여자소개": {
+   "initial": 0,
+   "source": "swf_code: _global.여자소개 count of the nine women talked to while SQ4 == 2"
+  },
+  "우주선출입": {
+   "initial": 0,
+   "source": "swf_code: _global.우주선출입 set by the imaginative woman in 호프 (frame_305/PlaceObject2_2348_171); shows SQ4"
+  },
+  "우주선클리어": {
+   "initial": 0,
+   "source": "swf_code: _global.우주선클리어 set when the UFO boss dies (frame_460/PlaceObject2_3663_13); root/p7 later"
+  },
+  "광산보스처치": {
+   "initial": 0,
+   "source": "project flag for the live check `_root.boss.hp <= 0` in mi5 (per visit, reset on entry)"
+  },
+  "일꾼쓰러짐": {
+   "initial": 0,
+   "source": "project flag for `_root.gnm.hp <= 0` in mi5 (per visit, reset on entry)"
+  }
+ },
+ "region_flags": {
+  "zombie_flashback": {
+   "MQ": 1
+  },
+  "_note": "adjustable: on_region_enter(canonical_id) raises flags to at least these values (original: 좀비회상 sets MQ 0 -> 1); city: 던전 >= 6 on arrival (frame_250 DoAction)",
+  "city": {
+   "던전": 6
+  }
+ },
+ "accept_prompt": {
+  "enabled": false,
+  "adjustable": true,
+  "note": "B-4 (총괄 결정 2026-11-29): original behaviour - talking (E) accepts at once and writes the log lines. Set enabled=true to show the 수락/닫기 window again.",
+  "accept_label": "수락",
+  "close_label": "닫기"
+ },
+ "quests": [
+  {
+   "id": "SQ1",
+   "title": "판초맨의 꽃 심부름",
+   "giver": "poncho_man",
+   "order": 1,
+   "adjustable_order": true,
+   "source": "scripts/frame_135/PlaceObject2_2348_134 (enterFrame + load)",
+   "after_all_bubble": "이제 부탁할 일은 없어",
+   "stages": [
+    {
+     "id": "jump_flowers",
+     "requires": [],
+     "requires_note": "SQ1 == 0",
+     "offer_text": "판초 남자 :\n처음 보는 얼굴이네. 마을 밖은 함부로 나가지 않는 게 좋아.\n..그래도 나간다면, 오는 길에 들판의 뛰는 꽃 네 송이만 꺾어다 줄래?",
+     "log_lines": [
+      "판초 남자 :",
+      "들판의 뛰는 꽃 4송이 꺾어 오기"
+     ],
+     "counter": {
+      "name": "꽃",
+      "need": 4,
+      "event": "enemy_defeated",
+      "species": [
+       "flower_hopper"
+      ],
+      "source_labels": [
+       "fy1"
+      ],
+      "source_labels_note": "swf_code: only the fy1 (root frame 165) flower clips add _global.꽃; kills without a room label do not count (B-3)",
+      "progress_text": "'뛰는 꽃' {n}/4"
+     },
+     "accepted_bubble": "밖은 조심하고",
+     "progress_bubble": "급한 일은 아니야",
+     "reward_gold": 250,
+     "reward_text": "판초 남자에게 250 gold를 받았다.",
+     "reward_log": "250 gold",
+     "reward_bubble": "진짜 해 왔네.\n고마워",
+     "between_bubble": "꽃은 잘 받았어"
+    },
+    {
+     "id": "big_flowers",
+     "requires": [
+      {
+       "flag": "던전",
+       "op": ">=",
+       "value": 1
+      }
+     ],
+     "requires_note": "SQ1 == 3 && 던전 >= 1",
+     "offer_text": "판초 남자 :\n밖에 괴물이 많다는 건 이제 알겠지?\n그래도 또 나간다면 커다란 꽃 두 송이만 구해다 줘.",
+     "log_lines": [
+      "판초 남자 :",
+      "커다란 꽃 2송이 구해 오기"
+     ],
+     "counter": {
+      "name": "거대꽃",
+      "need": 2,
+      "event": "enemy_defeated",
+      "species": [
+       "big_flower",
+       "spore_flower"
+      ],
+      "source_labels": [
+       "fy4",
+       "gs4"
+      ],
+      "source_labels_note": "swf_code: fy4 bossflower, gs4 bossflower and gs4 bossfl2 add _global.거대꽃 (SQ1 == 5); kills without a room label do not count (B-3)",
+      "progress_text": "'커다란 꽃' {n}/2"
+     },
+     "accepted_bubble": "이번엔 큰 걸로",
+     "progress_bubble": "큰 꽃은 아직이야?",
+     "reward_gold": 400,
+     "reward_text": "판초 남자에게 400 gold를 받았다.",
+     "reward_log": "400 gold",
+     "reward_bubble": "또 해냈네.\n고마워"
+    }
+   ],
+   "text_status": "project_text (D-1, 2026-11-29)"
+  },
+  {
+   "id": "SQ2",
+   "title": "근육맨의 토끼",
+   "giver": "muscle_man",
+   "order": 2,
+   "adjustable_order": true,
+   "source": "scripts/frame_135/PlaceObject2_2348_139 (enterFrame + load)",
+   "after_all_bubble": "또 신세 졌네!\n받아 둬",
+   "stages": [
+    {
+     "id": "vorpal_rabbit",
+     "requires": [
+      {
+       "flag": "MQ",
+       "op": ">=",
+       "value": 3
+      }
+     ],
+     "requires_note": "SQ2 == 0 && MQ >= 3 (adjustable: the main quest is not implemented, root may set MQ)",
+     "offer_text": "근육 남자 :\n이 근처에 사나운 토끼가 산다던데 통 안 보이네.\n찾으면 잡아다 줘. 사례할게.",
+     "log_lines": [
+      "근육 남자 :",
+      "사나운 토끼 1마리 잡아 오기"
+     ],
+     "counter": {
+      "name": "토끼잡이",
+      "need": 1,
+      "event": "enemy_defeated_or_item",
+      "species": [
+       "vorpal_rabbit"
+      ],
+      "items": [
+       "vorpal_rabbit"
+      ],
+      "source_labels": null,
+      "blocked_note": "보팔래빗 (monti, character 2588, gs1/sn2, hp 350 + random(31)) is not an implemented monster yet",
+      "progress_text": "'사나운 토끼' {n}/1"
+     },
+     "accepted_bubble": "토끼 봤어?",
+     "progress_bubble": "깊은 숲이나\n동굴 쪽에 산대",
+     "reward_gold": 420,
+     "reward_text": "근육 남자에게 420 gold를 받았다.",
+     "reward_log": "420 gold",
+     "reward_bubble": "이 녀석이구나!\n잘 키울게",
+     "between_bubble": "어? 토끼가\n어디 갔지"
+    },
+    {
+     "id": "hawk_seokcheonhong",
+     "requires": [
+      {
+       "flag": "던전",
+       "op": ">=",
+       "value": 4
+      }
+     ],
+     "requires_note": "SQ2 == 3 && 던전 >= 4 (adjustable: 던전 progression is not implemented)",
+     "offer_text": "근육 남자 :\n토끼가 배를 곯는 것 같아. 협곡에 산다는 큰 매 정도면 실컷 먹일 수 있을 텐데..",
+     "log_lines": [
+      "근육 남자 :",
+      "협곡의 매 1마리 잡아 오기"
+     ],
+     "counter": {
+      "name": "석천홍",
+      "need": 1,
+      "event": "enemy_defeated_or_item",
+      "species": [
+       "seokcheonhong"
+      ],
+      "items": [
+       "seokcheonhong"
+      ],
+      "source_labels": null,
+      "blocked_note": "석천홍 (mhe, character 2836, gi4 boss) is not an implemented monster yet",
+      "progress_text": "'협곡의 매' {n}/1"
+     },
+     "accepted_bubble": "협곡의 큰 매야",
+     "progress_bubble": "날개가 아주\n크다더라",
+     "reward_gold": 1200,
+     "reward_text": "근육 남자에게 1200 gold를 받았다.",
+     "reward_log": "1200 gold",
+     "reward_bubble": "또 신세 졌네!\n받아 둬"
+    }
+   ],
+   "text_status": "project_text (D-1, 2026-11-29)"
+  },
+  {
+   "id": "SQ3",
+   "title": "호프 주방 재료",
+   "giver": "bartender",
+   "order": 3,
+   "text_status": "project_text (흐름·수치는 원작, 문구는 프로젝트 고유)",
+   "source": "scripts/frame_305/PlaceObject2_2348_146 (load + enterFrame)",
+   "after_all_bubble": "덕분에 장사가 다시 돌아가요.",
+   "stages": [
+    {
+     "id": "lake_seafood",
+     "requires": [],
+     "requires_note": "SQ3 == 0 (no other condition)",
+     "offer_text": "바텐더 :\n주방에 재료를 대던 일꾼이 그만뒀어요.\n도시 앞 호수에서 해산물을 모아 와 주시면 넉넉히 사례하겠습니다.",
+     "log_lines": [
+      "바텐더 :",
+      "호수에서 해산물 50개를 모아 오기"
+     ],
+     "counter": {
+      "name": "해산물",
+      "need": 50,
+      "event": "enemy_defeated",
+      "species": [
+       "lake_fishman",
+       "lake_mermaid",
+       "lake_ammonite",
+       "lake_mermaid_queen"
+      ],
+      "amounts": {
+       "lake_fishman": 2,
+       "lake_mermaid": 2,
+       "lake_ammonite": 4,
+       "lake_mermaid_queen": 6
+      },
+      "source_labels": [
+       "wt2",
+       "wt3",
+       "wt4"
+      ],
+      "source_labels_note": "swf_code: wt2-wt4 lake monsters add _global.해산물 while SQ3 == 2: fishman 3388 +2, mermaid 3425 +2, ammonite 3447 +4, 3459 (wt4, 1/3 spawn) +6. Species ids are provisional until p7 implements the lake monsters.",
+      "progress_text": "'해산물' {n}/50"
+     },
+     "accepted_bubble": "호수 쪽 해산물이면\n뭐든 좋아요",
+     "progress_bubble": "해산물은\n아직인가요?",
+     "reward_gold": 5100,
+     "reward_text": "바텐더에게서 5100 gold를 받았습니다.",
+     "reward_log": "5100 gold",
+     "reward_bubble": "이걸로 오늘\n장사는 하겠네요",
+     "between_bubble": "손님들이 재료를\n물어보시던데요.."
+    },
+    {
+     "id": "dog_remedy",
+     "requires": [],
+     "requires_note": "SQ3 == 3, offered again after re-entry (load)",
+     "offer_text": "바텐더 :\n그 해산물을 먹은 손님들이 모두 배탈이 났어요!\n들개가 떨어뜨린다는 특효약을 세 개만 구해 주세요.",
+     "log_lines": [
+      "바텐더 :",
+      "들개에게서 특효약 3개를 얻어 오기"
+     ],
+     "counter": {
+      "name": "개똥",
+      "need": 3,
+      "event": "enemy_defeated",
+      "species": [
+       "quadruped_wolf",
+       "lake_jump_dog"
+      ],
+      "chance": 0.2,
+      "source_labels": [
+       "fy3",
+       "gs1",
+       "gs2",
+       "wt1"
+      ],
+      "source_labels_note": "swf_code: dog kills while SQ3 == 5 add _global.개똥 only when luck = random(5)+1 == 1 (fy3, gs1, gs2 dogs 2544 and wt1 3377)",
+      "progress_text": "'특효약' {n}/3",
+      "species_note": "wt1 dogs are character 3377 -> species id lake_jump_dog (p7, 2026-11-29); same 1/5 drop chance."
+     },
+     "accepted_bubble": "들개를 잡다 보면\n나올 거예요",
+     "progress_bubble": "배탈 난 손님이\n아직 많아요",
+     "reward_gold": 3000,
+     "reward_text": "바텐더에게서 3000 gold를 받았습니다.",
+     "reward_log": "3000 gold",
+     "reward_bubble": "고생하셨어요..\n사례는 여기"
+    }
+   ]
+  }
+ ],
+ "not_implemented": {
+  "MQ_treasure_chain": "Implemented as story_steps (MQ 1->2->3, zombie 300 gold trade). Still missing: 좀비회상 cutscene (root), MQ 3+ main story beyond these talks, the treasure items themselves.",
+  "blacksmith_armor": "화난 대장장이 (가위바위보 / 크리스탈거미 껍질) - NPC appearance not exported yet",
+  "bartender_food": "SQ3 implemented (B-7, 2026-11-29). Seafood stage waits for lake monster species (p7) and the city tavern bartender placement (root/p6).",
+  "scientist_cannon": "과학자 대포 부품/화약 - NPC appearance not exported yet",
+  "depressed_man_women": "우울한 남자 '여자 찾기' - depends on many hidden finds",
+  "village_lady_husband": "민가 아줌마 / 교회 - depends on church dungeon"
+ },
+ "item_flags": {
+  "treasure_chest_1": "상자1",
+  "treasure_chest_2": "상자2",
+  "treasure_chest_3": "상자3",
+  "treasure_chest_4": "상자4",
+  "treasure_chest_5": "상자5",
+  "treasure_chest_6": "상자6",
+  "treasure_chest_7": "상자7",
+  "treasure_chest_8": "상자8",
+  "_note": "on_item_acquired('treasure_chest_N') or the regions.json landmark id ('treasure_chestN') sets flag 상자N = 1",
+  "treasure_chest1": "상자1",
+  "treasure_chest2": "상자2",
+  "treasure_chest3": "상자3",
+  "treasure_chest4": "상자4",
+  "treasure_chest5": "상자5",
+  "treasure_chest6": "상자6",
+  "treasure_chest7": "상자7",
+  "treasure_chest8": "상자8"
+ },
+ "story_steps": [
+  {
+   "id": "mq_zombie_hint",
+   "npc": "hunched_zombie",
+   "order": 1,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "text": "굽은 좀비 :\n깜빡했는데.. 예전에 이 섬에서 어마어마한 보물을 본 적이 있어.\n한번 찾아보지 그래?",
+   "log_lines": [
+    "굽은 좀비 :",
+    "이 섬 어딘가에 대단한 보물이 있다고 한다"
+   ],
+   "set_flags": {
+    "MQ": 2
+   },
+   "source": "scripts/frame_130/PlaceObject2_2348_26 (MQ == 1 -> MQ = 2)"
+  },
+  {
+   "id": "mq_muscle_unknown",
+   "npc": "muscle_man",
+   "order": 2,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 2
+    }
+   ],
+   "text": "보물? 처음 듣는데.",
+   "bubble": "보물? 처음 듣는데.",
+   "set_flags": {
+    "MQ": 3
+   },
+   "source": "scripts/frame_135/PlaceObject2_2348_139 (MQ == 2 -> mf = 1, MQ = 3)"
+  },
+  {
+   "id": "mq_muscle_rumor",
+   "npc": "muscle_man",
+   "order": 3,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 3
+    },
+    {
+     "quest": "SQ2",
+     "status": "between"
+    }
+   ],
+   "text": "근육 남자 :\n보물이라.. 숲 깊숙한 곳 큰 나무 안에 뭔가 숨겨져 있다는 얘기는 들었어.\n그냥 소문이야.",
+   "repeatable": true,
+   "source": "scripts/frame_135/PlaceObject2_2348_139 (SQ2 == 3 && mf == 0 && MQ == 3)"
+  },
+  {
+   "id": "mq_zombie_offer",
+   "npc": "hunched_zombie",
+   "order": 4,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "flag": "좀비보물",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "any_flag": [
+      "상자1",
+      "상자2",
+      "상자3",
+      "상자4",
+      "상자5",
+      "상자6",
+      "상자8"
+     ],
+     "op": "==",
+     "value": 1
+    },
+    {
+     "flag": "보물넘기기",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "굽은 좀비 :\n내가 본 건 그게 아니야. 훨씬 크고 번쩍번쩍했지.\n그걸 나한테 주면 더 알려 줄 수도 있어. 줄 거면 다시 말 걸어.",
+   "log_lines": [
+    "굽은 좀비 :",
+    "보물을 넘기면 힌트를 더 준다고 한다"
+   ],
+   "bubble": "그건 아니야",
+   "set_flags": {
+    "보물넘기기": 1
+   },
+   "source": "scripts/frame_130/PlaceObject2_2348_26 (load: MQ >= 2 && !좀비보물 && 상자1..6/8 -> '완료'; talk on frame 1)"
+  },
+  {
+   "id": "mq_zombie_pay",
+   "npc": "hunched_zombie",
+   "order": 5,
+   "when": [
+    {
+     "flag": "좀비보물",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "flag": "보물넘기기",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "cost_gold": 300,
+   "insufficient_text": "(300 gold가 필요하다)",
+   "text": "굽은 좀비 :\n히히, 고마워! 잘 쓸게. 보물은 높은 곳에 있어.\n그 이상은 나도 몰라.",
+   "log_lines": [
+    "300 gold를 건넸다"
+   ],
+   "bubble": "히히 고마워!",
+   "set_flags": {
+    "좀비보물": 1
+   },
+   "source": "scripts/frame_130/PlaceObject2_2348_26 (money >= 300 -> money -= 300, 좀비보물 = true)"
+  },
+  {
+   "id": "mq_zombie_waiting",
+   "npc": "hunched_zombie",
+   "order": 6,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "flag": "좀비보물",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "여러 색으로\n빛나고 있었지..",
+   "bubble": "여러 색으로\n빛나고 있었지..",
+   "repeatable": true,
+   "source": "scripts/frame_130/PlaceObject2_2348_26 ('진행' frame: mf = 2)"
+  },
+  {
+   "id": "mq_pub_rumour",
+   "npc": "pub_drunk",
+   "order": 10,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "flag": "MQ",
+     "op": "<=",
+     "value": 4
+    }
+   ],
+   "text": "취한 손님 :\n요즘 교회 예배에 간 사람들이 하나둘 돌아오질 않아.\n저 아래 민가 아주머니네 바깥양반도 그렇다던데..",
+   "log_lines": [
+    "취한 손님 :",
+    "교회에 간 사람들이 돌아오지 않는다고 한다. 민가의 아주머니를 찾아가 보자"
+   ],
+   "set_flags": {
+    "MQ": 5
+   },
+   "source": "scripts/frame_305/PlaceObject2_2348_156 (MQ >= 2 && MQ < 5 -> MQ = 5)"
+  },
+  {
+   "id": "mq_wife_request",
+   "npc": "house_wife",
+   "order": 11,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 5
+    }
+   ],
+   "text": "민가 아주머니 :\n그이가 예배 보러 교회에 간 지 벌써 사흘이에요.\n말도 없이 집을 비울 사람이 아닌데.. 그 교회, 뭔가 이상해요.",
+   "log_lines": [
+    "민가 아주머니 :",
+    "남편이 교회에 간 뒤 돌아오지 않는다. 교회를 살펴보자"
+   ],
+   "set_flags": {
+    "MQ": 6
+   },
+   "source": "scripts/frame_285/PlaceObject2_2348_146 (frame 20 -> MQ = 6)"
+  },
+  {
+   "id": "mq_wife_told",
+   "npc": "house_wife",
+   "order": 12,
+   "when": [
+    {
+     "flag": "남편구출",
+     "op": "==",
+     "value": 1
+    },
+    {
+     "flag": "남편구출확인",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "민가 아주머니 :\n...그랬군요.\n그래도 알려 줘서 고마워요.",
+   "set_flags": {
+    "남편구출확인": 1
+   },
+   "source": "scripts/frame_285/PlaceObject2_2348_146 (frame 1 -> 남편구출확인 = true)"
+  },
+  {
+   "id": "mq_wife_waiting",
+   "npc": "house_wife",
+   "order": 13,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 6
+    },
+    {
+     "flag": "남편구출",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "민가 아주머니 :\n아직 아무 소식도 없나요..?",
+   "bubble": "아직 소식이 없나요..?",
+   "repeatable": true,
+   "source": "scripts/frame_285/PlaceObject2_2348_146 (진행 frame 10)"
+  },
+  {
+   "id": "mq_priest_refuse",
+   "npc": "chapel_priest",
+   "order": 14,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 6
+    }
+   ],
+   "text": "문지기 신부 :\n이 안쪽은 아무나 들어갈 수 없습니다.\n누굴 찾으시는지 몰라도 여기엔 없을 겁니다.",
+   "log_lines": [
+    "문지기 신부가 길을 막았다",
+    "교회 안 어딘가에 다른 길이 있을지도 모른다"
+   ],
+   "set_flags": {
+    "MQ": 7
+   },
+   "source": "scripts/frame_300/PlaceObject2_2348_146 (frame 20 -> MQ = 7)"
+  },
+  {
+   "id": "mq_priest_idle",
+   "npc": "chapel_priest",
+   "order": 15,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 7
+    }
+   ],
+   "text": "지금은 예배 시간이 아닙니다.",
+   "bubble": "지금은 예배 시간이 아닙니다.",
+   "repeatable": true,
+   "source": "scripts/frame_300/PlaceObject2_2348_146 (mf 4)"
+  },
+  {
+   "id": "mq_dying_warning",
+   "npc": "dying_man",
+   "order": 16,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 7
+    },
+    {
+     "flag": "감시자처치",
+     "op": "==",
+     "value": 1
+    }
+   ],
+   "text": "쓰러진 남자 :\n당신.. 누군지 몰라도 잘 들어요..\n교주는 이제 사람이 아니오. 그자는 악마의 편에 섰소..",
+   "log_lines": [
+    "쓰러진 남자 :",
+    "교주가 악마를 돕고 있다고 한다"
+   ],
+   "set_flags": {
+    "MQ": 8
+   },
+   "source": "scripts/frame_350/PlaceObject2_2348_134 (frame 20 -> MQ = 8)"
+  },
+  {
+   "id": "mq_dying_key",
+   "npc": "dying_man",
+   "order": 17,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 8
+    }
+   ],
+   "text": "남자의 손에서 열쇠를 건네받았다.",
+   "log_lines": [
+    "열쇠를 손에 넣었다"
+   ],
+   "set_flags": {
+    "MQ": 9
+   },
+   "source": "scripts/frame_350/PlaceObject2_2348_134 (MQ == 8 -> 열쇠, MQ = 9)"
+  },
+  {
+   "id": "mq_dying_gone",
+   "npc": "dying_man",
+   "order": 18,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 9
+    }
+   ],
+   "text": "더는 아무 대답이 없다.",
+   "set_flags": {
+    "남편구출": 1
+   },
+   "repeatable": true,
+   "source": "scripts/frame_350/PlaceObject2_2348_134 (MQ >= 9 -> 남편구출 = true)"
+  },
+  {
+   "id": "mq_leader_confess",
+   "npc": "cult_leader",
+   "order": 19,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 10
+    }
+   ],
+   "text": "교주 :\n너를 만나기 훨씬 전부터 나는 그분을 섬겼다.\n그분은 내게 색을 주었고, 이 도시를 쥘 힘도 함께 주었지..",
+   "log_lines": [
+    "교주 :",
+    "교주는 마왕에게서 색과 권력을 받았다고 털어놓았다"
+   ],
+   "set_flags": {
+    "MQ": 11
+   },
+   "source": "scripts/frame_355/PlaceObject2_2348_134 (frame 20 -> MQ = 11)"
+  },
+  {
+   "id": "mq_leader_last",
+   "npc": "cult_leader",
+   "order": 20,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": "==",
+     "value": 12
+    }
+   ],
+   "text": "교주 :\n...끝까지 이 꼴이군.",
+   "set_flags": {
+    "MQ": 13
+   },
+   "source": "scripts/frame_355/PlaceObject2_2348_134 (MQ == 12 -> MQ = 13)"
+  },
+  {
+   "id": "mq_leader_dead",
+   "npc": "cult_leader",
+   "order": 21,
+   "when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 13
+    }
+   ],
+   "text": "더는 숨소리가 들리지 않는다.",
+   "repeatable": true,
+   "source": "scripts/frame_355/PlaceObject2_2348_134 (MQ == 13)"
+  },
+  {
+   "id": "sq6_offer",
+   "npc": "foreign_worker",
+   "order": 30,
+   "when": [
+    {
+     "flag": "SQ6",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "flag": "던전",
+     "op": ">=",
+     "value": 7
+    }
+   ],
+   "text": "일꾼 :\n이제 광산에 일하러 가야 하는데, 안쪽에 커다란 괴물이 버티고 있대.\n같이 가 주면 품삯은 나눠 줄게.",
+   "log_lines": [
+    "일꾼 :",
+    "광산 가장 안쪽까지 일꾼과 함께 가 괴물을 처치하자"
+   ],
+   "set_flags": {
+    "SQ6": 2
+   },
+   "source": "scripts/frame_270/PlaceObject2_2348_22 (SQ6 0 -> 1 -> 2, 던전 >= 7)"
+  },
+  {
+   "id": "sq6_reward",
+   "npc": "mine_worker",
+   "order": 31,
+   "when": [
+    {
+     "flag": "SQ6",
+     "op": "==",
+     "value": 2
+    },
+    {
+     "flag": "광산보스처치",
+     "op": "==",
+     "value": 1
+    },
+    {
+     "flag": "일꾼쓰러짐",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "일꾼 :\n해냈다! 이제 마음 놓고 일할 수 있겠어.\n약속한 몫이야.",
+   "reward_gold": 3500,
+   "reward_text": "일꾼에게서 {gold} gold를 받았다.",
+   "set_flags": {
+    "SQ6": 3
+   },
+   "source": "scripts/frame_485/PlaceObject2_2348_134 (boss.hp <= 0 && gnm.hp > 0 -> money += 3500, SQ6 = 3)"
+  },
+  {
+   "id": "sq6_mine_wait",
+   "npc": "mine_worker",
+   "order": 32,
+   "when": [
+    {
+     "flag": "SQ6",
+     "op": "==",
+     "value": 2
+    }
+   ],
+   "text": "저 괴물부터 어떻게 좀 해 줘!",
+   "bubble": "저 괴물부터 어떻게 좀 해 줘!",
+   "repeatable": true,
+   "source": "scripts/frame_485/PlaceObject2_2348_134 (waiting)"
+  },
+  {
+   "id": "sq6_done",
+   "npc": "foreign_worker",
+   "order": 33,
+   "when": [
+    {
+     "flag": "SQ6",
+     "op": ">=",
+     "value": 3
+    }
+   ],
+   "text": "덕분에 일자리가 생겼어.",
+   "bubble": "덕분에 일자리가 생겼어.",
+   "repeatable": true,
+   "source": "project text"
+  },
+  {
+   "id": "sq4_dreamer",
+   "npc": "pub_dreamer",
+   "order": 40,
+   "when": [
+    {
+     "flag": "우주선출입",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "flag": "우주선클리어",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "꿈 많은 손님 :\n며칠 전 호수 너머로 불덩이가 떨어지는 걸 봤어.\n별똥별이 아니라 커다란 배였다니까?",
+   "log_lines": [
+    "꿈 많은 손님 :",
+    "호수 너머에 무언가 떨어졌다고 한다"
+   ],
+   "set_flags": {
+    "우주선출입": 1
+   },
+   "source": "scripts/frame_305/PlaceObject2_2348_171 (우주선출입 = true)"
+  },
+  {
+   "id": "sq4_offer",
+   "npc": "gloomy_man",
+   "order": 41,
+   "when": [
+    {
+     "flag": "우주선출입",
+     "op": "==",
+     "value": 1
+    },
+    {
+     "flag": "SQ4",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "text": "시무룩한 남자 :\n혹시 아는 여자 있으면 나 좀 소개해 줄래?\n많이 데려올수록 사례는 두둑이 할게.",
+   "log_lines": [
+    "시무룩한 남자 :",
+    "도시의 여자들에게 남자를 소개하자. 많을수록 사례가 커진다"
+   ],
+   "set_flags": {
+    "SQ4": 2,
+    "여자소개": 0
+   },
+   "source": "scripts/frame_275/PlaceObject2_2348_146 (SQ4 0 -> 1 -> 2, 여자소개 = 0)"
+  },
+  {
+   "id": "sq4_report",
+   "npc": "gloomy_man",
+   "order": 42,
+   "when": [
+    {
+     "flag": "SQ4",
+     "op": "==",
+     "value": 2
+    },
+    {
+     "flag": "여자소개",
+     "op": ">=",
+     "value": 1
+    }
+   ],
+   "text": "시무룩한 남자 :\n벌써 이렇게나? 고마워, 이건 사례야.",
+   "reward_gold_table": {
+    "flag": "여자소개",
+    "values": [
+     200,
+     400,
+     800,
+     1600,
+     3200,
+     6400,
+     12800,
+     12800,
+     25600
+    ]
+   },
+   "reward_text": "시무룩한 남자에게서 {gold} gold를 받았다.",
+   "set_flags": {
+    "SQ4": 3
+   },
+   "source": "scripts/frame_275/PlaceObject2_2348_146 (gold = 200, doubled per extra woman, cap 12800; 9 -> 25600)"
+  },
+  {
+   "id": "sq4_wait",
+   "npc": "gloomy_man",
+   "order": 43,
+   "when": [
+    {
+     "flag": "SQ4",
+     "op": "==",
+     "value": 2
+    }
+   ],
+   "text": "아직 아무도 못 만났어?",
+   "bubble": "아직 아무도 못 만났어?",
+   "repeatable": true,
+   "source": "frame 275 진행"
+  },
+  {
+   "id": "sq4_done",
+   "npc": "gloomy_man",
+   "order": 44,
+   "when": [
+    {
+     "flag": "SQ4",
+     "op": ">=",
+     "value": 3
+    }
+   ],
+   "text": "요즘은 좀 덜 외로워.",
+   "bubble": "요즘은 좀 덜 외로워.",
+   "repeatable": true,
+   "source": "project text"
+  }
+ ],
+ "events": {
+  "_note": "F-1: controller.on_story_event(game, name) and on_enemy_defeated (name \"defeated:<species>\") apply the first rule whose conditions hold. Species ids are proposals for p7 (M4); root calls the wall/ambush events.",
+  "chapel_wall_broken": [
+   {
+    "when": [],
+    "set_flags": {
+     "비밀통로": 1
+    },
+    "source": "DefineSprite_2985/PlaceObject2_2983_10 (hp <= 0 -> 비밀통로 = true)"
+   }
+  ],
+  "defeated:cult_warden": [
+   {
+    "when": [
+     {
+      "flag": "MQ",
+      "op": "==",
+      "value": 7
+     }
+    ],
+    "set_flags": {
+     "감시자처치": 1
+    },
+    "source": "frame_350 load: MQ == 7 && gmm.hp <= 0 -> quest mark on the dying man"
+   }
+  ],
+  "defeated:cult_boss": [
+   {
+    "when": [
+     {
+      "flag": "MQ",
+      "op": "==",
+      "value": 9
+     }
+    ],
+    "set_flags": {
+     "MQ": 10
+    },
+    "log_lines": [
+     "교회 지하의 괴물을 쓰러뜨렸다"
+    ],
+    "source": "frame_355/PlaceObject2_3233_20 line 324 (die -> MQ = 10)"
+   }
+  ],
+  "cult_ambush_finished": [
+   {
+    "when": [
+     {
+      "flag": "MQ",
+      "op": "==",
+      "value": 11
+     }
+    ],
+    "set_flags": {
+     "MQ": 12
+    },
+    "source": "frame_355/PlaceObject2_3233_20 lines 429-450 (통수후 -> rdie, MQ = 12)"
+   }
+  ],
+  "defeated:big_flower@fy4": [
+   {
+    "when": [],
+    "raise_flags": {
+     "던전": 2
+    },
+    "source": "scripts/frame_180/PlaceObject2_2564_12 (던전 = 2)"
+   }
+  ],
+  "defeated:big_flower@gs4": [
+   {
+    "when": [],
+    "raise_flags": {
+     "던전": 3
+    },
+    "source": "scripts/frame_200/PlaceObject2_2625_22 (던전 = 3)"
+   }
+  ],
+  "defeated:seokcheonhong": [
+   {
+    "when": [],
+    "raise_flags": {
+     "던전": 5
+    },
+    "source": "scripts/frame_245/PlaceObject2_2836_12 (던전 = 5)"
+   }
+  ],
+  "defeated:lake_moray": [
+   {
+    "when": [],
+    "raise_flags": {
+     "던전": 7
+    },
+    "source": "DefineSprite_3521/PlaceObject2_3518_3 (던전 = 7); wt5 moray boss (species id confirmed by p7; 3499 gipo is only the bubble template)"
+   }
+  ],
+  "defeated:mine_boss": [
+   {
+    "when": [
+     {
+      "flag": "SQ6",
+      "op": "==",
+      "value": 2
+     }
+    ],
+    "set_flags": {
+     "광산보스처치": 1
+    },
+    "raise_flags": {
+     "던전": 8
+    },
+    "source": "scripts/frame_485/PlaceObject2_3775_9 (던전 = 8) + 2348_134 live boss check"
+   },
+   {
+    "when": [],
+    "raise_flags": {
+     "던전": 8
+    },
+    "source": "scripts/frame_485/PlaceObject2_3775_9 (던전 = 8)"
+   }
+  ],
+  "npc_down:mine_worker": [
+   {
+    "when": [
+     {
+      "flag": "SQ6",
+      "op": "==",
+      "value": 2
+     }
+    ],
+    "set_flags": {
+     "일꾼쓰러짐": 1
+    },
+    "log_lines": [
+     "일꾼이 쓰러졌다"
+    ],
+    "source": "scripts/frame_485/PlaceObject2_2948_33 (hp <= 0 -> die)"
+   }
+  ],
+  "_pending": "sn4 boss (던전 4) and br2 boss (던전 9) have no runtime species yet; add defeated:<species> when p7 defines them."
+ },
+ "MQ_city_chain": "F-1 (p8): MQ 3->13 story steps and events. Rooms (민가1, 교회지하입구, 교회지하, 감금실, 희윤이네), the breakable chapel wall, door conditions (front door MQ == 8, key door MQ == 9) and the exit ambush call belong to root; species cult_warden / cult_boss to p7; cutscenes to p6.",
+ "region_resets": {
+  "_note": "F-2: set on every entry (per-visit state). mi5 = root room id of the mine boss room (rename if root uses another id).",
+  "mi5": {
+   "광산보스처치": 0,
+   "일꾼쓰러짐": 0
+  }
+ },
+ "talk_effects": [
+  {
+   "id": "sq4_introductions",
+   "npcs": [
+    "skill_dealer",
+    "street_woman",
+    "inn_guest_woman",
+    "house_wife",
+    "cannon_house_woman",
+    "chapel_woman",
+    "pub_dreamer",
+    "pub_waitress",
+    "pub_woman"
+   ],
+   "when": [
+    {
+     "flag": "SQ4",
+     "op": "==",
+     "value": 2
+    }
+   ],
+   "once_prefix": "소개_",
+   "add_flags": {
+    "여자소개": 1
+   },
+   "count_flag": "여자소개",
+   "log_id": "SQ4",
+   "text": "소개해 줄 사람을 찾았다. ({n}/9)",
+   "source": "frames 150, 255, 280, 285, 290, 300, 305 (2348_171/176/181): SQ4 == 2 && not yet -> 여자소개 += 1. The original skips the house wife only while her MQ 5 quest frame shows (not modelled)."
+  }
+ ]
+}

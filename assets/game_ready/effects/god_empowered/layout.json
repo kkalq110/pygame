@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "sigil_stroke_scale": 1.22,
+  "condition": {"armor": "A06", "weapon": "W01", "fully_charged": true},
+  "field": {"radius": 3.2, "height": 5.2, "lifetime": 10.0, "fade_start": 9.35, "growth": 0.30, "straight_streams": 96, "stream_width": [0.007, 0.016], "stream_length": [1.1, 2.0], "stream_period": [0.18, 0.30], "view_distance": 22.0, "follows_player": true},
+  "impact": {
+    "angles_degrees_from_forward": [45, 135, 225, 315],
+    "waves": [
+      {"radius": 12.8, "height": 32.0, "width": 2.1, "marker_start": 0.0, "column_start": 0.18},
+      {"radius": 21.3, "height": 22.5, "width": 1.7, "marker_start": 0.20, "column_start": 0.46}
+    ],
+    "rise": 0.12, "column_lifetime": 1.25, "storm_radius": 26.5, "storm_lifetime": 2.12,
+    "storm_growth": 0.16, "storm_layers": 12, "storm_rotation": 430.0,
+    "inner_wisps": 12, "debris_count": 80, "view_distance": 122.0, "view_height": 12.0
+  },
+  "damage": "Runtime contact damage in god_skill_damage.py: core 1.5x/27 ticks, inner columns 15x, outer columns 10x, storm 0.5x/10 ticks, following field 0.33x every 0.33 seconds; existing God weapon modifier also applies",
+  "geometry": "slender 3D gravity needles, solid cylinders and thick swept storm bands converging to single-vertex tips; no camera-facing effect cards"
+}

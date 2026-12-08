@@ -1,0 +1,1708 @@
+{
+ "schema_version": 1,
+ "owner": "claude",
+ "updated": "2026-11-27",
+ "source": {
+  "swf_sha256": "a0c43cbfff419f8e49e2113aebc9bd055c24f2699e1ddb841bf1bc5cff5afaae",
+  "scripts": "FFDec 26.5.0 AS2 export (scripts/...)",
+  "px_per_m": 40,
+  "research": "pygame_제작자료/docs/NPC_RESEARCH/CLAUDE_NPC_RESEARCH.md"
+ },
+ "contract": {
+  "forward": "-Y",
+  "up": "+Z",
+  "origin": "feet on the ground (seated NPCs: ground under the seat)",
+  "actions": [
+   "Idle",
+   "Talk"
+  ],
+  "bubble_anchor_bone": "pivot_talk"
+ },
+ "timing_rules": {
+  "mf_random4": "AS2: every 180 frames while silent mf = random(4); mf 0 = silence, mf k shows line k for (180 + k*k*10) frames",
+  "fixed_cycle": "AS2: alternate 180 frames silent / the fixed line for (180 + mf*mf*10) frames",
+  "mdh_toggle": "AS2: md starts at random(mdh); every mdh frames toggle silent <-> mf = random(3)+1 (a slot without a line stays silent)",
+  "shop_enter": "AS2: mf = 1 on load (greeting); afterwards every 180 frames alternate silence / idle_repeat line; event lines come from the shop UI"
+ },
+ "npcs": {
+  "landlord": {
+   "display_name": "집주인 (은인)",
+   "role": "rescuer_host",
+   "source": {
+    "label": "home",
+    "frame": 110,
+    "character_id": 2289,
+    "instance": "jibju",
+    "pos_px": [
+     285,
+     311
+    ],
+    "bubble_script": "scripts/frame_110/PlaceObject2_2304_19/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2289/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "마른 성인 남성 실루엣, 한 손을 허리에 짚고 섰다, 흰 눈 두 개. 68px = 1.70 m"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.7,
+    "arm_R": [
+     -8,
+     38,
+     0,
+     -45
+    ],
+    "arm_L": [
+     4,
+     8,
+     6,
+     4
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.4,
+   "collision_radius": 0.32,
+   "dialogue": {
+    "ambient_rule": "mf_random4",
+    "silence_slots": 1,
+    "hide_s": 3.0,
+    "ambient": [
+     {
+      "text": "운이 좋은 친구로군.",
+      "show_s": 3.167,
+      "mf": 1
+     },
+     {
+      "text": "침대값은\n나중에 받겠네",
+      "show_s": 3.667,
+      "mf": 2
+     },
+     {
+      "text": "뒷산 낭떠러지에서\n굴러떨어지고도\n멀쩡하다니..",
+      "show_s": 4.5,
+      "mf": 3
+     }
+    ],
+    "enter": [
+     {
+      "text": "눈을 떴군.",
+      "note": "mf == 5: set outside this clip (first wake-up), condition not traced"
+     }
+    ],
+    "talk": [],
+    "status": "project_text",
+    "attribution": "swf_position (bubble clip npc_mar above jibju)",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "extra": {
+    "swf_hp_code": "10 (load); can be killed -> _global.은인사망, bubble hidden",
+    "killable_in_original": true
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "rescuer_home",
+    "spot": "interior, between the door and the player spawn, facing the door (-Y local of the room = door side)",
+    "also": "intro_house (first room)"
+   }
+  },
+  "hunched_zombie": {
+   "display_name": "굽은 좀비",
+   "role": "quest_giver_treasure",
+   "source": {
+    "label": "신대륙",
+    "frame": 130,
+    "character_id": 2334,
+    "instance": "zombie",
+    "pos_px": [
+     201,
+     288
+    ],
+    "bubble_script": "scripts/frame_130/PlaceObject2_2304_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "talk_script": "scripts/frame_130/PlaceObject2_2348_26/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2334/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "심하게 굽은 등, 앞으로 늘어진 긴 팔, 굽은 무릎, 대머리, 흰 눈. 59px(굽은 키) = 약 1.5 m"
+   },
+   "body": {
+    "archetype": "hunched",
+    "height": 1.74,
+    "lean": 24,
+    "hunch": 30,
+    "head_pitch": -40,
+    "arm_R": [
+     52,
+     12,
+     30,
+     0
+    ],
+    "arm_L": [
+     44,
+     10,
+     40,
+     0
+    ],
+    "leg_R": [
+     26,
+     6,
+     -24,
+     0
+    ],
+    "leg_L": [
+     10,
+     6,
+     -30,
+     0
+    ]
+   },
+   "outfit": [
+    "bald"
+   ],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.4,
+   "collision_radius": 0.34,
+   "dialogue": {
+    "ambient_rule": "fixed_cycle",
+    "hide_s": 3.0,
+    "ambient": [
+     {
+      "text": "흥~ 흐흥~",
+      "show_s": 4.5,
+      "mf": 3
+     }
+    ],
+    "enter": [
+     {
+      "text": "그럼 나는\n이만 가 볼게",
+      "mf": 1
+     }
+    ],
+    "hit": [
+     {
+      "text": "으악!\n그만 때려!",
+      "mf": 2
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position (bubble follows _root.zombie)",
+    "quest_text_ref": [
+     {
+      "text": "구루병 좀비 :\n그러고보니 말하지 않은게 있는데.. 전에 이 섬에왔을때 굉장한 보물을 봤었어\n한번 찾아보는게 어때?",
+      "condition": "_global.MQ == 1 (then MQ = 2); treasure quest not implemented"
+     }
+    ],
+    "talk": [],
+    "quest_text_note": "quest / story text is driven by npcs/quests.json; kept here only as a reference",
+    "quest_bubbles": {
+     "1": "그러고 보니 말하지 않은게 있는데..",
+     "2": "오색찬란하고 빛이났지..",
+     "3": "내가 봤던건 이게 아니야",
+     "4": "호홓호호 고마워\n요긴하게 쓸게!"
+    },
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": null,
+    "spot": "outdoor, town edge toward the coast (original 신대륙 is not built)"
+   }
+  },
+  "poncho_man": {
+   "display_name": "판초 남자",
+   "role": "quest_giver_flowers",
+   "source": {
+    "label": "마을2",
+    "frame": 135,
+    "character_id": 2358,
+    "instance": null,
+    "pos_px": [
+     1095,
+     234
+    ],
+    "talk_script": "scripts/frame_135/PlaceObject2_2348_134/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2358/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "어깨부터 무릎까지 한쪽으로 펄럭이는 판초, 가는 다리, 흰 눈. 69px = 1.72 m"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.72,
+    "arm_R": [
+     6,
+     10,
+     4,
+     0
+    ],
+    "arm_L": [
+     6,
+     10,
+     4,
+     0
+    ]
+   },
+   "outfit": [
+    "poncho"
+   ],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.4,
+   "collision_radius": 0.45,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "status": "project_text",
+    "attribution": "swf_position (quest clip at 1118,214 next to the poncho sprite 1095,234)",
+    "quest_text_ref": [
+     {
+      "text": "의문의 판초맨 : \n너 처음보는 얼굴인데? 혹시 이곳이 처음이라면 마을밖으로 나가지 말도록 해. 굉장히 위험하거든\n ..그래도 혹시 나갈일이 있다면 가는김에 꽃좀 4개만 꺾어다줄래?",
+      "condition": "_global.SQ1 == 0 -> SQ1 = 1 (flower quest not implemented)"
+     },
+     {
+      "text": "마을밖은 위험해.\n(로그를 확인하세요)",
+      "condition": "bubble after the quest text"
+     }
+    ],
+    "talk": [],
+    "quest_text_note": "quest / story text is driven by npcs/quests.json; kept here only as a reference",
+    "text_note": "D-1 (2026-11-29): no runtime lines of its own; quest/story text lives in quests.json (project wording). quest_text_ref keeps the SWF source reference only (not displayed)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": null,
+    "spot": "outdoor beside the equipment_shop door, facing the road"
+   }
+  },
+  "muscle_man": {
+   "display_name": "근육 남자",
+   "role": "quest_giver_rabbit_and_tips",
+   "source": {
+    "label": "마을2",
+    "frame": 135,
+    "character_id": null,
+    "instance": null,
+    "pos_px": [
+     770,
+     260
+    ],
+    "bubble_script": "scripts/frame_135/PlaceObject2_2304_26/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "talk_script": "scripts/frame_135/PlaceObject2_2348_139/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (town2 crop, right)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "배경 레이어에 그려진 거대한 근육질 남성, 양손을 허리에, 작은 머리. 플레이어의 약 1.2배"
+   },
+   "body": {
+    "archetype": "muscle",
+    "height": 2.05,
+    "arm_R": [
+     -6,
+     42,
+     0,
+     -78
+    ],
+    "arm_L": [
+     -6,
+     42,
+     0,
+     -78
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.6,
+   "collision_radius": 0.5,
+   "dialogue": {
+    "ambient_rule": "mdh_toggle",
+    "mdh_s": 3.0,
+    "ambient": [
+     {
+      "text": "문 앞에서 E를\n누르면 안으로\n들어갈 수 있어",
+      "mf": 1
+     },
+     {
+      "text": "배운 기술은\nQ·F·C 키로 써 봐",
+      "mf": 2
+     },
+     {
+      "text": "어디서 본\n얼굴인데..",
+      "mf": 3
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position (bubble 770,199 and quest clip 768,203 share the painted figure)",
+    "quest_text_ref": [
+     {
+      "text": "근육맨 : \n너 혹시말이야 토끼본적있어? 이 근방에 산다는데 아무리 찾아도 안보이네.. \n 만약 토끼를 찾게된다면 잡아와줘 사례는 할게",
+      "condition": "first talk (rabbit quest not implemented)"
+     },
+     {
+      "text": "토끼 본적있어?\n(로그를 확인하세요)",
+      "condition": "bubble after the quest text"
+     }
+    ],
+    "talk": [],
+    "quest_text_note": "quest / story text is driven by npcs/quests.json; kept here only as a reference",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": null,
+    "spot": "outdoor between skill_shop and equipment_shop doors, facing the road"
+   }
+  },
+  "rude_villager": {
+   "display_name": "앉아 있는 주민",
+   "role": "ambient_rude",
+   "source": {
+    "label": "마을2",
+    "frame": 135,
+    "character_id": null,
+    "instance": null,
+    "pos_px": [
+     514,
+     300
+    ],
+    "bubble_script": "scripts/frame_135/PlaceObject2_2304_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "talk_script": "scripts/frame_135/PlaceObject2_2348_144/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (town2 crop, centre)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "벽 앞 바닥에 무릎을 세우고 앉은 남성, 옆에 병. 이름 없음"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.7,
+    "seat_z": 0.22,
+    "lean": -6,
+    "leg_R": [
+     125,
+     10,
+     -20,
+     0
+    ],
+    "leg_L": [
+     118,
+     16,
+     -24,
+     0
+    ],
+    "arm_R": [
+     40,
+     18,
+     70,
+     0
+    ],
+    "arm_L": [
+     36,
+     20,
+     75,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": "bottle_ground",
+   "turn_to_player": true,
+   "talk_radius": 2.2,
+   "collision_radius": 0.5,
+   "dialogue": {
+    "ambient_rule": "mdh_toggle",
+    "mdh_s": 6.0,
+    "ambient": [
+     {
+      "text": "왜 쳐다봐",
+      "mf": 1
+     },
+     {
+      "text": "바늘이 어디 갔지",
+      "mf": 2
+     }
+    ],
+    "talk": [
+     {
+      "text": "할 얘기 없어"
+     },
+     {
+      "text": "저리 가라니까"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position (bubble 514,251 and talk clip 512,249)",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": null,
+    "spot": "outdoor, sitting on the ground against a wall between tool_shop and skill_shop"
+   }
+  },
+  "weapon_dealer": {
+   "display_name": "무기상인",
+   "role": "shop_weapon",
+   "source": {
+    "label": "무기상점1",
+    "frame": 140,
+    "character_id": null,
+    "instance": "npc (shop UI 2435)",
+    "pos_px": [
+     554,
+     270
+    ],
+    "bubble_script": "scripts/frame_140/PlaceObject2_2304_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (weapon)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "카운터 뒤 덩치 큰 남성, 동그란 흰 눈, 넓은 어깨(상반신만 보임)"
+   },
+   "body": {
+    "archetype": "burly",
+    "height": 1.88,
+    "arm_R": [
+     24,
+     14,
+     72,
+     0
+    ],
+    "arm_L": [
+     24,
+     14,
+     72,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": false,
+   "talk_radius": 3.2,
+   "collision_radius": 0.45,
+   "dialogue": {
+    "ambient_rule": "shop_enter",
+    "hide_s": 3.0,
+    "enter": [
+     {
+      "text": "왔나",
+      "mf": 1
+     }
+    ],
+    "idle_repeat": [
+     {
+      "text": "구경만 할 거면\n문은 저쪽이야",
+      "mf": 7
+     }
+    ],
+    "events": {
+     "insult": "손님, 칼은\n파는 거지 휘두르는 게 아냐",
+     "open": "마음대로 봐",
+     "bought": "잘 써",
+     "no_money": "돈이 모자라",
+     "duplicate": "그건 이미 있잖아"
+    },
+    "talk": [
+     {
+      "text": "마음대로 봐",
+      "condition": "original: D opens the shop window (shop purchase out of scope)"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position; event names inferred from line meaning (mf 2..6 set by shop UI)",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": "equipment_shop",
+    "spot": "behind the counter, facing the door"
+   }
+  },
+  "tool_dealer": {
+   "display_name": "도구상인",
+   "role": "shop_tool",
+   "source": {
+    "label": "도구상점1",
+    "frame": 145,
+    "character_id": null,
+    "instance": "npc (shop UI 2464)",
+    "pos_px": [
+     532,
+     275
+    ],
+    "bubble_script": "scripts/frame_145/PlaceObject2_2304_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (tool)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "카운터 위에 상체를 엎드린 게으른 남성, 팔을 늘어뜨림"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.75,
+    "lean": 62,
+    "hunch": 14,
+    "head_pitch": -20,
+    "arm_R": [
+     96,
+     16,
+     40,
+     0
+    ],
+    "arm_L": [
+     104,
+     22,
+     70,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": false,
+   "talk_radius": 3.2,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "shop_enter",
+    "hide_s": 3.0,
+    "enter": [
+     {
+      "text": "오늘은 장사 접었어",
+      "mf": 1
+     }
+    ],
+    "idle_repeat": [
+     {
+      "text": "안 판다니까 그러네",
+      "mf": 7
+     }
+    ],
+    "events": {
+     "maybe": "..뭐, 하나쯤은",
+     "open": "오늘은 장사 접었어",
+     "bought": "가져가",
+     "refuse": "안 판다니까 그러네"
+    },
+    "talk": [
+     {
+      "text": "오늘은 장사 접었어",
+      "condition": "original: D opens the shop window (shop purchase out of scope)"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position; mf mapping of event lines inferred",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": "tool_shop",
+    "spot": "behind the counter (leaning over it), facing the door"
+   }
+  },
+  "skill_dealer": {
+   "display_name": "스킬상인",
+   "role": "shop_skill",
+   "source": {
+    "label": "스킬상점1",
+    "frame": 150,
+    "character_id": null,
+    "instance": "npc (shop UI 2491)",
+    "pos_px": [
+     551,
+     270
+    ],
+    "bubble_script": "scripts/frame_150/PlaceObject2_2304_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (skill)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "카운터 뒤 가는 체형, 어깨까지 오는 머리(여성으로 보임 [추정]), 옆에 화분"
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.62,
+    "arm_R": [
+     18,
+     8,
+     78,
+     -40
+    ],
+    "arm_L": [
+     18,
+     8,
+     78,
+     -40
+    ]
+   },
+   "outfit": [
+    "long_hair"
+   ],
+   "prop": null,
+   "turn_to_player": false,
+   "talk_radius": 3.2,
+   "collision_radius": 0.32,
+   "dialogue": {
+    "ambient_rule": "shop_enter",
+    "hide_s": 3.0,
+    "enter": [
+     {
+      "text": "어서 오세요",
+      "mf": 1
+     }
+    ],
+    "idle_repeat": [
+     {
+      "text": "한 번 배운 건\n또 못 배워요",
+      "mf": 6
+     }
+    ],
+    "events": {
+     "hurt": "아야!",
+     "open": "익히실 기술을 고르세요",
+     "bought": "감사합니다",
+     "no_money": "수강료가 부족하네요"
+    },
+    "talk": [
+     {
+      "text": "익히실 기술을 고르세요",
+      "condition": "original: D opens the skill window (out of scope)"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position; idle_repeat/event mapping not traced (see research doc)",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": "skill_shop",
+    "spot": "behind the counter, facing the door"
+   }
+  },
+  "trainer": {
+   "display_name": "훈련소 교관",
+   "role": "trainer",
+   "source": {
+    "label": "훈련소",
+    "frame": 160,
+    "character_id": null,
+    "instance": "npc (training UI 2525)",
+    "pos_px": [
+     186,
+     270
+    ],
+    "bubble_script": "scripts/frame_160/PlaceObject2_2304_11/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sheet_painted_npcs.png (gym)"
+   },
+   "appearance": {
+    "status": "swf_render",
+    "text": "카운터 뒤 근육질 남성이 한 팔을 들어 앞을 가리킴"
+   },
+   "body": {
+    "archetype": "muscle",
+    "height": 1.98,
+    "arm_R": [
+     118,
+     22,
+     150,
+     0
+    ],
+    "arm_L": [
+     -6,
+     40,
+     0,
+     -78
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": false,
+   "talk_radius": 3.2,
+   "collision_radius": 0.48,
+   "dialogue": {
+    "ambient_rule": "shop_enter",
+    "hide_s": 3.0,
+    "enter": [
+     {
+      "text": "왔구나",
+      "mf": 1
+     }
+    ],
+    "idle_repeat": [],
+    "events": {
+     "laugh": "하하하!",
+     "open": "단련하러 왔나",
+     "bought": "땀 흘린 값이다",
+     "no_money": "훈련비부터 챙겨 와",
+     "maxed": "더 가르칠 게 없다"
+    },
+    "talk": [
+     {
+      "text": "단련하러 왔나",
+      "condition": "original: D opens training (training purchase out of scope)"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position; event mapping inferred from line meaning",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "village",
+    "building": "gym",
+    "spot": "behind the counter, facing the door"
+   }
+  },
+  "running_kid": {
+   "display_name": "꼬마",
+   "role": "ambient_child",
+   "source": {
+    "label": "마을3_1",
+    "frame": 250,
+    "character_id": 2864,
+    "instance": "ggoma1 / ggoma3 / ggoma2(마을3_2)",
+    "pos_px": [
+     706,
+     299
+    ],
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2864/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "달리는 자세의 아이, 머리띠/두건으로 보이는 머리 [추정]. 33px(달리는 자세) = 서면 약 1.05 m"
+   },
+   "body": {
+    "archetype": "child",
+    "height": 1.05,
+    "lean": 16,
+    "leg_R": [
+     52,
+     4,
+     -70,
+     0
+    ],
+    "leg_L": [
+     -34,
+     4,
+     -42,
+     0
+    ],
+    "arm_R": [
+     -40,
+     16,
+     50,
+     0
+    ],
+    "arm_L": [
+     46,
+     16,
+     70,
+     0
+    ]
+   },
+   "outfit": [
+    "headband"
+   ],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 1.8,
+   "collision_radius": 0.25,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [],
+    "status": "none",
+    "unverified": [
+     {
+      "text": "우왕 돈이다",
+      "note": "clip 'gm' (732,181) between ggoma1 and gggoma1; speaker not proven"
+     }
+    ]
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": null,
+    "spot": "outdoor streets, 3 instances (ggoma1/2/3)"
+   }
+  },
+  "toddler": {
+   "display_name": "아기",
+   "role": "ambient_child",
+   "source": {
+    "label": "마을3_1",
+    "frame": 250,
+    "character_id": 2868,
+    "instance": "gggoma1 / gggoma2 / gggoma3",
+    "pos_px": [
+     773,
+     294
+    ],
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2868/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "팔을 벌린 아기, 큰 머리. 26px = 0.65 m"
+   },
+   "body": {
+    "archetype": "toddler",
+    "height": 0.66,
+    "arm_R": [
+     14,
+     66,
+     10,
+     80
+    ],
+    "arm_L": [
+     14,
+     66,
+     10,
+     80
+    ],
+    "leg_R": [
+     6,
+     14,
+     0,
+     0
+    ],
+    "leg_L": [
+     6,
+     14,
+     0,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 1.5,
+   "collision_radius": 0.2,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [],
+    "status": "none"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": null,
+    "spot": "outdoor near the kids, 3 instances"
+   }
+  },
+  "walking_man": {
+   "display_name": "걷는 주민",
+   "role": "ambient_walker",
+   "source": {
+    "label": "마을3_1",
+    "frame": 250,
+    "character_id": 2874,
+    "instance": null,
+    "pos_px": [
+     1369,
+     284
+    ],
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2874/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "한 팔을 뒤로 하고 걷는 마른 남성. 68px = 1.70 m"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.7,
+    "lean": 4,
+    "leg_R": [
+     22,
+     4,
+     -10,
+     0
+    ],
+    "leg_L": [
+     -18,
+     4,
+     -18,
+     0
+    ],
+    "arm_R": [
+     -22,
+     10,
+     30,
+     0
+    ],
+    "arm_L": [
+     16,
+     10,
+     10,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.0,
+   "collision_radius": 0.3,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [],
+    "status": "none"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": null,
+    "spot": "outdoor street"
+   }
+  },
+  "pub_waitress": {
+   "display_name": "호프 종업원",
+   "role": "ambient_service",
+   "source": {
+    "label": "호프",
+    "frame": 305,
+    "character_id": 3008,
+    "instance": "jong",
+    "pos_px": [
+     459,
+     294
+    ],
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_3008/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "원피스, 긴 머리, 한 손에 잔을 받쳐 든 여성. 67px = 1.68 m"
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.68,
+    "arm_R": [
+     24,
+     10,
+     88,
+     0
+    ],
+    "arm_L": [
+     -4,
+     8,
+     6,
+     0
+    ],
+    "leg_R": [
+     8,
+     2,
+     -4,
+     0
+    ],
+    "leg_L": [
+     -10,
+     2,
+     -6,
+     0
+    ]
+   },
+   "outfit": [
+    "dress",
+    "long_hair"
+   ],
+   "prop": "glass_R",
+   "turn_to_player": true,
+   "talk_radius": 2.2,
+   "collision_radius": 0.34,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [],
+    "status": "none",
+    "unverified": [
+     {
+      "text": "바텐더 : (재료 조달 퀘스트)",
+      "note": "quest clip at (549,215) is 90px from jong; the bartender may be a separate painted figure"
+     }
+    ]
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "tavern",
+    "spot": "hall floor"
+   }
+  },
+  "pub_drunk": {
+   "display_name": "취한 손님",
+   "role": "ambient_patron",
+   "source": {
+    "label": "호프",
+    "frame": 305,
+    "character_id": 3003,
+    "instance": null,
+    "pos_px": [
+     -165,
+     261
+    ],
+    "scale": 0.9,
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_3003/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "높은 의자에 앉아 한 다리를 차올리고 병을 든 남성, 흰 눈. 의자 포함 94px"
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.74,
+    "seat_z": 0.78,
+    "lean": -14,
+    "leg_R": [
+     96,
+     8,
+     84,
+     0
+    ],
+    "leg_L": [
+     80,
+     8,
+     10,
+     0
+    ],
+    "arm_R": [
+     62,
+     22,
+     130,
+     0
+    ],
+    "arm_L": [
+     -20,
+     30,
+     20,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": "bottle_R+stool",
+   "turn_to_player": false,
+   "talk_radius": 2.2,
+   "collision_radius": 0.45,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [],
+    "status": "none"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "tavern",
+    "spot": "by a table / bar (model includes its stool)"
+   }
+  },
+  "foreign_worker": {
+   "display_name": "일꾼",
+   "role": "quest_giver_mine",
+   "source": {
+    "label": "훈련소2",
+    "frame": 270,
+    "character_id": 2948,
+    "instance": "gnm",
+    "pos_px": [
+     202,
+     274
+    ],
+    "talk_script": "scripts/frame_270/PlaceObject2_2348_22/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "image": "assets/reference_maps/npcs_swf/sprites/DefineSprite_2948/1.png"
+   },
+   "appearance": {
+    "status": "swf_image",
+    "text": "양팔을 머리 위로 접어 올린 근육 과시 자세의 거구. 103px(팔 포함)"
+   },
+   "body": {
+    "archetype": "muscle",
+    "height": 2.1,
+    "arm_R": [
+     0,
+     86,
+     176,
+     12
+    ],
+    "arm_L": [
+     0,
+     86,
+     176,
+     12
+    ],
+    "leg_R": [
+     4,
+     14,
+     0,
+     0
+    ],
+    "leg_L": [
+     4,
+     14,
+     0,
+     0
+    ]
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 2.6,
+   "collision_radius": 0.5,
+   "dialogue": {
+    "ambient_rule": "none",
+    "ambient": [],
+    "talk": [
+     {
+      "text": "일꾼 :\n광산에서 일해야 하는데 괴물이 우글거려서 들어갈 수가 없어. 누가 좀 치워 주면 좋겠는데.",
+      "condition": "quest text (mine quest not implemented)"
+     },
+     {
+      "text": "뭘 그렇게 봐?",
+      "condition": "bubble"
+     }
+    ],
+    "status": "project_text",
+    "attribution": "swf_position (quest clip 218,195 above gnm 202,274)",
+    "text_note": "D-1 (2026-11-29): project wording; flow/timing from the SWF source above (original text archived in before/p8_D1_original_text_20261129)."
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "city_gym",
+    "spot": "near the entrance, facing the door"
+   },
+   "visible_when": [
+    {
+     "flag": "SQ6",
+     "op": "!=",
+     "value": 2
+    }
+   ]
+  },
+  "inn_keeper": {
+   "display_name": "여관 주인",
+   "role": "inn_keeper",
+   "source": {
+    "label": "여관1층",
+    "frame": 275,
+    "character_id": null,
+    "instance": "npc_mar1",
+    "pos_px": [
+     162,
+     233
+    ],
+    "counter_script": "scripts/frame_275/PlaceObject2_1633_135/CLIPACTIONRECORD onClipEvent(enterFrame).as",
+    "rule": "D at the counter: if 집 != 여관2층 and money >= 10 -> money -= 10, 집 = 여관2층 (mf 4); money < 10 -> refuse (mf 5); already staying -> no second charge"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "카운터 뒤에 선 마른 체형의 주인. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.72
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "project-written lines (총괄 원칙: 원작 문구 미복제); flow from frame 275 counter script",
+    "events": {
+     "offer": "하룻밤 10 gold. 위층 방을 내어 드리죠.",
+     "checked_in": "방은 위층입니다. 쓰러지면 그 방에서 깨어나실 거예요.",
+     "already": "이미 묵고 계신 손님이시군요.",
+     "no_money": "10 gold가 필요합니다.",
+     "unavailable": "지금은 방을 내드릴 수 없어요."
+    }
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "inn",
+    "spot": "behind the ground-floor counter"
+   }
+  },
+  "bartender": {
+   "display_name": "바텐더",
+   "role": "quest_giver",
+   "source": {
+    "label": "호프",
+    "frame": 305,
+    "character_id": null,
+    "instance": "qst (2348_146)",
+    "pos_px": [
+     549,
+     215
+    ],
+    "quest_script": "scripts/frame_305/PlaceObject2_2348_146 (load + enterFrame)"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "호프 카운터 뒤의 바텐더. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.76
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "quest lines live in quests.json SQ3 (project text)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "tavern",
+    "spot": "behind the bar counter"
+   }
+  },
+  "house_wife": {
+   "display_name": "민가 아주머니",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 285,
+    "instance": "(2348 marker)",
+    "label": "민가1",
+    "quest_script": "scripts/frame_285/PlaceObject2_2348_146"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "앞치마를 두른 중년 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.62
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps (project text, F-1)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "house1",
+    "spot": "inside, near the table"
+   },
+   "visible_when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 5
+    }
+   ]
+  },
+  "chapel_priest": {
+   "display_name": "문지기 신부",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 300,
+    "instance": "(2348 marker)",
+    "label": "교회",
+    "quest_script": "scripts/frame_300/PlaceObject2_2348_146"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "긴 사제복의 마른 남자. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.78
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps (project text, F-1)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "chapel",
+    "spot": "in front of the inner door"
+   }
+  },
+  "dying_man": {
+   "display_name": "쓰러진 남자",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 350,
+    "instance": "(2348 marker)",
+    "label": "감금실",
+    "quest_script": "scripts/frame_350/PlaceObject2_2348_134"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "해진 옷차림으로 벽에 기대 쓰러진 남자. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.74
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps (project text, F-1)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "cell",
+    "spot": "slumped against the cell wall"
+   }
+  },
+  "cult_leader": {
+   "display_name": "교주",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 355,
+    "instance": "(2348 marker)",
+    "label": "희윤이네",
+    "quest_script": "scripts/frame_355/PlaceObject2_2348_134"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "높은 깃의 예복을 입은 남자. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.8
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps (project text, F-1)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "cult_chamber",
+    "spot": "near the fallen boss"
+   },
+   "visible_when": [
+    {
+     "flag": "MQ",
+     "op": ">=",
+     "value": 10
+    }
+   ]
+  },
+  "gloomy_man": {
+   "display_name": "시무룩한 남자",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 275,
+    "instance": "(2348 marker)",
+    "label": "여관1층",
+    "quest_script": "scripts/frame_275/PlaceObject2_2348_146"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "어깨가 처진 마른 남자. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "slim_man",
+    "height": 1.73
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "inn",
+    "spot": "ground floor, by the window"
+   }
+  },
+  "pub_dreamer": {
+   "display_name": "꿈 많은 손님",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 305,
+    "instance": "(2348 marker)",
+    "label": "호프",
+    "quest_script": "scripts/frame_305/PlaceObject2_2348_171"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "턱을 괴고 앉은 젊은 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.6
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "tavern",
+    "spot": "left table"
+   }
+  },
+  "pub_woman": {
+   "display_name": "호프 단골",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 305,
+    "instance": "(2348 marker)",
+    "label": "호프",
+    "quest_script": "scripts/frame_305/PlaceObject2_2348_181"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "긴 머리를 묶은 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.66
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "tavern",
+    "spot": "right end of the bar"
+   }
+  },
+  "street_woman": {
+   "display_name": "거리의 점원",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 255,
+    "instance": "(2348 marker)",
+    "label": "마을3_2",
+    "quest_script": "scripts/frame_255/PlaceObject2_2348_49"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "앞치마 차림의 점원. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.64
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "street_east",
+    "spot": "east street, shop front"
+   }
+  },
+  "inn_guest_woman": {
+   "display_name": "여관 손님",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 280,
+    "instance": "(2348 marker)",
+    "label": "여관2층",
+    "quest_script": "scripts/frame_280/PlaceObject2_2348_146"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "여행 가방을 든 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.62
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "inn_upstairs",
+    "spot": "upstairs corridor"
+   }
+  },
+  "cannon_house_woman": {
+   "display_name": "대포집 딸",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 290,
+    "instance": "(2348 marker)",
+    "label": "대포집1층",
+    "quest_script": "scripts/frame_290/PlaceObject2_2348_146"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "작업복 소매를 걷은 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.58
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "cannon_house",
+    "spot": "ground floor"
+   }
+  },
+  "chapel_woman": {
+   "display_name": "기도하는 여성",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 300,
+    "instance": "(2348 marker)",
+    "label": "교회",
+    "quest_script": "scripts/frame_300/PlaceObject2_2348_21"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "머릿수건을 쓴 여성. 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "woman",
+    "height": 1.63
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "city",
+    "building": "chapel",
+    "spot": "front pews"
+   }
+  },
+  "mine_worker": {
+   "display_name": "일꾼",
+   "role": "story_npc",
+   "source": {
+    "character_id": null,
+    "frame": 485,
+    "instance": "(2348 marker)",
+    "label": "mi5",
+    "quest_script": "scripts/frame_485/PlaceObject2_2948_33 + 2348_134"
+   },
+   "appearance": {
+    "status": "project_design",
+    "text": "도시의 외국인 일꾼과 같은 사람(같은 형상 재사용). 원작 그림은 복제하지 않고 이 프로젝트 고유 형상으로 만든다."
+   },
+   "body": {
+    "archetype": "muscle",
+    "height": 2.1
+   },
+   "outfit": [],
+   "prop": null,
+   "turn_to_player": true,
+   "talk_radius": 3.0,
+   "collision_radius": 0.4,
+   "dialogue": {
+    "ambient_rule": "none",
+    "status": "project_text",
+    "attribution": "story lines live in quests.json story_steps / talk_effects (project text, F-2)"
+   },
+   "placement_hint": {
+    "area": "mine",
+    "building": "mi5",
+    "spot": "boss room floor, wanders (0.2-0.4 px/f, turns every 120 f)"
+   },
+   "visible_when": [
+    {
+     "flag": "SQ6",
+     "op": "==",
+     "value": 2
+    }
+   ]
+  }
+ },
+ "pending_unconfirmed_appearance": {
+  "blacksmith": "마을3_1 화난/화풀린 대장장이 (quest clip nm2 1078,200; bubbles 1222,196 '애미리스 최고\\n대장간!') - body not exported (c2921 frame 1 empty)",
+  "inn_keeper": "여관1층 npc_mar1 162,233 '쉬러오셨나요?' - painted, not exported",
+  "depressed_man": "여관1층 nm2 813,233 '우울한 남자' - painted, not exported",
+  "village_lady": "민가1 '민가 아줌마' - painted, not exported",
+  "scientist": "대포집2층 '과학자' - painted, not exported",
+  "priest": "교회 '길막 신부' - painted, not exported",
+  "guards": "마을3 '출입제한 구역임다' lines shared by several clips - speaker bodies not identified",
+  "pub_bartender_and_patrons": "호프 nm1..nm4, 머슬인간, 상상력풍부한 여자 - painted, not exported",
+  "town2_small_figure": "마을2 small standing figure next to the rude villager (render) - no dialogue, not modelled"
+ },
+ "probability_note": "All chatter / quest randomness uses the exact AS2 expressions (random(4), random(3)+1, random(mdh)); no video-frequency estimate was needed.",
+ "buildings_without_confirmed_npc": {
+  "storage": "original 창고 has no NPC",
+  "chapel": "길막 신부 (appearance not exported)",
+  "blacksmith": "대장장이 (appearance not exported)"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "uncharged": {
+    "reference_start": 39,
+    "reference_rise": 54,
+    "reference_prepare_end": 66,
+    "reference_impact": 75,
+    "reference_end": 95,
+    "rise": 0.5,
+    "prepare_fade_start": 0.8333333333333334,
+    "prepare_end": 0.9,
+    "impact": 1.2,
+    "effect_duration": 0.6666666666666666,
+    "duration": 1.8666666666666667,
+    "native_offset": 0
+  },
+  "charged": {
+    "reference_start": 7,
+    "reference_rise": 23,
+    "reference_prepare_end": 39,
+    "reference_impact": 52,
+    "reference_end": 77,
+    "rise": 0.5333333333333333,
+    "prepare_fade_start": 0.9666666666666667,
+    "prepare_end": 1.0666666666666667,
+    "impact": 1.5,
+    "effect_duration": 0.8333333333333334,
+    "duration": 2.3333333333333335,
+    "native_offset": 400
+  }
+}

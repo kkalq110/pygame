@@ -1,0 +1,174 @@
+{
+  "fps": 36,
+  "origin_local": [
+    0.0,
+    -0.4000000059604645,
+    1.0
+  ],
+  "rows": [
+    {
+      "frame_offset": 0,
+      "visible": [
+        "SlashFrame_02_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 1,
+      "visible": [
+        "SlashFrame_06_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 2,
+      "visible": [
+        "SlashFrame_10_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 3,
+      "visible": [
+        "SlashFrame_13_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 4,
+      "visible": [
+        "SlashFrame_14_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 5,
+      "visible": [
+        "SlashFrame_15_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 6,
+      "visible": [
+        "SlashFrame_16_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 7,
+      "visible": [
+        "SlashFrame_16_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 8,
+      "visible": [
+        "SlashFrame_17_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 9,
+      "visible": [
+        "SlashFrame_18_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 10,
+      "visible": [
+        "SlashFrame_19_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 11,
+      "visible": [
+        "SlashFrame_20_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 12,
+      "visible": [
+        "SlashFrame_21_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 13,
+      "visible": [
+        "SlashFrame_22_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 14,
+      "visible": [
+        "SlashFrame_22_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 15,
+      "visible": [
+        "SlashFrame_23_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 16,
+      "visible": [
+        "SlashFrame_24_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 17,
+      "visible": [
+        "SlashFrame_25_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 18,
+      "visible": [
+        "SlashFrame_26_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 19,
+      "visible": [
+        "SlashFrame_26_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 20,
+      "visible": [
+        "SlashFrame_27_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 21,
+      "visible": [
+        "SlashFrame_28_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 22,
+      "visible": [
+        "SlashFrame_29_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 23,
+      "visible": [
+        "SlashFrame_29_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 24,
+      "visible": [
+        "SlashFrame_30_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 25,
+      "visible": [
+        "SlashFrame_31_Detailed_Blade"
+      ]
+    },
+    {
+      "frame_offset": 26,
+      "visible": []
+    },
+    {
+      "frame_offset": 27,
+      "visible": []
+    }
+  ]
+}

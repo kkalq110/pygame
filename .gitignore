@@ -1,0 +1,26 @@
+# Runtime repository: editable source and research live in the sibling creation archive.
+/assets/source_blend/
+/assets/reference_maps/
+/assets/world_maps/previews/
+/assets/world_maps/textures/
+/assets/world_maps/surface_layouts.json
+/assets/world_maps/source_collision_layouts.json
+/assets/world_maps/build_report.json
+/assets/monsters/*review*.png
+/assets/monsters/build_report.json
+/monsters/observations/creator_part1_bar.json
+/monsters/observations/summary.json
+/monsters/observations/swf_weapons.json
+/monsters/observations/swf_map_links.json
+/monsters/evidence.py
+/monsters/test_monsters.py
+/monsters/tools/
+/tools/
+/docs/
+/test_*.py
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.crash.txt
+/saves/

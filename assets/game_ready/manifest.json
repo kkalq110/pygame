@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "weapons": [
+    {
+      "weapon_id": "W09",
+      "display_name": "짱돌",
+      "file": "weapons/W09.glb",
+      "length_m": 0.3427860736846924,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\QwEkFUCp_D8M7FzSGK6gDAyJyLUG_AJG3fCLv0JvoB1YlkYGA3wHziVX2oM-AJQ3Uc4Bx3MUju5_Qssg4YVuxg.webp",
+      "rank": 0
+    },
+    {
+      "weapon_id": "W00",
+      "display_name": "날 구해준 사람의 곡괭이",
+      "file": "weapons/W00.glb",
+      "length_m": 1.6516212224960327,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\_KO25np3TlxEOT1Fq3rF2FmdJbvt4oL-L4zig3EHIm_fZ6MUB-qcu8iF2W2gmDY4jJ-0f2IFIxTz13lAZHY4yw.webp",
+      "rank": 1
+    },
+    {
+      "weapon_id": "W08",
+      "display_name": "노동자의 양날곡괭이",
+      "file": "weapons/W08.glb",
+      "length_m": 1.6215429604053497,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\ilqrIqa1cUi5OeMEp2XqWDVKJFJPnTQlExpY5_qTkRmJl89wD3RSVf5-h7XN6jxyqRWDHcRrpPIMPDlcfRXpfg.webp",
+      "rank": 2
+    },
+    {
+      "weapon_id": "W07",
+      "display_name": "형광등",
+      "file": "weapons/W07.glb",
+      "length_m": 1.622742921113968,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\VdfuTXlENPHZ3cPw8KOSLZAelJd_2Gcix17BImqZbYQHnUC0ul8jOxWtuGq8hxvyhu0_yuhfhC9F4rZ8cniTPA.webp",
+      "rank": 3
+    },
+    {
+      "weapon_id": "W06",
+      "display_name": "괜히 긴 망치",
+      "file": "weapons/W06.glb",
+      "length_m": 2.499999910593033,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\oKJvE-FXprtvkBe38Cm_G0OeG1al4D7HcxATZNEyKutbrFh0AotEi4PG50YeBLGFTwOVKig_TDXFA-HKZ3tMqA.webp",
+      "rank": 4
+    },
+    {
+      "weapon_id": "W05",
+      "display_name": "부러질 것 같은 칼",
+      "file": "weapons/W05.glb",
+      "length_m": 1.7878163158893585,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\31zfUR6nnup-yHH35JUOb4VkVsUawGNybCBLJBCONo97XhxM4GqSRwU2d-C9KCeBQXUpdWG_AfHsCPm1P2EJCw.webp",
+      "rank": 5
+    },
+    {
+      "weapon_id": "W04",
+      "display_name": "사악해보이는 곡괭이",
+      "file": "weapons/W04.glb",
+      "length_m": 1.9126830399036407,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\FsEhUFRA0IJTShdfC7HLi0I2pwiPiQNq4PrklaaDRcZg87q16MPoAAbyrQU2zo-3RO_hOL1QZcqyEG_eEQdMSw.webp",
+      "rank": 6
+    },
+    {
+      "weapon_id": "W03",
+      "display_name": "해마해머",
+      "file": "weapons/W03.glb",
+      "length_m": 2.1316496431827545,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\w9EAZM5CIUsfCMGxsoOIMO0LZkeFGeq_Mb7tnr_x_EYjD4jzc_wAbpxu94J6ga7TNKgCYra3m9GsFV89C3v0Fw.webp",
+      "rank": 7
+    },
+    {
+      "weapon_id": "W02",
+      "display_name": "광선검",
+      "file": "weapons/W02.glb",
+      "length_m": 2.6500000059604645,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\-PuvTJDcT0-yPsNopCorapcEhULD98phZV9TJvSpUxbzKGaCHCk7BG48oFUnKgC48KD5Dubks8-8TK5jVE3au9ki8Y98IVb46SwXtafXdtPRvJkJ0X_nB7pMhzLr5AyI3TeU0lOQ5WEfc-xIOIW4Zw.webp",
+      "rank": 8
+    },
+    {
+      "weapon_id": "W01",
+      "display_name": "화사장력 곡괭이",
+      "file": "weapons/W01.glb",
+      "length_m": 2.1085318624973297,
+      "game_registered": true,
+      "reference": "C:\\Users\\kkalq\\Downloads\\TO4QFtCX5Dm9ox4HljJHQryfCamu7S8rAfOAvbl-0T2sIw6WpOhq9HaXMy32JCa0y6wbx-UdAXHV3A2rE4FzCw.webp",
+      "rank": 9
+    }
+  ],
+  "armor": [
+    {
+      "rank": 0,
+      "name": "노동자용 나시티",
+      "id": "A00",
+      "file": "armor/A00.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 1,
+      "name": "KGC 티셔츠",
+      "id": "A01",
+      "file": "armor/A01.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 2,
+      "name": "나무갑옷",
+      "id": "A02",
+      "file": "armor/A02.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 3,
+      "name": "플레이트 갑옷",
+      "id": "A03",
+      "file": "armor/A03.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 4,
+      "name": "마왕 셋트",
+      "id": "A04",
+      "file": "armor/A04.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 5,
+      "name": "레드 플레이트",
+      "id": "A05",
+      "file": "armor/A05.glb",
+      "visible_on_character": false
+    },
+    {
+      "rank": 6,
+      "name": "제왕의 갑옷",
+      "id": "A06",
+      "equipped_model": "../../characters/player_emperor.glb",
+      "file": "characters/emperor.glb",
+      "visible_on_character": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "mini_pickaxe",
+      "name": "미니 곡괭이",
+      "file": "tools/mini_pickaxe.glb"
+    },
+    {
+      "id": "illuminator",
+      "name": "일루미네이터",
+      "file": "tools/illuminator.glb"
+    }
+  ],
+  "skills": [
+    {
+      "id": "uppercut",
+      "name": "올려치기",
+      "key": "q",
+      "animation_variants": {
+        "ground": "Uppercut",
+        "air": "UppercutAir"
+      }
+    },
+    {
+      "id": "charge",
+      "name": "차지",
+      "key": "f"
+    },
+    {
+      "id": "doppelganger",
+      "name": "도플갱어",
+      "key": "x",
+      "implemented": true,
+      "health_cost_max_ratio": 0.2,
+      "duration_seconds_per_health_paid": 0.2,
+      "replay_delay_seconds": 0.35
+    },
+    {
+      "id": "god_of_pickaxe",
+      "name": "갓 오브 곡괭이",
+      "key": "c"
+    }
+  ],
+  "slash_key": "q",
+  "tool_slots": 5,
+  "armor_visible_id": "A06",
+  "default_weapon": "W00",
+  "default_armor": "A06",
+  "animation_modes": [
+    "body",
+    "emperor"
+  ],
+  "god_gameplay_forces_body": false,
+  "god_empowered": {
+    "armor_id": "A06",
+    "weapon_id": "W01",
+    "fully_charged": true,
+    "effects": "effects/god_empowered/layout.json"
+  },
+  "sources": {
+    "characters/body.glb": "assets/models/characters/player_pickaxe.glb",
+    "characters/emperor.glb": "assets/models/characters/player_emperor.glb",
+    "effects/uppercut.glb": "assets/models/effects/uppercut_effect.glb",
+    "effects/uppercut_lightning.glb": "docs/uppercut_lightning_20261008/round_07/uppercut_lightning.glb",
+    "effects/uppercut_lightning_timeline.json": "docs/uppercut_lightning_20261008/round_07/lightning_timeline.json",
+    "effects/sonic.glb": "assets/models/effects/sonic_wave_filled.glb",
+    "effects/charge_slash.glb": "assets/models/effects/charge_slash_hybrid_powder.glb",
+    "animations/uppercut.bam": "assets/animations/uppercut_120fps.bam",
+    "animations/ChargeRun.bam": "assets/animations/ChargeRun_cycle.bam",
+    "animations/ChargeAir.bam": "assets/animations/ChargeAir_120fps.bam",
+    "animations/ChargeImpact.bam": "assets/animations/ChargeImpact_120fps.bam",
+    "animations/ChargeSlash.bam": "assets/animations/ChargeSlash_120fps.bam",
+    "animations/ChargeSlash_timeline.json": "assets/animations/ChargeSlash_preview_timeline.json",
+    "god_of_pickaxe/charged_impact.glb": "assets/animations/god_of_pickaxe_refined/charged_impact.glb",
+    "god_of_pickaxe/charged_impact_timeline.json": "assets/animations/god_of_pickaxe_refined/charged_impact_timeline.json",
+    "god_of_pickaxe/normal_motion.glb": "assets/animations/god_of_pickaxe_refined/normal_motion.glb",
+    "god_of_pickaxe/parts_manifest.json": "assets/animations/god_of_pickaxe_refined/parts_manifest.json",
+    "god_of_pickaxe/prepare_attachment_track.json": "assets/animations/god_of_pickaxe_refined/prepare_attachment_track.json",
+    "god_of_pickaxe/prepare_effect.glb": "assets/animations/god_of_pickaxe_refined/prepare_effect.glb",
+    "god_of_pickaxe/prepare_effect_timeline.json": "assets/animations/god_of_pickaxe_refined/prepare_effect_timeline.json",
+    "god_of_pickaxe/timing_profiles.json": "assets/animations/god_of_pickaxe_refined/timing_profiles.json",
+    "god_of_pickaxe/uncharged_impact.glb": "assets/animations/god_of_pickaxe_refined/uncharged_impact.glb",
+    "god_of_pickaxe/uncharged_impact_timeline.json": "assets/animations/god_of_pickaxe_refined/uncharged_impact_timeline.json",
+    "weapons/W00.glb": "assets/models/weapons/v8/W00.glb",
+    "weapons/W01.glb": "assets/models/weapons/v8/W01.glb",
+    "weapons/W02.glb": "assets/models/weapons/v8/W02.glb",
+    "weapons/W03.glb": "assets/models/weapons/v8/W03.glb",
+    "weapons/W04.glb": "assets/models/weapons/v8/W04.glb",
+    "weapons/W05.glb": "assets/models/weapons/v8/W05.glb",
+    "weapons/W06.glb": "assets/models/weapons/v8/W06.glb",
+    "weapons/W07.glb": "assets/models/weapons/v8/W07.glb",
+    "weapons/W08.glb": "assets/models/weapons/v8/W08.glb",
+    "weapons/W09.glb": "assets/models/weapons/v8/W09.glb",
+    "armor/A00.glb": "assets/models/armor/v4/A00.glb",
+    "armor/A01.glb": "assets/models/armor/v4/A01.glb",
+    "armor/A02.glb": "assets/models/armor/v4/A02.glb",
+    "armor/A03.glb": "assets/models/armor/v4/A03.glb",
+    "armor/A04.glb": "assets/models/armor/v4/A04.glb",
+    "armor/A05.glb": "assets/models/armor/v4/A05.glb",
+    "animations/uppercut_air.bam": "assets/animations/uppercut_air_120fps.bam"
+  }
+}

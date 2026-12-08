@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "source_sha256": "a0c43cbfff419f8e49e2113aebc9bd055c24f2699e1ddb841bf1bc5cff5afaae",
+  "source_frames": {
+    "save_select": 10,
+    "world": 25
+  },
+  "source_sprites": {
+    "background": 233,
+    "world": 1141
+  },
+  "image_root_bounds": [
+    -24.0,
+    1219.55,
+    -191.9,
+    414.35
+  ],
+  "save_stage": [
+    800,
+    400
+  ],
+  "save_slot_centers": [
+    [
+      402,
+      124
+    ],
+    [
+      402,
+      231
+    ],
+    [
+      402,
+      337
+    ]
+  ],
+  "save_parts": {
+    "slot": 385,
+    "filled_shape": 347,
+    "empty_frame": 2,
+    "font": 348
+  },
+  "note": "Original UI artwork; destination positions are original main-frame-25 placements. Runtime terrain remains 3-D."
+}

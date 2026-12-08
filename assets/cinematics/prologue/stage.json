@@ -1,0 +1,14 @@
+{
+ "water_z": 0.0,
+ "deck_z": 0.35,
+ "boat_center": [
+  0,
+  0
+ ],
+ "forward": "-Y",
+ "up": "+Z",
+ "boat_length": 4.2,
+ "boat_beam": 1.5,
+ "source": "SWF 1125 prol + fa5YuBMMcn8 3:35-4:05",
+ "sky": "white (KMP black sky is a capture artefact)"
+}

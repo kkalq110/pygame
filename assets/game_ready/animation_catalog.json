@@ -1,0 +1,47 @@
+{
+  "base": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Jump",
+    "Fall",
+    "Attack",
+    "Attack_Air",
+    "Hit_Ground",
+    "Hit_Air"
+  ],
+  "skills": [
+    "Uppercut",
+    "ChargeRun",
+    "ChargeAir",
+    "ChargeImpact",
+    "ChargeSlash"
+  ],
+  "tools": [
+    "WallHang"
+  ],
+  "god_variants": [
+    "GodUncharged",
+    "GodCharged"
+  ],
+  "display_modes": [
+    "body",
+    "emperor"
+  ],
+  "shared_skeleton_clips": {
+    "ChargeRun": "animations/ChargeRun.bam",
+    "ChargeAir": "animations/ChargeAir.bam",
+    "ChargeImpact": "animations/ChargeImpact.bam",
+    "ChargeSlash": "animations/ChargeSlash.bam",
+    "WallHang": "animations/WallHang.bam"
+  },
+  "god_models": {
+    "body": "god_of_pickaxe/normal_motion.glb",
+    "emperor": "god_of_pickaxe/armored_motion.glb"
+  },
+  "god_timing": "god_of_pickaxe/timing_profiles.json",
+  "god_gameplay_always_body": false,
+  "god_armor_policy": "Keep equipped A06 emperor armor throughout the skill; other armor selections retain their existing body display",
+  "god_empowered_condition": {"armor": "A06", "weapon": "W01", "fully_charged": true},
+  "god_empowered_effects": "effects/god_empowered/layout.json"
+}

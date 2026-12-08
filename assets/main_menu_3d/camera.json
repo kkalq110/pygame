@@ -1,0 +1,92 @@
+{
+  "source": "../source_blend/main_menu_3d_depth.blend",
+  "reference_resolution": [
+    1919,
+    979
+  ],
+  "camera_name": "Main_Menu_Reference_Camera",
+  "camera_type": "ORTHOGRAPHIC",
+  "camera_position_blender": [
+    -0.0,
+    -40.957603454589844,
+    28.678821563720703
+  ],
+  "camera_rotation_euler_blender": [
+    0.9599311947822571,
+    -0.0,
+    0.0
+  ],
+  "orthographic_width": 19.19,
+  "orthographic_height": 9.790000000000001,
+  "view_transform": "Standard",
+  "look": "None",
+  "exposure": 0,
+  "gamma": 1,
+  "ambient_strength": 0.32,
+  "ambient_color": [
+    1,
+    1,
+    1
+  ],
+  "lights": [
+    {
+      "name": "Soft_Shape_Key",
+      "type": "SUN",
+      "position": [
+        -12.0,
+        -10.0,
+        18.0
+      ],
+      "rotation": [
+        0.9057364463806152,
+        5.5921308472761666e-08,
+        -0.9652517437934875
+      ],
+      "energy": 3.0
+    }
+  ],
+  "menu_hit_regions_pixels": {
+    "story mode": [
+      843,
+      598,
+      1062,
+      656
+    ],
+    "challenge mode": [
+      803,
+      672,
+      1103,
+      727
+    ],
+    "help": [
+      910,
+      744,
+      996,
+      799
+    ],
+    "info": [
+      912,
+      813,
+      993,
+      869
+    ],
+    "made by   jiuter & noin": [
+      1582,
+      915,
+      1892,
+      957
+    ]
+  },
+  "style": "Reference-constrained sculpted surfaces with stone, soil and water PBR maps",
+  "material_revision": "Sculpted volumes with true 3-D lighting and contact shadows",
+  "reflection_environment": "reflection_environment.exr",
+  "reflection_environment_strength": 0.85,
+  "material_maps_embedded_in_glb": true,
+  "dimensional": {
+    "vertex_visibility": true,
+    "revision": 2,
+    "visibility_attribute": "COLOR_0",
+    "shadow_type": "Static visibility from actual 3-D BVH",
+    "reference_projected_outline_preserved": true
+  }
+}

@@ -1,0 +1,4098 @@
+{
+  "schema_version": 3,
+  "owner": "claude",
+  "updated": "2026-11-27",
+  "status_legend": {
+    "confirmed": "원작 영상에서 반복 측정했고 표본 간 모순이 없다",
+    "observed": "원작 영상에서 직접 보았다(형태·동작·횟수)",
+    "provisional": "원작 관측 범위 안에서 고른 작업값. 정확한 원작 수치는 아니다(범위 함께 표기)",
+    "observed_min": "원작에서 이 값 이상(또는 이하)만 확인했다",
+    "creator": "원작 제작자의 영상 자막 발언",
+    "wiki": "나무위키 기재. 재현하지 않았다",
+    "unconfirmed": "근거가 없다. runtime은 동작용 임시값이며 원작 수치가 아니다",
+    "swf_code": "원본 SWF AS2 코드에서 직접 읽은 값(monsters/observations/swf_monsters.json). 승인 2026-11-27",
+    "invalidated": "이전 판정 규칙의 오류로 무효가 된 값. 원문은 보존한다"
+  },
+  "sources": {
+    "creator_part1": {
+      "url": "https://www.youtube.com/watch?v=dqXW0oZjwjQ",
+      "file": "assets/reference_maps/video_sources/creator_part1/source.mp4",
+      "video": "640x320 30fps",
+      "game": "SWF8 800x400 60fps"
+    },
+    "creator_part2": {
+      "url": "https://www.youtube.com/watch?v=Djn_Wfse8ls",
+      "file": "assets/reference_maps/video_sources/creator_part2/source.mp4"
+    },
+    "namuwiki": {
+      "url": "https://namu.wiki/w/The%20God%20of%20Gockgang-E",
+      "checked": "2026-11-25"
+    },
+    "raw_observations": "monsters/observations/creator_part1_bar.json (monsters/tools/measure_video.py)",
+    "derived_observations": "monsters/observations/summary.json (python -m monsters.evidence)"
+  },
+  "hp_method": "2026-11-27부터 HP와 접촉 피해는 원본 AS2 load 스크립트의 base+random(n) 범위다(인스턴스별). create_monster(source_label, source_instance, seed)가 그 범위에서 재현 가능하게 뽑는다. 아래 hp.range와 runtime은 species 기본 원본 레이블의 첫 인스턴스 값이다. 이전 영상 기반 값은 각 hp.video_observation에 원문 그대로 보존했다.",
+  "attack_speed": {
+    "basis": "A 유지로 같은 대상을 연속 명중한 간격. derived_observations.attack_interval이 원본이다",
+    "provenance_note": "간격 자체와 1스윙=1타는 관측(observed), 무기 식별은 W07 관측 / W00 추론, 완력0은 추론, 게임프레임은 환산(derived). 상세: summary.json baseline_provenance",
+    "W00": {
+      "status": "confirmed",
+      "game_frames_per_hit": 13,
+      "seconds_per_hit": 0.2174,
+      "error_seconds": 0.0333,
+      "interval": "observed",
+      "weapon_identity": "inferred",
+      "strength_zero": "inferred"
+    },
+    "W07": {
+      "status": "confirmed",
+      "game_frames_per_hit": 8,
+      "seconds_per_hit": 0.1333,
+      "error_seconds": 0.0333,
+      "interval": "observed",
+      "weapon_identity": "observed",
+      "strength_zero": "inferred"
+    },
+    "W05": {
+      "status": "unconfirmed",
+      "reason": "칼 구간(17:33-18:32)은 적이 2타 안에 죽어 연속 간격 표본이 없다"
+    },
+    "W03": {
+      "status": "unconfirmed",
+      "reason": "creator_part2 34:43 해마해머 '넘 느려'는 발언뿐, 장착 구간 미측정"
+    },
+    "ratio_sang_over_jung": {
+      "status": "confirmed",
+      "value": 1.625,
+      "note": "item_stats.ATTACK_RATES 상/중 = 1.25. 변경은 root 결정"
+    },
+    "strength_training": {
+      "status": "unconfirmed",
+      "before": null,
+      "after": null,
+      "reason": "제작자 1/2부 자막에 완력 구매 없음(2부 1:31은 체력). W07 구간 앞뒤 간격이 4.0/4.0 영상프레임으로 같아 숨은 공속 변화(>=2 게임프레임)도 없다"
+    }
+  },
+  "species": {
+    "flower_hopper": {
+      "display_name": "점프 꽃",
+      "implemented": true,
+      "source_names": [
+        "점프하는 꽃[wiki]",
+        "꽃 몬스터[직접플레이 2026-11-08]"
+      ],
+      "region": "널븐 평야(1지역), 보스 거대 꽃 동반",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 3:06.9, 3:43.5, 6:16.9",
+        "text": "별 모양 꽃머리(꽃잎 5~6), 짧은 줄기, 휘어진 잎 두 장이 다리, 웅크린 자세, 플레이어 키의 0.35~0.45배, 무리"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 17,
+        "range": [
+          15,
+          19
+        ],
+        "code": "15 + random(5)",
+        "default_source": {
+          "label": "fy1",
+          "instance": "flower1",
+          "character_id": 2318
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "4": 5,
+            "5": 4
+          },
+          "reference_weapon": "W00",
+          "reference_damage": 4,
+          "range": [
+            13,
+            20
+          ],
+          "runtime": 17,
+          "evidence": "summary.complete_kills_W00.flower_hopper, mean drop 57.8px -> 4.12 hits",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 6,
+        "range": [
+          5,
+          7
+        ],
+        "code": "5 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 receive_damage(10)과 같은 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.35
+      },
+      "movement": {
+        "status": "observed",
+        "text": "발판 사이를 점프로 옮겨 다니며 따라온다",
+        "hop_interval_s": {
+          "status": "unconfirmed",
+          "runtime": 0.9
+        },
+        "hop_speed": {
+          "status": "unconfirmed",
+          "runtime": 2.6
+        },
+        "hop_vz": {
+          "status": "unconfirmed",
+          "runtime": 6.0
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 9.0
+        }
+      },
+      "attack": {
+        "status": "observed",
+        "text": "접촉 피해. 판정 창은 미확인",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 1.1
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.55
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.2174,
+        "runtime": 0.25,
+        "basis": "W00 연타 간격마다 맞아도 경직이 계속됨"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2318,
+        "instance_prefix": "flower",
+        "labels": [
+          "clg2",
+          "d1",
+          "d2",
+          "fy1",
+          "fy4",
+          "gs4"
+        ]
+      }
+    },
+    "flower_man": {
+      "display_name": "꽃맨",
+      "implemented": true,
+      "source_names": [
+        "인간 형태의 꽃(꽃맨)[wiki]"
+      ],
+      "region": "널븐 평야(1지역)",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 3:16.4-3:23, 3:34.4, 6:01.9",
+        "text": "가는 막대형 인간 몸, 별 모양 꽃머리(꽃잎 5~6), 팔을 아래로 늘어뜨림, 플레이어 키의 0.9~1.0배, 4~5마리가 줄지어 다가옴"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 30,
+        "range": [
+          28,
+          32
+        ],
+        "code": "28 + random(5)",
+        "default_source": {
+          "label": "fy2",
+          "instance": "floman1",
+          "character_id": 2537
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "7": 6,
+            "8": 2
+          },
+          "reference_weapon": "W00",
+          "reference_damage": 4,
+          "range": [
+            25,
+            32
+          ],
+          "runtime": 29,
+          "evidence": "summary.complete_kills_W00.flower_man, mean drop 32.9px -> 7.24 hits",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 8,
+        "range": [
+          7,
+          9
+        ],
+        "code": "7 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.35
+      },
+      "movement": {
+        "status": "wiki",
+        "text": "패턴 없이 다가오기만 한다. 영상에서도 걷기만 관측",
+        "run_speed": {
+          "status": "unconfirmed",
+          "runtime": 1.4
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 9.0
+        }
+      },
+      "attack": {
+        "status": "unconfirmed",
+        "text": "공격 모션 미관측. 런타임은 짧은 팔 휘두름 접촉 창",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 0.95
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.3
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.3
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 0.0
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.8
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.2174,
+        "runtime": 0.25,
+        "basis": "3:16-3:23 연타 중 제자리"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2537,
+        "instance_prefix": "floman",
+        "labels": [
+          "fy2",
+          "fy3"
+        ]
+      }
+    },
+    "quadruped_wolf": {
+      "display_name": "개(판자 문 사족)",
+      "implemented": true,
+      "model_name_note": "quadruped_wolf는 이미 export된 모델 호환용 id다. 원작 이름은 '개'",
+      "source_names": [
+        "개[wiki]"
+      ],
+      "region": "널븐 평야, 포킹 숲 첫 구역, 이토준지 호수(변종: 멈칫 뒤 점프 돌진[wiki])",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 3:34.4, 6:10.6, 6:11.0, 7:01.3(확대)",
+        "text": "마른 사냥개 체형, 등이 활처럼 굽음, 가늘고 긴 다리, 위로 말린 가는 꼬리, 머리를 낮게 듦. 입에 직사각형 판자(흰 가로줄)를 물어 머리 앞으로 수평으로 내밀고 있다. 판자 길이는 머리의 약 1.5배"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 40,
+        "range": [
+          38,
+          43
+        ],
+        "code": "38 + random(6)",
+        "default_source": {
+          "label": "fy3",
+          "instance": "dog1",
+          "character_id": 2544
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "9": 2,
+            "10": 1
+          },
+          "reference_weapon": "W00",
+          "reference_damage": 4,
+          "range": [
+            33,
+            40
+          ],
+          "runtime": 37,
+          "evidence": "summary.complete_kills_W00.quadruped_wolf, mean drop 25.6px -> 9.28 hits",
+          "conflict": {
+            "status": "unconfirmed",
+            "text": "숲(7:01, 형광등 12)에서는 4~5타. 공격력 12라면 HP 약 55. 지역 개체 차이 / 실데미지 / 둔기-절단 상성 미확인"
+          },
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 9,
+        "range": [
+          8,
+          10
+        ],
+        "code": "8 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.5
+      },
+      "movement": {
+        "status": "wiki",
+        "text": "패턴 없이 다가온다(평야)",
+        "run_speed": {
+          "status": "unconfirmed",
+          "runtime": 3.0
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 10.0
+        }
+      },
+      "attack": {
+        "status": "unconfirmed",
+        "text": "판자 문 채 머리 들이받기 돌진은 가독성용. 원작 평야 개는 접촉만 관측",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 1.4
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.3
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 4.5
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.6
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.1333,
+        "runtime": 0.25,
+        "basis": "형광등 연타 중 계속 경직(7:01.3-7:01.8)"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2544,
+        "instance_prefix": "dog",
+        "labels": [
+          "fy3",
+          "gs1",
+          "gs2"
+        ]
+      }
+    },
+    "cave_bat": {
+      "display_name": "박쥐",
+      "implemented": true,
+      "source_names": [
+        "박쥐[wiki]"
+      ],
+      "region": "려차 산 동굴(4지역), 거대 슬라임 보스 동반[wiki]",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 10:32.6-10:34.1(밝기 보정)",
+        "text": "웅크린 몸통, 위로 접힌/펄럭이는 날개, 처진 하체·꼬리, 플레이어 키의 0.5~0.7배, 2~3마리. 귀·이빨은 해상도 부족으로 미확인(양식화)"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 89,
+        "range": [
+          85,
+          94
+        ],
+        "code": "85 + random(10)",
+        "default_source": {
+          "label": "sn3",
+          "instance": "bat1",
+          "character_id": 2675
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "candidate": 89,
+          "range": null,
+          "runtime": 89,
+          "basis": "10:34.63 구간(형광등) 7~8타. 대상이 박쥐인지, 형광등 실데미지가 얼마인지 미확정",
+          "hp_status_original": "unconfirmed"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 19,
+        "range": [
+          18,
+          20
+        ],
+        "code": "18 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.3
+      },
+      "movement": {
+        "status": "observed",
+        "text": "떠서 상하로 흔들리다 내려온다",
+        "hover_height": {
+          "status": "unconfirmed",
+          "runtime": 1.9
+        },
+        "fly_speed": {
+          "status": "unconfirmed",
+          "runtime": 2.6
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 9.0
+        }
+      },
+      "attack": {
+        "status": "observed",
+        "text": "하강 접근(10:33.0-10:33.5)",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 2.6
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.35
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.45
+        },
+        "dive_speed": {
+          "status": "unconfirmed",
+          "runtime": 5.5
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.8
+        }
+      },
+      "hit_stun_s": {
+        "status": "wiki",
+        "runtime": 0.3,
+        "basis": "공격받으면 경직[wiki]"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2675,
+        "instance_prefix": "bat",
+        "labels": [
+          "sn3",
+          "sn4"
+        ]
+      }
+    },
+    "big_flower": {
+      "display_name": "거대 꽃(1지역 보스)",
+      "implemented": true,
+      "boss": true,
+      "source_names": [
+        "커다란 꽃[wiki]",
+        "1탄 보스 거대꽃[creator 1:3:43]"
+      ],
+      "region": "널븐 평야 끝",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 3:43.5-3:49.2",
+        "text": "거대 별 모양 꽃머리(꽃잎 5), 꽃잎 테두리에 흰 톱니(이빨) 점선, 굵은 줄기, 큰 잎 3~4장이 다리처럼 바닥을 디딤, 플레이어 키의 2.2~2.5배"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 235,
+        "range": [
+          220,
+          250
+        ],
+        "code": "220 + random(31)",
+        "default_source": {
+          "label": "fy4",
+          "instance": "bossflower",
+          "character_id": 2564
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "58": 1
+          },
+          "hits_range": [
+            58,
+            60
+          ],
+          "reference_weapon": "W00",
+          "reference_damage": 4,
+          "range": [
+            229,
+            240
+          ],
+          "runtime": 238,
+          "evidence": "summary.boss[0]: 17.5s 연타, 4px 단계 58회, 238/4=59.5",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 11,
+        "range": [
+          10,
+          12
+        ],
+        "code": "10 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 고정값. 원작 물기 피해 미측정"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 1.1
+      },
+      "escort": {
+        "status": "observed",
+        "species": "flower_hopper",
+        "count": 2,
+        "evidence": "3:43.5 등장 시 점프 꽃 2마리(위키 동일)"
+      },
+      "movement": {
+        "status": "wiki",
+        "text": "느리다",
+        "run_speed": {
+          "status": "unconfirmed",
+          "runtime": 0.7
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 14.0
+        }
+      },
+      "attack": {
+        "status": "observed",
+        "text": "꽃머리를 앞 바닥까지 휘둘러 무는 긴 리치 공격(3:46.4). 공격 후 딜레이[wiki]",
+        "damage": {
+          "status": "swf_code",
+          "runtime": 30,
+          "evidence": "fy4 frame 180, PlaceObject2_2564_12: A.hit"
+        },
+        "gs4_damage": {
+          "status": "swf_code",
+          "runtime": 35,
+          "evidence": "gs4 frame 200, PlaceObject2_2564_12: A.hit"
+        },
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 2.8
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.7
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.35
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 0.0
+        },
+        "recover_s": {
+          "status": "wiki",
+          "runtime": 1.2
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed",
+        "runtime": 0.0,
+        "basis": "W00 연타 중에도 물기 동작(3:46.4) -> 경직 없음"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2564,
+        "instance_prefix": "bossflower",
+        "labels": [
+          "fy4",
+          "gs4"
+        ]
+      }
+    },
+    "mushroom_hopper": {
+      "display_name": "점프 버섯맨",
+      "implemented": true,
+      "source_names": [
+        "점프하는 버섯맨[wiki]",
+        "버섯돌이[creator 1:7:14 '괴팍하고 사나운 버섯돌이']"
+      ],
+      "region": "포킹 숲(2지역) 첫 구역, 개와 함께",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 7:10.5, 7:11.8, 7:13.2, 7:14.0(확대), 7:20.3, 7:23.7",
+        "text": "점박이 반구형 갓(어두운 회색, 밝은 회색 점 6~9개, 몸보다 넓음), 땅딸막한 몸통, 짧은 O자 다리, 짧게 늘어진 팔, 키는 플레이어의 약 0.55배. 얼굴 세부는 해상도 부족으로 미확인"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 71,
+        "range": [
+          67,
+          76
+        ],
+        "code": "67 + random(10)",
+        "default_source": {
+          "label": "gs2",
+          "instance": "busut1",
+          "character_id": 2595
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "6": 2
+          },
+          "reference_weapon": "W07",
+          "reference_damage": 12,
+          "range": [
+            61,
+            72
+          ],
+          "runtime": 70,
+          "note": "W07 형광등 사용자 제공 공격력 12 기준. 형광등 실데미지는 미확인(숲 개 4~5타 모순)이므로 HP는 범위만, 처치 타수가 원작 관측값",
+          "evidence": "summary.complete_kills_W07.mushroom_hopper (7:11.5, 7:19.8 구간, 평균 감소 39px)",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 11,
+        "range": [
+          10,
+          12
+        ],
+        "code": "10 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.35
+      },
+      "movement": {
+        "status": "wiki",
+        "text": "점프하며 다가온다[wiki]. 이 영상 구간에서는 제자리에 서 있는 모습만 관측(7:09.75-7:11)",
+        "hop_interval_s": {
+          "status": "unconfirmed",
+          "runtime": 1.1
+        },
+        "hop_speed": {
+          "status": "unconfirmed",
+          "runtime": 2.2
+        },
+        "hop_vz": {
+          "status": "unconfirmed",
+          "runtime": 5.5
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 8.0
+        }
+      },
+      "attack": {
+        "status": "unconfirmed",
+        "text": "공격 모션 미관측. 런타임은 갓 박치기 접촉 창",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 0.9
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.3
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.6
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.1333,
+        "runtime": 0.25,
+        "basis": "형광등 연타 중 경직(7:11.8, 7:14.0)"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2595,
+        "instance_prefix": "busut",
+        "labels": [
+          "gs2",
+          "gs3"
+        ]
+      }
+    },
+    "mountain_snake": {
+      "display_name": "뱀(코브라형 이름은 작업명)",
+      "implemented": true,
+      "source_names": [
+        "뱀[wiki]"
+      ],
+      "model_name_note": "root 요청명 '코브라'. 원작 확대(8:23, 8:25, 9:54, 9:57)에서 후드는 보이지 않아 id는 mountain_snake",
+      "region": "려차 산(4지역) 경사 길",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 8:23.0, 8:25.0, 9:54.0, 9:57.0(확대)",
+        "text": "검은 뱀. 몸은 바닥을 따라 S자 물결, 머리를 들어 올림(플레이어 무릎~허벅지 높이), 흰 눈, 가늘어지는 꼬리. 후드·혀·이빨은 미관측"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 107,
+        "range": [
+          100,
+          114
+        ],
+        "code": "100 + random(15)",
+        "default_source": {
+          "label": "sn1",
+          "instance": "bam1",
+          "character_id": 2642
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "8": 2,
+            "9": 2
+          },
+          "reference_weapon": "W07",
+          "reference_damage": 12,
+          "range": [
+            85,
+            108
+          ],
+          "runtime": 100,
+          "note": "W07 형광등 사용자 제공 공격력 12 기준. 형광등 실데미지는 미확인(숲 개 4~5타 모순)이므로 HP는 범위만, 처치 타수가 원작 관측값",
+          "evidence": "summary.complete_kills_W07.mountain_snake (8:23.9, 8:26.4, 9:54.7, 9:57.1, 평균 감소 28px)",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 15,
+        "range": [
+          14,
+          16
+        ],
+        "code": "14 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.45
+      },
+      "movement": {
+        "status": "wiki",
+        "text": "이동 속도가 빠르다[wiki]. 영상에서는 경사 위에서 머리를 든 채 대기·접근",
+        "run_speed": {
+          "status": "unconfirmed",
+          "runtime": 3.4
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 9.0
+        }
+      },
+      "attack": {
+        "status": "unconfirmed",
+        "text": "물기 동작 미관측. 런타임은 목을 젖혔다 내뻗는 물기",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 1.2
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.3
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.2
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 3.0
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.6
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.1333,
+        "runtime": 0.25,
+        "basis": "형광등 연타 중 경직(8:24, 9:58)"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2642,
+        "instance_prefix": "bam",
+        "labels": [
+          "sn1"
+        ]
+      }
+    },
+    "club_goblin": {
+      "display_name": "고블린(가시 곤봉)",
+      "implemented": true,
+      "source_names": [
+        "고블린[wiki]"
+      ],
+      "region": "려차 산(4지역), 롤크스듬스 캐니언[wiki]",
+      "appearance": {
+        "status": "observed",
+        "evidence": "creator_part1 8:33.5, 8:35.0(확대), 10:03.6",
+        "text": "구부정한 몸, 둥글게 솟은 등, 길고 뾰족한 코와 흰 눈의 대머리, 짧은 O자 다리, 오른손에 가시 박힌 곤봉을 어깨 위로 세워 듦, 허리에 해진 천(추정). 키는 플레이어의 약 0.85배"
+      },
+      "alert": {
+        "status": "observed",
+        "text": "플레이어를 발견하면 머리 위 '!!' 말풍선(8:32.0-8:33.5, 10:03.6)",
+        "bubble_s": {
+          "status": "unconfirmed",
+          "runtime": 1.5
+        }
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 127,
+        "range": [
+          120,
+          134
+        ],
+        "code": "120 + random(15)",
+        "default_source": {
+          "label": "sn1",
+          "instance": "gob1",
+          "character_id": 2649
+        },
+        "per_instance": "swf_monsters.json instances (지역별 변종 포함)",
+        "video_observation": {
+          "kills_observed": {
+            "10": 8,
+            "11": 5
+          },
+          "reference_weapon": "W07",
+          "reference_damage": 12,
+          "range": [
+            109,
+            132
+          ],
+          "runtime": 124,
+          "note": "W07 형광등 사용자 제공 공격력 12 기준. 형광등 실데미지는 미확인(숲 개 4~5타 모순)이므로 HP는 범위만, 처치 타수가 원작 관측값",
+          "evidence": "summary.complete_kills_W07.club_goblin (8:32-8:52, 10:03-10:31, 평균 감소 23px)",
+          "kills_status": "invalidated: ≤10px 처치 판정 오류. 바 = 0 엄격 재집계 참고",
+          "hp_status_original": "provisional"
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 14,
+        "range": [
+          13,
+          15
+        ],
+        "code": "13 + random(3)",
+        "rule": "core: 접촉 시 j_hp -= mdmg - dp (mdmg > dp일 때)",
+        "previous": {
+          "status": "unconfirmed",
+          "runtime": 10,
+          "runtime_basis": "core hostile 허수아비 값"
+        }
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.4
+      },
+      "movement": {
+        "status": "unconfirmed",
+        "text": "걸어서 접근(런타임). 위키: 전용 공격 모션과 점프 패턴",
+        "run_speed": {
+          "status": "unconfirmed",
+          "runtime": 1.8
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 9.0
+        }
+      },
+      "attack": {
+        "status": "wiki",
+        "text": "전용 공격 모션[wiki]. 영상 구간에서는 휘두르기 전에 처치되어 미관측. 런타임은 곤봉 내려찍기, 점프 패턴은 미구현",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 1.3
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 0.0
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.7
+        }
+      },
+      "hit_stun_s": {
+        "status": "observed_min",
+        "value": 0.1333,
+        "runtime": 0.25,
+        "basis": "형광등 연타 중 경직(8:32.3-8:35.6)"
+      },
+      "death": {
+        "status": "observed",
+        "burst_s": 0.3
+      },
+      "swf": {
+        "character_id": 2649,
+        "instance_prefix": "gob",
+        "labels": [
+          "gi1",
+          "gi2",
+          "sn1",
+          "sn2",
+          "sn3"
+        ]
+      }
+    },
+    "intro_zombie": {
+      "display_name": "구루병 좀비",
+      "implemented": true,
+      "source_names": [
+        "d3 zombie"
+      ],
+      "region": "고향 섬 절벽 꼭대기",
+      "appearance": {
+        "status": "observed",
+        "evidence": "fa5YuBMMcn8 2:55-3:15; user OP video",
+        "text": "구부정한 진회색 근육질, 머리 표면에 그린 흰 눈과 입/치아"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 30,
+        "range": [
+          30,
+          30
+        ],
+        "code": "30",
+        "default_source": {
+          "label": "d3",
+          "instance": "zombie",
+          "character_id": 2334
+        }
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 5,
+        "range": [
+          5,
+          5
+        ],
+        "code": "5",
+        "rule": "접촉, 5>dp일 때 5-dp"
+      },
+      "body_radius": {
+        "status": "unconfirmed",
+        "runtime": 0.4
+      },
+      "movement": {
+        "status": "swf_code",
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.75
+        },
+        "detect_range": {
+          "status": "unconfirmed",
+          "runtime": 1000
+        },
+        "text": "s=.5px/frame at60fps/40px per m; direction refreshed every120frames. 3D XY pursuit is adapted."
+      },
+      "attack": {
+        "status": "wiki",
+        "text": "원작 접촉 피해. 별도 휘두르기/돌진 피해를 가정하지 않음.",
+        "range": {
+          "status": "unconfirmed",
+          "runtime": 1.3
+        },
+        "windup_s": {
+          "status": "unconfirmed",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "unconfirmed",
+          "runtime": 0.25
+        },
+        "lunge_speed": {
+          "status": "unconfirmed",
+          "runtime": 0
+        },
+        "recover_s": {
+          "status": "unconfirmed",
+          "runtime": 0.7
+        }
+      },
+      "hit_stun_s": {
+        "status": "unconfirmed",
+        "runtime": 0.18
+      },
+      "death": {
+        "status": "unconfirmed",
+        "burst_s": 0.3,
+        "note": "intro zombie surrenders; generic debris burst disabled"
+      },
+      "swf": {
+        "character_id": 2334,
+        "instance_prefix": "zombie",
+        "labels": [
+          "d3"
+        ]
+      },
+      "boss": false
+    },
+    "canyon_harpy": {
+      "display_name": "하피",
+      "implemented": true,
+      "appearance": {
+        "status": "observed",
+        "evidence": "SWF 2026-11-28 model build"
+      },
+      "hp": {
+        "runtime": 80,
+        "status": "swf_code",
+        "range": [
+          80,
+          89
+        ],
+        "code": "80 + random(10)"
+      },
+      "contact_damage": {
+        "runtime": 0,
+        "status": "swf_code",
+        "code": null,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "hit_stun_s": {
+        "runtime": 0.15,
+        "status": "unconfirmed"
+      },
+      "body_radius": {
+        "runtime": 0.55,
+        "status": "observed"
+      },
+      "movement": {
+        "detect_range": {
+          "runtime": 16,
+          "status": "swf_code"
+        },
+        "run_speed": {
+          "runtime": 1.0,
+          "status": "swf_code"
+        },
+        "hover_height": {
+          "runtime": 3.0,
+          "status": "unconfirmed"
+        },
+        "fly_speed": {
+          "runtime": 1.0,
+          "status": "swf_code"
+        },
+        "dive_speed": {
+          "runtime": 4.0,
+          "status": "unconfirmed"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 10,
+          "status": "swf_code"
+        },
+        "windup_s": {
+          "runtime": 0.5833,
+          "status": "swf_code"
+        },
+        "active_s": {
+          "runtime": 0.2,
+          "status": "unconfirmed"
+        },
+        "recover_s": {
+          "runtime": 3.8,
+          "status": "swf_code"
+        },
+        "lunge_speed": {
+          "runtime": 0,
+          "status": "unconfirmed"
+        },
+        "dive_speed": {
+          "runtime": 4,
+          "status": "unconfirmed"
+        }
+      },
+      "death": {
+        "burst_s": 0.4,
+        "status": "observed"
+      },
+      "boss": false,
+      "ranged": {
+        "projectile": "harpy_bolt",
+        "speed": 13.5,
+        "damage": 25,
+        "projectile_hp": 20,
+        "attack_period_s": [
+          3.67,
+          3.98
+        ],
+        "contact": false
+      }
+    },
+    "great_harpy": {
+      "display_name": "큰 하피",
+      "implemented": true,
+      "appearance": {
+        "status": "observed",
+        "evidence": "SWF 2026-11-28 model build"
+      },
+      "hp": {
+        "runtime": 95,
+        "status": "swf_code",
+        "range": [
+          95,
+          109
+        ],
+        "code": "95 + random(15)"
+      },
+      "contact_damage": {
+        "runtime": 0,
+        "status": "swf_code",
+        "code": null,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "hit_stun_s": {
+        "runtime": 0.15,
+        "status": "unconfirmed"
+      },
+      "body_radius": {
+        "runtime": 0.55,
+        "status": "observed"
+      },
+      "movement": {
+        "detect_range": {
+          "runtime": 16,
+          "status": "swf_code"
+        },
+        "run_speed": {
+          "runtime": 1.2,
+          "status": "swf_code"
+        },
+        "hover_height": {
+          "runtime": 4.2,
+          "status": "unconfirmed"
+        },
+        "fly_speed": {
+          "runtime": 1.2,
+          "status": "swf_code"
+        },
+        "dive_speed": {
+          "runtime": 4.0,
+          "status": "unconfirmed"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 11.25,
+          "status": "swf_code"
+        },
+        "windup_s": {
+          "runtime": 0.5,
+          "status": "swf_code"
+        },
+        "active_s": {
+          "runtime": 0.2,
+          "status": "unconfirmed"
+        },
+        "recover_s": {
+          "runtime": 3.8,
+          "status": "swf_code"
+        },
+        "lunge_speed": {
+          "runtime": 0,
+          "status": "unconfirmed"
+        },
+        "dive_speed": {
+          "runtime": 4,
+          "status": "unconfirmed"
+        }
+      },
+      "death": {
+        "burst_s": 0.4,
+        "status": "observed"
+      },
+      "boss": false,
+      "ranged": {
+        "projectile": "harpy_bolt",
+        "speed": 13.5,
+        "damage": 25,
+        "projectile_hp": 50,
+        "attack_period_s": [
+          3.67,
+          3.98
+        ],
+        "contact": false
+      }
+    },
+    "spore_flower": {
+      "display_name": "포자꽃",
+      "implemented": true,
+      "appearance": {
+        "status": "observed",
+        "evidence": "SWF 2026-11-28 model build"
+      },
+      "hp": {
+        "runtime": 565,
+        "status": "swf_code",
+        "range": [
+          540,
+          590
+        ],
+        "code": "540 + random(51)"
+      },
+      "contact_damage": {
+        "runtime": 0,
+        "status": "swf_code",
+        "code": null,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "hit_stun_s": {
+        "runtime": 0.15,
+        "status": "unconfirmed"
+      },
+      "body_radius": {
+        "runtime": 0.55,
+        "status": "observed"
+      },
+      "movement": {
+        "detect_range": {
+          "runtime": 16,
+          "status": "unconfirmed"
+        },
+        "run_speed": {
+          "runtime": 0,
+          "status": "swf_code"
+        },
+        "hover_height": {
+          "runtime": 0,
+          "status": "unconfirmed"
+        },
+        "fly_speed": {
+          "runtime": 0,
+          "status": "swf_code"
+        },
+        "dive_speed": {
+          "runtime": 4.0,
+          "status": "unconfirmed"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 14,
+          "status": "swf_code"
+        },
+        "windup_s": {
+          "runtime": 0.5833,
+          "status": "swf_code"
+        },
+        "active_s": {
+          "runtime": 0.2,
+          "status": "unconfirmed"
+        },
+        "recover_s": {
+          "runtime": 3.8,
+          "status": "swf_code"
+        },
+        "lunge_speed": {
+          "runtime": 0,
+          "status": "unconfirmed"
+        },
+        "dive_speed": {
+          "runtime": 4,
+          "status": "unconfirmed"
+        }
+      },
+      "death": {
+        "burst_s": 0.4,
+        "status": "observed"
+      },
+      "boss": true,
+      "ranged": {
+        "projectile": "spore",
+        "speed": 10.5,
+        "damage": 18,
+        "projectile_hp": 25,
+        "attack_period_s": [
+          2.3333333333333335,
+          3.316666666666667
+        ],
+        "windup_s": 0.6666666666666666,
+        "contact": false,
+        "stationary": true
+      }
+    },
+    "aureole_keeper": {
+      "display_name": "환륜의 신 아스테르",
+      "implemented": true,
+      "appearance": {
+        "status": "authored",
+        "evidence": "Original obsidian sentinel with a bronze armillary crown and a luminous turquoise core."
+      },
+      "hp": {
+        "runtime": 760,
+        "status": "authored"
+      },
+      "contact_damage": {
+        "runtime": 0,
+        "status": "authored"
+      },
+      "hit_stun_s": {
+        "runtime": 0,
+        "status": "authored"
+      },
+      "body_radius": {
+        "runtime": 1.15,
+        "status": "authored"
+      },
+      "movement": {
+        "detect_range": {
+          "runtime": 23,
+          "status": "authored"
+        },
+        "hover_height": {
+          "runtime": 0,
+          "status": "authored"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 23,
+          "status": "authored"
+        },
+        "windup_s": {
+          "runtime": 0.98,
+          "status": "authored"
+        },
+        "active_s": {
+          "runtime": 0.48,
+          "status": "authored"
+        },
+        "recover_s": {
+          "runtime": 1.18,
+          "status": "authored"
+        },
+        "phase_threshold": {
+          "runtime": 0.5,
+          "status": "authored"
+        },
+        "aim": {
+          "radius": {
+            "runtime": 2.35,
+            "status": "authored"
+          },
+          "damage": {
+            "runtime": 22,
+            "status": "authored"
+          },
+          "clearance": {
+            "runtime": 2.85,
+            "status": "authored"
+          }
+        },
+        "pulse": {
+          "radius": {
+            "runtime": 4.8,
+            "status": "authored"
+          },
+          "damage": {
+            "runtime": 30,
+            "status": "authored"
+          },
+          "clearance": {
+            "runtime": 0.86,
+            "status": "authored"
+          },
+          "windup_s": {
+            "runtime": 1.08,
+            "status": "authored"
+          }
+        },
+        "final_phase": {
+          "windup_factor": {
+            "runtime": 0.8,
+            "status": "authored"
+          },
+          "recover_factor": {
+            "runtime": 0.82,
+            "status": "authored"
+          },
+          "bonus_damage": {
+            "runtime": 8,
+            "status": "authored"
+          }
+        }
+      },
+      "death": {
+        "burst_s": 1.2,
+        "status": "authored"
+      },
+      "boss": true
+    },
+    "vorpal_rabbit": {
+      "display_name": "잿빛 질주자",
+      "implemented": true,
+      "appearance": {
+        "status": "authored",
+        "evidence": "Original segmented runner with monochrome body and crimson mask"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 365,
+        "code": "350 + random(31)",
+        "range": [
+          350,
+          380
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 18,
+        "code": "16 + random(4)",
+        "range": [
+          16,
+          19
+        ]
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.29
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 2.4,
+          "evidence": "gs1 speed midpoint, 40 px/m at 60 fps"
+        },
+        "sn2_run_speed": {
+          "status": "swf_code",
+          "runtime": 1.95,
+          "evidence": "sn2 speed midpoint"
+        },
+        "dodge_range": {
+          "status": "swf_code",
+          "runtime": 5.5,
+          "evidence": "monti retreats within 220 px when the player attacks"
+        },
+        "dodge_vz": {
+          "status": "swf_code",
+          "runtime": 4.5,
+          "evidence": "monti back jump jp=-3 px/f"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 5.5
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.3333333333333333,
+          "evidence": "monti load / enterFrame"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.5,
+          "evidence": "DefineSprite_2580 frame 31"
+        },
+        "active_s": {
+          "status": "swf_code",
+          "runtime": 0.6,
+          "evidence": "DefineSprite_2580 frames 31 to 66"
+        },
+        "launch_vz": {
+          "status": "swf_code",
+          "runtime": 6,
+          "evidence": "DefineSprite_2580 frame 31 jp=-4"
+        },
+        "lunge_speed": {
+          "status": "swf_code",
+          "runtime": 9,
+          "evidence": "DefineSprite_2580 speed midpoint: 6 px/f"
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 50,
+          "evidence": "DefineSprite_2580 frame 31"
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.26
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.18
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.32
+      }
+    },
+    "seokcheonhong": {
+      "display_name": "협곡의 칼날",
+      "implemented": true,
+      "boss": true,
+      "appearance": {
+        "status": "authored",
+        "evidence": "Original split-blade wing and plated mask in monochrome and crimson"
+      },
+      "hp": {
+        "status": "swf_code",
+        "runtime": 2275,
+        "code": "2200 + random(150)",
+        "range": [
+          2200,
+          2349
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 66,
+        "code": "65 + random(3)",
+        "range": [
+          65,
+          67
+        ]
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.95
+      },
+      "movement": {
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.75
+        },
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 1.95,
+          "evidence": "frame 245 speed midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 3.75,
+          "evidence": "frame 245 near/far switch at 150 px"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 3.3333333333333335,
+          "evidence": "frame 245 attack timer"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.5,
+          "evidence": "DefineSprite_2820 and DefineSprite_2795 frame 31"
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 4.5
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 65,
+          "evidence": "frame 245 A.hit"
+        },
+        "gust_speed": {
+          "status": "swf_code",
+          "runtime": 10.5,
+          "evidence": "frame 245 wind starts at 7 px/f"
+        },
+        "gust_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.2166666666666666,
+          "evidence": "DefineSprite_2795 frames 31-34 hold; frame 245 decays 0.1 px/f per frame"
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.8
+        }
+      },
+      "ranged": {
+        "projectile": "harpy_bolt",
+        "speed": 19.5,
+        "damage": 50,
+        "projectile_hp": 30
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      }
+    },
+    "cult_warden": {
+      "display_name": "지하 감시자",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 1075,
+        "code": "1000 + random(150)",
+        "range": [
+          1000,
+          1149
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 28,
+        "code": "25 + random(6)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Hoodless basalt sentry with ring shoulders and a square lantern"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.49
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.975,
+          "evidence": "frame 350 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.85
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 1.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 85,
+          "evidence": "frame 350/3152_22 A.hit"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "cult_boss": {
+      "display_name": "봉인의 집행자",
+      "implemented": true,
+      "boss": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 10050,
+        "code": "10000 + random(100)",
+        "range": [
+          10000,
+          10099
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 38,
+        "code": "35 + random(6)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Crimson seam, asymmetrical column armour and mechanical hand"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.85
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.8,
+          "evidence": "frame 355 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 3.125,
+          "evidence": "frame 355/3233_20 125 px near/far split"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.28
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 2.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 130,
+          "evidence": "frame 355 A.hit; separate from body mdmg"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "frame 355 enterFrame"
+        },
+        "projectile_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.48333333333333334,
+          "evidence": "DefineSprite_3207 f29"
+        },
+        "special_interval_s": {
+          "status": "swf_code",
+          "runtime": 10.0,
+          "evidence": "frame 355 stand-frame special counter"
+        },
+        "special_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "DefineSprite_3219 f40"
+        },
+        "special_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.5833333333333334,
+          "evidence": "frame 355 airborne burst spacing"
+        },
+        "special_vz": {
+          "status": "swf_code",
+          "runtime": 15.45,
+          "evidence": "frame 355 jp=-10.3, 40 px/m and 60 fps"
+        },
+        "ambush_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.4666666666666666,
+          "evidence": "DefineSprite_3207 f88 ends MQ11 ambush"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "ranged": {
+        "projectile": "cult_shard",
+        "speed": 5.25,
+        "damage": 200,
+        "projectile_hp": 50
+      }
+    },
+    "lake_jump_dog": {
+      "display_name": "물가 튀이",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 235,
+        "code": "220 + random(31)",
+        "range": [
+          220,
+          250
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 26,
+        "code": "25 + random(4)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Low long-legged runner with a single arcing back plate"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.32
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.9,
+          "evidence": "wt1 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 12
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 9
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 SWF frames before leap"
+        },
+        "active_s": {
+          "status": "swf_code",
+          "runtime": 0.6,
+          "evidence": "36 SWF frames of extra damage"
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.01
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        },
+        "leap_vz": {
+          "status": "swf_code",
+          "runtime": 6,
+          "evidence": "jp=-4 at 60 fps and 40 px/m"
+        },
+        "leap_speed_multiplier": {
+          "status": "swf_code",
+          "runtime": 8,
+          "evidence": "SWF leap speed multiplier"
+        },
+        "leap_damage_multiplier": {
+          "status": "swf_code",
+          "runtime": 2,
+          "evidence": "SWF dtemp * 2 in the leap window"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "lake_fishman": {
+      "display_name": "호수 돌격수",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 265,
+        "code": "250 + random(31)",
+        "range": [
+          250,
+          280
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 31,
+        "code": "30 + random(3)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Upright armoured shoal scout with gill vents"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.37
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.65,
+          "evidence": "wt2 through wt4 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.15
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.05
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.21
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "lake_mermaid": {
+      "display_name": "호수 유영수",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 145,
+        "code": "130 + random(30)",
+        "range": [
+          130,
+          159
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 0,
+        "code": null
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Low streamlined swimmer with a segmented tail and crescent fins"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.41
+      },
+      "movement": {
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 1.05,
+          "evidence": "wt3 and wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 10
+        },
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.6
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 10,
+          "evidence": "400 px attack threshold"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 frames before firing"
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.18
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.4
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 1.2
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      },
+      "ranged": {
+        "projectile": "lake_current",
+        "speed": 12.75,
+        "speed_by_source_label": {
+          "wt4": 9.75
+        },
+        "damage": 30,
+        "projectile_hp": 35,
+        "ignores_defense": true,
+        "attack_period_s": [
+          3.3333333333333335,
+          3.65
+        ],
+        "lead_time_s": 0.6666666666666666
+      }
+    },
+    "lake_ammonite": {
+      "display_name": "나선 갑각",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 425,
+        "code": "400 + random(50)",
+        "range": [
+          400,
+          449
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 22,
+        "code": "20 + random(4)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Low all-terrain shell on four pads, dimensional spiral ribs"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.46
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 12
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 9
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 SWF frames before leap"
+        },
+        "active_s": {
+          "status": "swf_code",
+          "runtime": 0.6,
+          "evidence": "36 SWF frames of extra damage"
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.01
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        },
+        "leap_vz": {
+          "status": "swf_code",
+          "runtime": 6,
+          "evidence": "jp=-4 at 60 fps and 40 px/m"
+        },
+        "leap_speed_multiplier": {
+          "status": "swf_code",
+          "runtime": 6,
+          "evidence": "SWF leap speed multiplier"
+        },
+        "leap_damage_multiplier": {
+          "status": "swf_code",
+          "runtime": 2,
+          "evidence": "SWF dtemp * 2 in the leap window"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "lake_mermaid_queen": {
+      "display_name": "호수의 파문",
+      "implemented": true,
+      "boss": false,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 1950,
+        "code": "1900 + random(100)",
+        "range": [
+          1900,
+          1999
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 0,
+        "code": null
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Larger crescent-wing swimmer with a layered monochrome crest"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.7
+      },
+      "movement": {
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 0.9,
+          "evidence": "wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 15
+        },
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.8
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 15,
+          "evidence": "frame 430 600 px far attack threshold"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.6
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.58
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 2.0
+        },
+        "wave": {
+          "range": {
+            "status": "swf_code",
+            "runtime": 6.75,
+            "evidence": "frame 430 270 px wave threshold"
+          },
+          "radius": {
+            "status": "authored",
+            "runtime": 1.3
+          },
+          "damage": {
+            "status": "swf_code",
+            "runtime": 150,
+            "evidence": "frame 430/3476_94 direct HP loss"
+          },
+          "height": {
+            "status": "authored",
+            "runtime": 2.5
+          }
+        },
+        "burst_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.06666666666666667,
+          "evidence": "DefineSprite_3452 f2,f6,f10"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      },
+      "ranged": {
+        "projectile": "lake_current",
+        "speed": 9.75,
+        "damage": 30,
+        "projectile_hp": 35,
+        "ignores_defense": true,
+        "attack_period_s": [
+          3.3333333333333335,
+          3.65
+        ],
+        "lead_time_s": 0.6666666666666666
+      }
+    },
+    "cult_guard": {
+      "display_name": "지하 경비",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 575,
+        "code": "500 + random(150)",
+        "range": [
+          500,
+          649
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 55,
+        "code": "50 + random(10)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Armored patrol with narrow steel visor, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.37
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.5833333333333335,
+          "evidence": "frame 345 speed midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.15
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.05
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.21
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "cult_wraith": {
+      "display_name": "회색 망령",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 325,
+        "code": "300 + random(50)",
+        "range": [
+          300,
+          349
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 51,
+        "code": "50 + random(3)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Faceted floating shroud, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.41
+      },
+      "movement": {
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 1.05,
+          "evidence": "wt3 and wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 10
+        },
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.55
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 10,
+          "evidence": "400 px attack threshold"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 frames before firing"
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.18
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.4
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 1.2
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "mine_scout": {
+      "display_name": "광산 정찰병",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 375,
+        "code": "350 + random(50)",
+        "range": [
+          350,
+          399
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 37,
+        "code": "35 + random(6)",
+        "range": [
+          35,
+          40
+        ]
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Low stone breastplate and embedded crimson lamps, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.49
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.975,
+          "evidence": "frame 350 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.85
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 1.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 60,
+          "evidence": "frame 470/480 A.hit"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "mine_roller": {
+      "display_name": "굴러가는 바위",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 425,
+        "code": "400 + random(50)",
+        "range": [
+          400,
+          449
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 18,
+        "code": "16 + random(4)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Segmented geological shell and short pads, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.46
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 12
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 9
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.8333333333333334,
+          "evidence": "50 frames before rolling leap"
+        },
+        "active_s": {
+          "status": "swf_code",
+          "runtime": 0.4166666666666667,
+          "evidence": "25 frames of charge contact"
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.01
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        },
+        "leap_vz": {
+          "status": "swf_code",
+          "runtime": 3.45,
+          "evidence": "jp=-2.3 with source scale"
+        },
+        "leap_speed_multiplier": {
+          "status": "swf_code",
+          "runtime": 9,
+          "evidence": "SWF temp * 9"
+        },
+        "leap_damage_multiplier": {
+          "status": "swf_code",
+          "runtime": 4,
+          "evidence": "SWF dtemp * 4"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "mine_wraith": {
+      "display_name": "광산 잔영",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 274,
+        "code": "250 + random(50)",
+        "range": [
+          250,
+          299
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 51,
+        "code": "50 + random(3)"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Narrow layered moving stone mask, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.41
+      },
+      "movement": {
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 1.05,
+          "evidence": "wt3 and wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 10
+        },
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.85
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 10,
+          "evidence": "400 px attack threshold"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 frames before firing"
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.18
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.4
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 1.2
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "mine_boss": {
+      "display_name": "광산의 문지기",
+      "implemented": true,
+      "hp": {
+        "status": "swf_code",
+        "runtime": 9450,
+        "code": "9000 + random(1000)",
+        "range": [
+          9000,
+          9999
+        ]
+      },
+      "contact_damage": {
+        "status": "swf_code",
+        "runtime": 0,
+        "code": null
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Fixed, wide column of fractured armour with carved stone hands, procedural"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 1.36
+      },
+      "movement": {
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.0
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 27.0
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "swf_code",
+          "runtime": 3.75,
+          "evidence": "DefineSprite_3775 frame10 distance threshold 150 px"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.42
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.29
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.5
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 35,
+          "evidence": "frame 485/3775_9 A.hit"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.8333333333333333,
+          "evidence": "frame 485/3775_9 idle attack counter"
+        },
+        "hands": {
+          "radius": {
+            "status": "authored",
+            "runtime": 1.8
+          },
+          "height": {
+            "status": "authored",
+            "runtime": 2.15
+          },
+          "windup_s": {
+            "status": "authored",
+            "runtime": 0.6
+          },
+          "active_s": {
+            "status": "authored",
+            "runtime": 0.28
+          },
+          "damage": {
+            "status": "swf_code",
+            "runtime": 150,
+            "evidence": "frame 485/3791_20 son1/son2 hit"
+          },
+          "worker_damage": {
+            "status": "swf_code",
+            "runtime": 10,
+            "evidence": "frame 485/2948_33 directly subtracts 10 per hand hit"
+          }
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "boss": true
+    },
+    "lake_moray": {
+      "display_name": "호수 심층의 업어",
+      "implemented": true,
+      "hp": {
+        "runtime": 5750,
+        "status": "swf_code",
+        "code": "5600 + random(300)",
+        "range": [
+          5600,
+          5899
+        ]
+      },
+      "contact_damage": {
+        "runtime": 80,
+        "status": "swf_code",
+        "code": "80"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Segmented stone eel with crescent jaw and crimson throat"
+      },
+      "body_radius": {
+        "runtime": 1.5,
+        "status": "authored"
+      },
+      "movement": {
+        "hover_height": {
+          "runtime": 0,
+          "status": "authored"
+        },
+        "detect_range": {
+          "runtime": 24,
+          "status": "authored"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 4.4,
+          "status": "authored"
+        },
+        "windup_s": {
+          "runtime": 0.6,
+          "status": "authored"
+        },
+        "active_s": {
+          "runtime": 0.39,
+          "status": "authored"
+        },
+        "recover_s": {
+          "runtime": 0.58,
+          "status": "authored"
+        },
+        "interval_s": {
+          "runtime": 3,
+          "status": "swf_code",
+          "evidence": "3518 dd >= 180"
+        },
+        "damage": {
+          "runtime": 100,
+          "status": "swf_code",
+          "evidence": "3518 A.hit rolls 95 + random(10)"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "boss": true,
+      "ranged": {
+        "projectile": "lake_current",
+        "speed": 7.575,
+        "damage": 30,
+        "projectile_hp": 35,
+        "ignores_defense": true,
+        "variants": {
+          "mass": {
+            "projectile": "moray_orb",
+            "speed": 3.75,
+            "damage": 75,
+            "projectile_hp": 125,
+            "ignores_defense": true
+          }
+        }
+      }
+    },
+    "fort_hexer": {
+      "display_name": "요새의 화살수",
+      "implemented": true,
+      "hp": {
+        "code": "250 + random(30)",
+        "range": [
+          250,
+          279
+        ],
+        "runtime": 264,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Grey floating lamp in an articulated metal cage"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.41
+      },
+      "movement": {
+        "fly_speed": {
+          "status": "swf_code",
+          "runtime": 1.05,
+          "evidence": "wt3 and wt4 AS2 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 10
+        },
+        "hover_height": {
+          "status": "authored",
+          "runtime": 0.6
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 5.0,
+          "status": "swf_code",
+          "evidence": "frame 495/3837 distance at most 200 px"
+        },
+        "windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "40 frames before firing"
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.18
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.4
+        },
+        "dive_speed": {
+          "status": "authored",
+          "runtime": 1.2
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      },
+      "ranged": {
+        "projectile": "fort_dart",
+        "speed": 11.25,
+        "damage": 28,
+        "projectile_hp": 25,
+        "windup_s": 0.6666666666666666,
+        "attack_period_s": [
+          1.3333333333333333,
+          1.3333333333333333
+        ]
+      }
+    },
+    "fort_soldier": {
+      "display_name": "요새 방패병",
+      "implemented": true,
+      "hp": {
+        "code": "530 + random(37)",
+        "range": [
+          530,
+          566
+        ],
+        "runtime": 548,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": "35 + random(3)",
+        "range": [
+          35,
+          37
+        ],
+        "runtime": 36,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Short helmet with inset lantern, circular shoulder armour"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.37
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.5833333333333335,
+          "evidence": "frame 345 speed midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.15
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.05
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.21
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "fort_raider": {
+      "display_name": "요새 습격수",
+      "implemented": true,
+      "hp": {
+        "code": "400 + random(35)",
+        "range": [
+          400,
+          434
+        ],
+        "runtime": 417,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": "20 + random(4)",
+        "range": [
+          20,
+          23
+        ],
+        "runtime": 21,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Alternating angular shoulder plating"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.49
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.975,
+          "evidence": "frame 350 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.85
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 1.8
+        },
+        "damage": {
+          "runtime": 55,
+          "status": "swf_code",
+          "evidence": "frame 495/3857 A.hit"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "fort_boss": {
+      "display_name": "요새의 파수근",
+      "implemented": true,
+      "hp": {
+        "code": "13000 + random(800)",
+        "range": [
+          13000,
+          13799
+        ],
+        "runtime": 13399,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Black armour with asymmetrical stacked fan blades"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.85
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.8,
+          "evidence": "frame 355 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 5.0,
+          "status": "swf_code",
+          "evidence": "frame 495 distance 200 px"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.28
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 2.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 130,
+          "evidence": "frame 355 A.hit; separate from body mdmg"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "frame 355 enterFrame"
+        },
+        "projectile_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.48333333333333334,
+          "evidence": "DefineSprite_3207 f29"
+        },
+        "special_interval_s": {
+          "status": "swf_code",
+          "runtime": 10.0,
+          "evidence": "frame 355 stand-frame special counter"
+        },
+        "special_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "DefineSprite_3219 f40"
+        },
+        "special_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.5833333333333334,
+          "evidence": "frame 355 airborne burst spacing"
+        },
+        "special_vz": {
+          "status": "swf_code",
+          "runtime": 15.45,
+          "evidence": "frame 355 jp=-10.3, 40 px/m and 60 fps"
+        },
+        "ambush_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.4666666666666666,
+          "evidence": "DefineSprite_3207 f88 ends MQ11 ambush"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "boss": true,
+      "attack_patterns": {
+        "frames": 135,
+        "attacks": [
+          {
+            "kind": "aim",
+            "damage": 120,
+            "radius": 2.5,
+            "windup": 0.66,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 2.0
+          },
+          {
+            "kind": "pulse",
+            "damage": 100,
+            "radius": 4.1,
+            "windup": 0.61,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 0.0
+          },
+          {
+            "kind": "aim",
+            "damage": 200,
+            "radius": 2.2,
+            "windup": 0.83,
+            "distance": "far",
+            "clearance": 2.0,
+            "offset": 0.0
+          },
+          {
+            "kind": "aim",
+            "damage": 100,
+            "radius": 3.25,
+            "windup": 0.66,
+            "distance": "far",
+            "clearance": 2.0,
+            "offset": 0.0
+          }
+        ],
+        "random_increment": true,
+        "evidence": "frame 495/3932 four attack hit clips and rng increment"
+      }
+    },
+    "citadel_trap": {
+      "display_name": "성채 함정",
+      "implemented": true,
+      "hp": {
+        "code": "500",
+        "range": [
+          500,
+          500
+        ],
+        "runtime": 500,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": "99999",
+        "range": [
+          99999,
+          99999
+        ],
+        "runtime": 99999,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Obsidian pressure node with recessed crimson indicator"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 1.36
+      },
+      "movement": {
+        "hover_height": {
+          "runtime": 0.0,
+          "status": "authored"
+        },
+        "detect_range": {
+          "runtime": 0.0,
+          "status": "authored"
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 0.0,
+          "status": "authored"
+        },
+        "windup_s": {
+          "runtime": 0.0,
+          "status": "authored"
+        },
+        "active_s": {
+          "runtime": 0.0,
+          "status": "authored"
+        },
+        "recover_s": {
+          "runtime": 0.0,
+          "status": "authored"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      }
+    },
+    "citadel_sentinel": {
+      "display_name": "성채 파수병",
+      "implemented": true,
+      "hp": {
+        "code": "800 + random(100)",
+        "range": [
+          800,
+          899
+        ],
+        "runtime": 849,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": "35 + random(3)",
+        "range": [
+          35,
+          37
+        ],
+        "runtime": 36,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Pale sweeper with folded wings of armour"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.49
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 0.975,
+          "evidence": "frame 350 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "status": "authored",
+          "runtime": 1.85
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.25
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 1.8
+        },
+        "damage": {
+          "runtime": 80,
+          "status": "swf_code",
+          "evidence": "su1 through su5 A.hit"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      }
+    },
+    "citadel_heavy": {
+      "display_name": "성채 중갑병",
+      "implemented": true,
+      "hp": {
+        "code": "1400 + random(35)",
+        "range": [
+          1400,
+          1434
+        ],
+        "runtime": 1417,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Layered stone shield and twin charcoal fins"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.37
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.5833333333333335,
+          "evidence": "frame 345 speed midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 11
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 2.8,
+          "status": "authored"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.05
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.21
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.34
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 0.0
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0.2
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.3
+      },
+      "attack_patterns": {
+        "frames": 135,
+        "attacks": [
+          {
+            "kind": "aim",
+            "damage": 70,
+            "radius": 1.85,
+            "windup": 0.46,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 1.15
+          },
+          {
+            "kind": "pulse",
+            "damage": 80,
+            "radius": 2.65,
+            "windup": 0.56,
+            "distance": "far",
+            "clearance": 2.0,
+            "offset": 1.68
+          }
+        ],
+        "evidence": "su2 to su5 4110 contact clips, two damages"
+      }
+    },
+    "citadel_champion": {
+      "display_name": "성채 투사",
+      "implemented": true,
+      "hp": {
+        "code": "8000 + random(505)",
+        "range": [
+          8000,
+          8504
+        ],
+        "runtime": 8252,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Heavy greaves with geometric grooves"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.85
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.8,
+          "evidence": "frame 355 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 4.1,
+          "status": "authored"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.28
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 2.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 130,
+          "evidence": "frame 355 A.hit; separate from body mdmg"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "frame 355 enterFrame"
+        },
+        "projectile_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.48333333333333334,
+          "evidence": "DefineSprite_3207 f29"
+        },
+        "special_interval_s": {
+          "status": "swf_code",
+          "runtime": 10.0,
+          "evidence": "frame 355 stand-frame special counter"
+        },
+        "special_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "DefineSprite_3219 f40"
+        },
+        "special_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.5833333333333334,
+          "evidence": "frame 355 airborne burst spacing"
+        },
+        "special_vz": {
+          "status": "swf_code",
+          "runtime": 15.45,
+          "evidence": "frame 355 jp=-10.3, 40 px/m and 60 fps"
+        },
+        "ambush_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.4666666666666666,
+          "evidence": "DefineSprite_3207 f88 ends MQ11 ambush"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "attack_patterns": {
+        "frames": 126,
+        "attacks": [
+          {
+            "kind": "aim",
+            "damage": 120,
+            "radius": 2.6,
+            "windup": 0.55,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 1.55
+          },
+          {
+            "kind": "aim",
+            "damage": 200,
+            "radius": 2.85,
+            "windup": 0.74,
+            "distance": "far",
+            "clearance": 2.0,
+            "offset": 0.0
+          }
+        ],
+        "evidence": "su5 4395 120/200 attacks"
+      }
+    },
+    "citadel_gate_boss": {
+      "display_name": "문 지키는 수호자",
+      "implemented": true,
+      "hp": {
+        "code": "25000",
+        "range": [
+          25000,
+          25000
+        ],
+        "runtime": 25000,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Crescent face shield and tall interlocking armour"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.85
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.8,
+          "evidence": "frame 355 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 4.45,
+          "status": "authored"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.28
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 2.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 130,
+          "evidence": "frame 355 A.hit; separate from body mdmg"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "frame 355 enterFrame"
+        },
+        "projectile_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.48333333333333334,
+          "evidence": "DefineSprite_3207 f29"
+        },
+        "special_interval_s": {
+          "status": "swf_code",
+          "runtime": 10.0,
+          "evidence": "frame 355 stand-frame special counter"
+        },
+        "special_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "DefineSprite_3219 f40"
+        },
+        "special_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.5833333333333334,
+          "evidence": "frame 355 airborne burst spacing"
+        },
+        "special_vz": {
+          "status": "swf_code",
+          "runtime": 15.45,
+          "evidence": "frame 355 jp=-10.3, 40 px/m and 60 fps"
+        },
+        "ambush_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.4666666666666666,
+          "evidence": "DefineSprite_3207 f88 ends MQ11 ambush"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "boss": true,
+      "attack_patterns": {
+        "frames": 120,
+        "attacks": [
+          {
+            "kind": "aim",
+            "damage": 150,
+            "radius": 2.55,
+            "windup": 0.61,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 1.5
+          },
+          {
+            "kind": "pulse",
+            "damage": 200,
+            "radius": 4.45,
+            "windup": 0.85,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 0.0
+          },
+          {
+            "kind": "aim",
+            "damage": 150,
+            "radius": 2.25,
+            "windup": 0.68,
+            "distance": "far",
+            "clearance": 2.0,
+            "offset": 0.0
+          },
+          {
+            "kind": "aim",
+            "damage": 99999,
+            "radius": 1.3,
+            "windup": 1.03,
+            "distance": "far",
+            "clearance": 0.85,
+            "offset": 0.0
+          }
+        ],
+        "retreat_below": 9000,
+        "evidence": "frame 510/4273 120 frames and 9000 HP shift"
+      }
+    },
+    "citadel_vanguard_boss": {
+      "display_name": "성채의 전위장",
+      "implemented": true,
+      "hp": {
+        "code": "15000 + random(500)",
+        "range": [
+          15000,
+          15499
+        ],
+        "runtime": 15249,
+        "status": "swf_code"
+      },
+      "contact_damage": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "runtime": 0,
+        "status": "swf_code"
+      },
+      "appearance": {
+        "status": "authored",
+        "evidence": "Grey axial hammer with a low crimson crest"
+      },
+      "body_radius": {
+        "status": "authored",
+        "runtime": 0.85
+      },
+      "movement": {
+        "run_speed": {
+          "status": "swf_code",
+          "runtime": 1.8,
+          "evidence": "frame 355 midpoint"
+        },
+        "detect_range": {
+          "status": "authored",
+          "runtime": 20
+        }
+      },
+      "attack": {
+        "range": {
+          "runtime": 5.0,
+          "status": "authored"
+        },
+        "windup_s": {
+          "status": "authored",
+          "runtime": 0.45
+        },
+        "active_s": {
+          "status": "authored",
+          "runtime": 0.28
+        },
+        "recover_s": {
+          "status": "authored",
+          "runtime": 0.52
+        },
+        "lunge_speed": {
+          "status": "authored",
+          "runtime": 2.8
+        },
+        "damage": {
+          "status": "swf_code",
+          "runtime": 130,
+          "evidence": "frame 355 A.hit; separate from body mdmg"
+        },
+        "interval_s": {
+          "status": "swf_code",
+          "runtime": 1.5,
+          "evidence": "frame 355 enterFrame"
+        },
+        "projectile_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.48333333333333334,
+          "evidence": "DefineSprite_3207 f29"
+        },
+        "special_interval_s": {
+          "status": "swf_code",
+          "runtime": 10.0,
+          "evidence": "frame 355 stand-frame special counter"
+        },
+        "special_windup_s": {
+          "status": "swf_code",
+          "runtime": 0.6666666666666666,
+          "evidence": "DefineSprite_3219 f40"
+        },
+        "special_spacing_s": {
+          "status": "swf_code",
+          "runtime": 0.5833333333333334,
+          "evidence": "frame 355 airborne burst spacing"
+        },
+        "special_vz": {
+          "status": "swf_code",
+          "runtime": 15.45,
+          "evidence": "frame 355 jp=-10.3, 40 px/m and 60 fps"
+        },
+        "ambush_duration_s": {
+          "status": "swf_code",
+          "runtime": 1.4666666666666666,
+          "evidence": "DefineSprite_3207 f88 ends MQ11 ambush"
+        }
+      },
+      "hit_stun_s": {
+        "status": "authored",
+        "runtime": 0
+      },
+      "death": {
+        "status": "authored",
+        "burst_s": 0.6
+      },
+      "boss": true,
+      "ranged": {
+        "projectile": "citadel_arrow",
+        "speed": 34.5,
+        "damage": 100,
+        "projectile_hp": 40
+      },
+      "attack_patterns": {
+        "frames": 200,
+        "attacks": [
+          {
+            "kind": "aim",
+            "damage": 200,
+            "radius": 2.6,
+            "windup": 0.65,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 1.6
+          },
+          {
+            "kind": "pulse",
+            "damage": 300,
+            "radius": 4.2,
+            "windup": 0.92,
+            "distance": "near",
+            "clearance": 2.0,
+            "offset": 0.0
+          },
+          {
+            "kind": "projectile",
+            "windup": 0.6,
+            "distance": "far"
+          }
+        ],
+        "hp_periods": [
+          [
+            0.45454545454545453,
+            130
+          ],
+          [
+            0.6666666666666666,
+            160
+          ]
+        ],
+        "random_increment": true,
+        "evidence": "frame 530/4523 health-dependent 200/160/130-frame trigger"
+      }
+    }
+  },
+  "catalog_not_implemented": {
+    "note": "자료 목록일 뿐 구현하지 않았다. 출처는 위키(재현 안 함), [creator] 표기는 제작자 발언, [관측]은 영상에서 확인",
+    "village": [
+      "구루병 좀비"
+    ],
+    "forest": [
+      "벌",
+      "보팔래빗(1/3 확률)[creator]",
+      "보스: 걷는 꽃 + 나무 위 씨앗 꽃[creator]"
+    ],
+    "mountain": [
+      "보스: 거대 슬라임(깨물기·삼단 미사일)[creator]"
+    ],
+    "canyon": [
+      "하피 여/남",
+      "보스: 석천홍(일반공격 4회 뒤 돌진)[creator]"
+    ],
+    "city": [
+      "모스맨",
+      "교주",
+      "흑드라군",
+      "집주인"
+    ],
+    "lake": [
+      "물고기인간",
+      "인어",
+      "암모나이트",
+      "바닥 가위 함정",
+      "인어 여왕(1/3)[creator]",
+      "보스: 거대 곰치[creator]"
+    ],
+    "mine": [
+      "광부 좀비",
+      "근육 좀비",
+      "둥그런 악마",
+      "유령",
+      "보스: 패배의 화신[creator]"
+    ],
+    "demon_base": [
+      "오크형",
+      "큰 고블린형",
+      "탑 위 궁수",
+      "보스: 방패·몽둥이 대장"
+    ],
+    "castle": [
+      "철퇴 병사",
+      "칼 병사",
+      "근육질 흉상",
+      "거대 병사",
+      "산와머니 대원",
+      "패왕 카이젤릭 2세",
+      "신"
+    ],
+    "hidden": [
+      "크리스탈 거미[creator]",
+      "자폭/총 로봇",
+      "범버왕"
+    ]
+  },
+  "video_kill_rule_correction": {
+    "status": "invalidated",
+    "text": "이전 evidence.complete_kills는 하단 바가 10px 이하이면 처치로 세었다. 3:34.27 개, 3:23.50과 3:29.53 꽃맨 구간은 바가 8px(HP 잔량)에서 끝났는데도 처치로 세어 개 9타, 꽃맨 7타 일부가 1타 적게 집계됐다. 바 = 0 엄격 규칙의 재집계는 summary.json의 *_strict와 swf_monsters.json의 video_strict_kills에 있다.",
+    "affected": [
+      "hp.video_observation.kills_observed (모든 species)",
+      "hp.video_observation.range/runtime (영상 추정 HP)"
+    ]
+  }
+}

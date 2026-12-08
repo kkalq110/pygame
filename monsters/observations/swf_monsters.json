@@ -1,0 +1,4588 @@
+{
+  "schema_version": 1,
+  "source": {
+    "sha256": "a0c43cbfff419f8e49e2113aebc9bd055c24f2699e1ddb841bf1bc5cff5afaae",
+    "decompiler": "JPEXS FFDec 26.5.0",
+    "placement_names": "assets/reference_maps/swf/static_inventory.json (root)"
+  },
+  "contact_damage_rule": {
+    "status": "swf_code",
+    "code": "if hitTest(_root.jut.mom) and not 공격: if mdmg > _global.dp: j_hp -= mdmg - dp"
+  },
+  "normal_hit_rule": {
+    "status": "swf_code",
+    "code": "hp -= _global.dmg (no random damage); variance comes from hp = base + random(n)"
+  },
+  "species": {
+    "flower_hopper": {
+      "character_id": 2318,
+      "instance_name_prefix": "flower",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "d1",
+            "d2",
+            "fy1",
+            "fy4",
+            "gs4"
+          ],
+          "regions": [
+            "널븐 평야(Nunven Pyoung)",
+            "첫 집·튜토리얼(추정)",
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "d1": [
+              "flower2"
+            ],
+            "d2": [
+              "flower2"
+            ],
+            "fy1": [
+              "flower1",
+              "flower2",
+              "flower3",
+              "flower4",
+              "flower5"
+            ],
+            "fy4": [
+              "flower21",
+              "flower31"
+            ],
+            "gs4": [
+              "flower21",
+              "flower31"
+            ]
+          },
+          "hp_code": "15 + random(5)",
+          "hp_range": [
+            15.0,
+            19.0
+          ],
+          "contact_damage_code": "5 + random(3)",
+          "contact_damage_range": [
+            5.0,
+            7.0
+          ],
+          "hits_W00_dmg4": [
+            4,
+            5
+          ],
+          "hits_W07_dmg12": [
+            2,
+            2
+          ],
+          "quest_drop_text": [
+            "점프하는 꽃"
+          ],
+          "script": "ffdec_scripts/scripts/frame_115/PlaceObject2_2318_9/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "clg2"
+          ],
+          "regions": [
+            "clg2"
+          ],
+          "instance_names": {
+            "clg2": [
+              "flower"
+            ]
+          },
+          "hp_code": "1000 + random(5)",
+          "hp_range": [
+            1000.0,
+            1004.0
+          ],
+          "contact_damage_code": "8 + random(3)",
+          "contact_damage_range": [
+            8.0,
+            10.0
+          ],
+          "hits_W00_dmg4": [
+            250,
+            251
+          ],
+          "hits_W07_dmg12": [
+            84,
+            84
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_580/PlaceObject2_2318_17/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W00",
+        "kills": {
+          "4": 4,
+          "5": 4
+        }
+      }
+    },
+    "flower_man": {
+      "character_id": 2537,
+      "instance_name_prefix": "floman",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "fy2",
+            "fy3"
+          ],
+          "regions": [
+            "널븐 평야(Nunven Pyoung)"
+          ],
+          "instance_names": {
+            "fy2": [
+              "floman1",
+              "floman2",
+              "floman3",
+              "floman4",
+              "floman5"
+            ],
+            "fy3": [
+              "floman21",
+              "floman31",
+              "floman41",
+              "floman51"
+            ]
+          },
+          "hp_code": "28 + random(5)",
+          "hp_range": [
+            28.0,
+            32.0
+          ],
+          "contact_damage_code": "7 + random(3)",
+          "contact_damage_range": [
+            7.0,
+            9.0
+          ],
+          "hits_W00_dmg4": [
+            7,
+            8
+          ],
+          "hits_W07_dmg12": [
+            3,
+            3
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_170/PlaceObject2_2537_12/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W00",
+        "kills": {
+          "7": 3,
+          "8": 2
+        }
+      }
+    },
+    "quadruped_wolf": {
+      "character_id": 2544,
+      "instance_name_prefix": "dog",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "fy3"
+          ],
+          "regions": [
+            "널븐 평야(Nunven Pyoung)"
+          ],
+          "instance_names": {
+            "fy3": [
+              "dog1",
+              "dog2"
+            ]
+          },
+          "hp_code": "38 + random(6)",
+          "hp_range": [
+            38.0,
+            43.0
+          ],
+          "contact_damage_code": "8 + random(3)",
+          "contact_damage_range": [
+            8.0,
+            10.0
+          ],
+          "hits_W00_dmg4": [
+            10,
+            11
+          ],
+          "hits_W07_dmg12": [
+            4,
+            4
+          ],
+          "quest_drop_text": [
+            "개똥"
+          ],
+          "script": "ffdec_scripts/scripts/frame_175/PlaceObject2_2544_12/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gs1",
+            "gs2"
+          ],
+          "regions": [
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "gs1": [
+              "dog1",
+              "dog2",
+              "dog3",
+              "dog4",
+              "dog5"
+            ],
+            "gs2": [
+              "dog41",
+              "dog51"
+            ]
+          },
+          "hp_code": "50 + random(10)",
+          "hp_range": [
+            50.0,
+            59.0
+          ],
+          "contact_damage_code": "10 + random(3)",
+          "contact_damage_range": [
+            10.0,
+            12.0
+          ],
+          "hits_W00_dmg4": [
+            13,
+            15
+          ],
+          "hits_W07_dmg12": [
+            5,
+            5
+          ],
+          "quest_drop_text": [
+            "개똥"
+          ],
+          "script": "ffdec_scripts/scripts/frame_185/PlaceObject2_2544_12/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W00",
+        "kills": {
+          "10": 1
+        }
+      }
+    },
+    "big_flower": {
+      "character_id": 2564,
+      "instance_name_prefix": "bossflower",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "fy4"
+          ],
+          "regions": [
+            "널븐 평야(Nunven Pyoung)"
+          ],
+          "instance_names": {
+            "fy4": [
+              "bossflower"
+            ]
+          },
+          "hp_code": "220 + random(31)",
+          "hp_range": [
+            220.0,
+            250.0
+          ],
+          "contact_damage_code": "10 + random(3)",
+          "contact_damage_range": [
+            10.0,
+            12.0
+          ],
+          "hits_W00_dmg4": [
+            55,
+            63
+          ],
+          "hits_W07_dmg12": [
+            19,
+            21
+          ],
+          "quest_drop_text": [
+            "커다란 꽃"
+          ],
+          "script": "ffdec_scripts/scripts/frame_180/PlaceObject2_2564_12/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gs4"
+          ],
+          "regions": [
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "gs4": [
+              "bossflower"
+            ]
+          },
+          "hp_code": "280 + random(50)",
+          "hp_range": [
+            280.0,
+            329.0
+          ],
+          "contact_damage_code": "5 + random(3)",
+          "contact_damage_range": [
+            5.0,
+            7.0
+          ],
+          "hits_W00_dmg4": [
+            70,
+            83
+          ],
+          "hits_W07_dmg12": [
+            24,
+            28
+          ],
+          "quest_drop_text": [
+            "커다란 꽃"
+          ],
+          "script": "ffdec_scripts/scripts/frame_200/PlaceObject2_2564_12/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": null
+    },
+    "mushroom_hopper": {
+      "character_id": 2595,
+      "instance_name_prefix": "busut",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "gs2"
+          ],
+          "regions": [
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "gs2": [
+              "busut1",
+              "busut2",
+              "busut3"
+            ]
+          },
+          "hp_code": "67 + random(10)",
+          "hp_range": [
+            67.0,
+            76.0
+          ],
+          "contact_damage_code": "10 + random(3)",
+          "contact_damage_range": [
+            10.0,
+            12.0
+          ],
+          "hits_W00_dmg4": [
+            17,
+            19
+          ],
+          "hits_W07_dmg12": [
+            6,
+            7
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_190/PlaceObject2_2595_12/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gs2",
+            "gs3"
+          ],
+          "regions": [
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "gs2": [
+              "busut1",
+              "busut2",
+              "busut3"
+            ],
+            "gs3": [
+              "busut21",
+              "busut23",
+              "busut24"
+            ]
+          },
+          "hp_code": "55 + random(10)",
+          "hp_range": [
+            55.0,
+            64.0
+          ],
+          "contact_damage_code": "10 + random(3)",
+          "contact_damage_range": [
+            10.0,
+            12.0
+          ],
+          "hits_W00_dmg4": [
+            14,
+            16
+          ],
+          "hits_W07_dmg12": [
+            5,
+            6
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_190/PlaceObject2_2595_28/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gs3"
+          ],
+          "regions": [
+            "포킹 숲(Four-King Wood)"
+          ],
+          "instance_names": {
+            "gs3": [
+              "busut21",
+              "busut23",
+              "busut24"
+            ]
+          },
+          "hp_code": "70 + random(10)",
+          "hp_range": [
+            70.0,
+            79.0
+          ],
+          "contact_damage_code": "10 + random(3)",
+          "contact_damage_range": [
+            10.0,
+            12.0
+          ],
+          "hits_W00_dmg4": [
+            18,
+            20
+          ],
+          "hits_W07_dmg12": [
+            6,
+            7
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_195/PlaceObject2_2595_10/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W07",
+        "kills": {}
+      }
+    },
+    "mountain_snake": {
+      "character_id": 2642,
+      "instance_name_prefix": "bam",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "sn1"
+          ],
+          "regions": [
+            "려차 산(Ryeo cha Mountain)"
+          ],
+          "instance_names": {
+            "sn1": [
+              "bam1",
+              "bam2",
+              "bam3"
+            ]
+          },
+          "hp_code": "100 + random(15)",
+          "hp_range": [
+            100.0,
+            114.0
+          ],
+          "contact_damage_code": "14 + random(3)",
+          "contact_damage_range": [
+            14.0,
+            16.0
+          ],
+          "hits_W00_dmg4": [
+            25,
+            29
+          ],
+          "hits_W07_dmg12": [
+            9,
+            10
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_205/PlaceObject2_2642_12/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W07",
+        "kills": {
+          "9": 1
+        }
+      }
+    },
+    "club_goblin": {
+      "character_id": 2649,
+      "instance_name_prefix": "gob",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "sn1",
+            "sn2",
+            "sn3"
+          ],
+          "regions": [
+            "려차 산(Ryeo cha Mountain)"
+          ],
+          "instance_names": {
+            "sn1": [
+              "gob1",
+              "gob2"
+            ],
+            "sn2": [
+              "gob3",
+              "gob4",
+              "gob5",
+              "gob6",
+              "gob7"
+            ],
+            "sn3": [
+              "gob10",
+              "gob11",
+              "gob9"
+            ]
+          },
+          "hp_code": "120 + random(15)",
+          "hp_range": [
+            120.0,
+            134.0
+          ],
+          "contact_damage_code": "13 + random(3)",
+          "contact_damage_range": [
+            13.0,
+            15.0
+          ],
+          "hits_W00_dmg4": [
+            30,
+            34
+          ],
+          "hits_W07_dmg12": [
+            10,
+            12
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_205/PlaceObject2_2649_20/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gi1"
+          ],
+          "regions": [
+            "롤크스듬스 캐니언(Rorkxdms Canyon)"
+          ],
+          "instance_names": {
+            "gi1": [
+              "gob4",
+              "gob6"
+            ]
+          },
+          "hp_code": "140 + random(25)",
+          "hp_range": [
+            140.0,
+            164.0
+          ],
+          "contact_damage_code": "16 + random(3)",
+          "contact_damage_range": [
+            16.0,
+            18.0
+          ],
+          "hits_W00_dmg4": [
+            35,
+            41
+          ],
+          "hits_W07_dmg12": [
+            12,
+            14
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_230/PlaceObject2_2649_12/CLIPACTIONRECORD onClipEvent(load).as"
+        },
+        {
+          "labels": [
+            "gi2"
+          ],
+          "regions": [
+            "롤크스듬스 캐니언(Rorkxdms Canyon)"
+          ],
+          "instance_names": {
+            "gi2": [
+              "gob8"
+            ]
+          },
+          "hp_code": "150 + random(25)",
+          "hp_range": [
+            150.0,
+            174.0
+          ],
+          "contact_damage_code": "16 + random(3)",
+          "contact_damage_range": [
+            16.0,
+            18.0
+          ],
+          "hits_W00_dmg4": [
+            38,
+            44
+          ],
+          "hits_W07_dmg12": [
+            13,
+            15
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_235/PlaceObject2_2649_48/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": {
+        "weapon": "W07",
+        "kills": {
+          "10": 3,
+          "11": 5
+        }
+      }
+    },
+    "cave_bat": {
+      "character_id": 2675,
+      "instance_name_prefix": "bat",
+      "status": "swf_code",
+      "placements": [
+        {
+          "labels": [
+            "sn3",
+            "sn4"
+          ],
+          "regions": [
+            "려차 산(Ryeo cha Mountain)"
+          ],
+          "instance_names": {
+            "sn3": [
+              "bat1",
+              "bat2",
+              "bat3",
+              "bat4"
+            ],
+            "sn4": [
+              "bat23",
+              "bat24"
+            ]
+          },
+          "hp_code": "85 + random(10)",
+          "hp_range": [
+            85.0,
+            94.0
+          ],
+          "contact_damage_code": "18 + random(3)",
+          "contact_damage_range": [
+            18.0,
+            20.0
+          ],
+          "hits_W00_dmg4": [
+            22,
+            24
+          ],
+          "hits_W07_dmg12": [
+            8,
+            8
+          ],
+          "quest_drop_text": [],
+          "script": "ffdec_scripts/scripts/frame_215/PlaceObject2_2675_21/CLIPACTIONRECORD onClipEvent(load).as"
+        }
+      ],
+      "video_strict_kills": null
+    }
+  },
+  "other_characters": [
+    {
+      "cid": 1249,
+      "names": [
+        "bdrg",
+        "hdrg"
+      ],
+      "labels": [
+        "격투장"
+      ],
+      "hp_code": "112.5",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2289,
+      "names": [
+        "jibju"
+      ],
+      "labels": [
+        "home"
+      ],
+      "hp_code": "0",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2334,
+      "names": [
+        "zombie"
+      ],
+      "labels": [
+        "d3"
+      ],
+      "hp_code": "30",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2334,
+      "names": [
+        "zombie"
+      ],
+      "labels": [
+        "신대륙"
+      ],
+      "hp_code": "5",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2603,
+      "names": [
+        "bee"
+      ],
+      "labels": [
+        "gs3"
+      ],
+      "hp_code": "45 + random(10)",
+      "mdmg_code": "15 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 2625,
+      "names": [
+        "bossfl"
+      ],
+      "labels": [
+        "gs4"
+      ],
+      "hp_code": "540 + random(51)",
+      "mdmg_code": "5 + random(3)",
+      "drops": [
+        "커다란 꽃"
+      ]
+    },
+    {
+      "cid": 2628,
+      "names": [
+        "poja"
+      ],
+      "labels": [
+        "gs4"
+      ],
+      "hp_code": "25",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2696,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "sn4"
+      ],
+      "hp_code": "1300 + random(100)",
+      "mdmg_code": "10 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 2699,
+      "names": [
+        "dogea"
+      ],
+      "labels": [
+        "sn4"
+      ],
+      "hp_code": "30",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2726,
+      "names": [
+        "hap"
+      ],
+      "labels": [
+        "gi1",
+        "gi2",
+        "gi4"
+      ],
+      "hp_code": "80 + random(10)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2728,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "clg4",
+        "gi1",
+        "gi3",
+        "gi4"
+      ],
+      "hp_code": "20",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2762,
+      "names": [
+        "mhap"
+      ],
+      "labels": [
+        "gi3"
+      ],
+      "hp_code": "95 + random(10)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2762,
+      "names": [
+        "mhap"
+      ],
+      "labels": [
+        "gi3"
+      ],
+      "hp_code": "95 + random(15)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2728,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "gi4"
+      ],
+      "hp_code": "30",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2911,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "마을3_1"
+      ],
+      "hp_code": "5000 + random(1000)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2911,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "마을3_2"
+      ],
+      "hp_code": "2500 + random(500)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3088,
+      "names": [],
+      "labels": [
+        "민가2"
+      ],
+      "hp_code": "0",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3238,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "희윤이네"
+      ],
+      "hp_code": "50",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3252,
+      "names": [
+        "ss"
+      ],
+      "labels": [
+        "bys2"
+      ],
+      "hp_code": "100",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3346,
+      "names": [],
+      "labels": [
+        "bys9"
+      ],
+      "hp_code": "500",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3427,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "wt3",
+        "wt4",
+        "wt5"
+      ],
+      "hp_code": "35",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3525,
+      "names": [
+        "dogea"
+      ],
+      "labels": [
+        "wt5"
+      ],
+      "hp_code": "125",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3543,
+      "names": [
+        "boomber",
+        "bumber"
+      ],
+      "labels": [
+        "ufo2",
+        "ufo4",
+        "ufo5"
+      ],
+      "hp_code": "150",
+      "mdmg_code": "20 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 3559,
+      "names": [
+        "lobo"
+      ],
+      "labels": [
+        "ufo2"
+      ],
+      "hp_code": "230 + random(30)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3561,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "ufo2",
+        "ufo3"
+      ],
+      "hp_code": "35",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3559,
+      "names": [
+        "lobo"
+      ],
+      "labels": [
+        "ufo3",
+        "ufo4"
+      ],
+      "hp_code": "200 + random(30)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3663,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "ufo5"
+      ],
+      "hp_code": "0",
+      "mdmg_code": "50 + random(6)",
+      "drops": []
+    },
+    {
+      "cid": 2948,
+      "names": [
+        "gnm"
+      ],
+      "labels": [
+        "mi5"
+      ],
+      "hp_code": "100",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 3839,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "br2",
+        "clg8"
+      ],
+      "hp_code": "25",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4030,
+      "names": [
+        "rok"
+      ],
+      "labels": [
+        "su1"
+      ],
+      "hp_code": "3000",
+      "mdmg_code": "35 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 4285,
+      "names": [],
+      "labels": [
+        "su4"
+      ],
+      "hp_code": "1000",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4530,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "final"
+      ],
+      "hp_code": "65000",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4627,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "kog6"
+      ],
+      "hp_code": "30000",
+      "mdmg_code": null,
+      "drops": [
+        "크리스탈거미 껍질"
+      ]
+    },
+    {
+      "cid": 4642,
+      "names": [
+        "gasi"
+      ],
+      "labels": [
+        "kog6"
+      ],
+      "hp_code": "1500",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4663,
+      "names": [
+        "hdrg"
+      ],
+      "labels": [
+        "vsb"
+      ],
+      "hp_code": "99999",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2628,
+      "names": [
+        "poja"
+      ],
+      "labels": [
+        "clg2"
+      ],
+      "hp_code": "300",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4687,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg2"
+      ],
+      "hp_code": "10000",
+      "mdmg_code": "5 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 4707,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg2"
+      ],
+      "hp_code": "30000",
+      "mdmg_code": "5 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 2696,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg3"
+      ],
+      "hp_code": "25000",
+      "mdmg_code": "10 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 2699,
+      "names": [
+        "dogea"
+      ],
+      "labels": [
+        "clg3"
+      ],
+      "hp_code": "100",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4717,
+      "names": [
+        "sli"
+      ],
+      "labels": [
+        "clg3"
+      ],
+      "hp_code": "600 + random(5)",
+      "mdmg_code": "8 + random(3)",
+      "drops": []
+    },
+    {
+      "cid": 2726,
+      "names": [
+        "hap"
+      ],
+      "labels": [
+        "clg4"
+      ],
+      "hp_code": "1000 + random(10)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2728,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "clg4"
+      ],
+      "hp_code": "50",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 2762,
+      "names": [
+        "mhap"
+      ],
+      "labels": [
+        "clg4"
+      ],
+      "hp_code": "1500 + random(10)",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4760,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg4"
+      ],
+      "hp_code": "30000",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4774,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg5"
+      ],
+      "hp_code": "99999",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 4782,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg5"
+      ],
+      "hp_code": "99999",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 4787,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg5"
+      ],
+      "hp_code": "99999",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 4798,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg5"
+      ],
+      "hp_code": "99999",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 4663,
+      "names": [
+        "bdrg",
+        "hdrg"
+      ],
+      "labels": [
+        "clg6"
+      ],
+      "hp_code": "30000",
+      "mdmg_code": null,
+      "drops": []
+    },
+    {
+      "cid": 4846,
+      "names": [
+        "das"
+      ],
+      "labels": [
+        "clg7"
+      ],
+      "hp_code": "40000",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 3663,
+      "names": [
+        "boss"
+      ],
+      "labels": [
+        "clg7"
+      ],
+      "hp_code": "30000",
+      "mdmg_code": "50 + random(6)",
+      "drops": []
+    },
+    {
+      "cid": 4999,
+      "names": [
+        "king"
+      ],
+      "labels": [
+        "clg9"
+      ],
+      "hp_code": "60000",
+      "mdmg_code": "20 + random(4)",
+      "drops": []
+    },
+    {
+      "cid": 5004,
+      "names": [
+        "nal"
+      ],
+      "labels": [
+        "clg9"
+      ],
+      "hp_code": "200",
+      "mdmg_code": null,
+      "drops": []
+    }
+  ],
+  "instances": [
+    {
+      "species": "flower_hopper",
+      "label": "d1",
+      "instance": "flower2",
+      "frame": 115,
+      "depth": 9,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        2019,
+        4441
+      ],
+      "script": "scripts/frame_115/PlaceObject2_2318_9/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "d2",
+      "instance": "flower2",
+      "frame": 120,
+      "depth": 9,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10992,
+        4437
+      ],
+      "script": "scripts/frame_120/PlaceObject2_2318_9/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "intro_zombie",
+      "label": "d3",
+      "instance": "zombie",
+      "frame": 125,
+      "depth": 12,
+      "character_id": 2334,
+      "hp_code": "30",
+      "contact_damage_code": "5",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13634,
+        5631
+      ],
+      "script": "scripts/frame_125/PlaceObject2_2334_12/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower1",
+      "frame": 165,
+      "depth": 7,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8071,
+        5712
+      ],
+      "script": "scripts/frame_165/PlaceObject2_2318_7/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower2",
+      "frame": 165,
+      "depth": 11,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10712,
+        5572
+      ],
+      "script": "scripts/frame_165/PlaceObject2_2318_11/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower3",
+      "frame": 165,
+      "depth": 15,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11992,
+        5712
+      ],
+      "script": "scripts/frame_165/PlaceObject2_2318_15/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower4",
+      "frame": 165,
+      "depth": 19,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13553,
+        5572
+      ],
+      "script": "scripts/frame_165/PlaceObject2_2318_19/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower5",
+      "frame": 165,
+      "depth": 23,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15233,
+        5712
+      ],
+      "script": "scripts/frame_165/PlaceObject2_2318_23/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman1",
+      "frame": 170,
+      "depth": 8,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        6170,
+        5371
+      ],
+      "script": "scripts/frame_170/PlaceObject2_2537_8/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman2",
+      "frame": 170,
+      "depth": 12,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8650,
+        5051
+      ],
+      "script": "scripts/frame_170/PlaceObject2_2537_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman3",
+      "frame": 170,
+      "depth": 16,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11351,
+        5371
+      ],
+      "script": "scripts/frame_170/PlaceObject2_2537_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman4",
+      "frame": 170,
+      "depth": 20,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        14091,
+        5247
+      ],
+      "script": "scripts/frame_170/PlaceObject2_2537_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman5",
+      "frame": 170,
+      "depth": 24,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        17252,
+        5371
+      ],
+      "script": "scripts/frame_170/PlaceObject2_2537_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "fy3",
+      "instance": "dog1",
+      "frame": 175,
+      "depth": 12,
+      "character_id": 2544,
+      "hp_code": "38 + random(6)",
+      "contact_damage_code": "8 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        17975,
+        5815
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2544_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "fy3",
+      "instance": "dog2",
+      "frame": 175,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "38 + random(6)",
+      "contact_damage_code": "8 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12694,
+        5815
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2544_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman21",
+      "frame": 175,
+      "depth": 20,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10697,
+        5591
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2537_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman31",
+      "frame": 175,
+      "depth": 24,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        6875,
+        5571
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2537_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman41",
+      "frame": 175,
+      "depth": 28,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13458,
+        5571
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2537_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman51",
+      "frame": 175,
+      "depth": 32,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "contact_damage_code": "7 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15599,
+        5591
+      ],
+      "script": "scripts/frame_175/PlaceObject2_2537_32/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "big_flower",
+      "label": "fy4",
+      "instance": "bossflower",
+      "frame": 180,
+      "depth": 12,
+      "character_id": 2564,
+      "hp_code": "220 + random(31)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13759,
+        4428
+      ],
+      "script": "scripts/frame_180/PlaceObject2_2564_12/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy4",
+      "instance": "flower21",
+      "frame": 180,
+      "depth": 22,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11888,
+        5742
+      ],
+      "script": "scripts/frame_180/PlaceObject2_2318_22/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy4",
+      "instance": "flower31",
+      "frame": 180,
+      "depth": 26,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15374,
+        5762
+      ],
+      "script": "scripts/frame_180/PlaceObject2_2318_26/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog1",
+      "frame": 185,
+      "depth": 12,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16935,
+        5935
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2544_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog2",
+      "frame": 185,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15115,
+        5695
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2544_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog3",
+      "frame": 185,
+      "depth": 20,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13215,
+        5675
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2544_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog4",
+      "frame": 185,
+      "depth": 24,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11474,
+        5799
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2544_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog5",
+      "frame": 185,
+      "depth": 28,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        9834,
+        5799
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2544_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut1",
+      "frame": 190,
+      "depth": 12,
+      "character_id": 2595,
+      "hp_code": "67 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13449,
+        5550
+      ],
+      "script": "scripts/frame_190/PlaceObject2_2595_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs2",
+      "instance": "dog41",
+      "frame": 190,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15515,
+        5828
+      ],
+      "script": "scripts/frame_190/PlaceObject2_2544_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs2",
+      "instance": "dog51",
+      "frame": 190,
+      "depth": 20,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10814,
+        5840
+      ],
+      "script": "scripts/frame_190/PlaceObject2_2544_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut2",
+      "frame": 190,
+      "depth": 24,
+      "character_id": 2595,
+      "hp_code": "67 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16810,
+        5650
+      ],
+      "script": "scripts/frame_190/PlaceObject2_2595_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut3",
+      "frame": 190,
+      "depth": 28,
+      "character_id": 2595,
+      "hp_code": "55 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        18611,
+        5650
+      ],
+      "script": "scripts/frame_190/PlaceObject2_2595_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut21",
+      "frame": 195,
+      "depth": 10,
+      "character_id": 2595,
+      "hp_code": "70 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        9244,
+        6940
+      ],
+      "script": "scripts/frame_195/PlaceObject2_2595_10/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut23",
+      "frame": 195,
+      "depth": 22,
+      "character_id": 2595,
+      "hp_code": "70 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        14885,
+        6819
+      ],
+      "script": "scripts/frame_195/PlaceObject2_2595_22/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut24",
+      "frame": 195,
+      "depth": 26,
+      "character_id": 2595,
+      "hp_code": "55 + random(10)",
+      "contact_damage_code": "10 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        18946,
+        5418
+      ],
+      "script": "scripts/frame_195/PlaceObject2_2595_26/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "big_flower",
+      "label": "gs4",
+      "instance": "bossflower",
+      "frame": 200,
+      "depth": 12,
+      "character_id": 2564,
+      "hp_code": "280 + random(50)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12753,
+        4566
+      ],
+      "script": "scripts/frame_200/PlaceObject2_2564_12/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "spore_flower",
+      "label": "gs4",
+      "instance": "bossfl2",
+      "frame": 200,
+      "depth": 22,
+      "character_id": 2625,
+      "hp_code": "540 + random(51)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        23728,
+        -2053
+      ],
+      "script": "SWF AS2 hp=540 + random(51); character 2625, root frame 200 (FFDec inventory join)"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "gs4",
+      "instance": "flower21",
+      "frame": 200,
+      "depth": 31,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10400,
+        5922
+      ],
+      "script": "scripts/frame_200/PlaceObject2_2318_31/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "gs4",
+      "instance": "flower31",
+      "frame": 200,
+      "depth": 35,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "contact_damage_code": "5 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15364,
+        5270
+      ],
+      "script": "scripts/frame_200/PlaceObject2_2318_35/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam1",
+      "frame": 205,
+      "depth": 8,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "contact_damage_code": "14 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15394,
+        3661
+      ],
+      "script": "scripts/frame_205/PlaceObject2_2642_8/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam2",
+      "frame": 205,
+      "depth": 12,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "contact_damage_code": "14 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25077,
+        981
+      ],
+      "script": "scripts/frame_205/PlaceObject2_2642_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam3",
+      "frame": 205,
+      "depth": 16,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "contact_damage_code": "14 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        28437,
+        981
+      ],
+      "script": "scripts/frame_205/PlaceObject2_2642_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn1",
+      "instance": "gob1",
+      "frame": 205,
+      "depth": 20,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        34969,
+        -1964
+      ],
+      "script": "scripts/frame_205/PlaceObject2_2649_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn1",
+      "instance": "gob2",
+      "frame": 205,
+      "depth": 25,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        38870,
+        -2084
+      ],
+      "script": "scripts/frame_205/PlaceObject2_2649_25/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob3",
+      "frame": 210,
+      "depth": 10,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7383,
+        5681
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2649_10/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob4",
+      "frame": 210,
+      "depth": 15,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        20852,
+        3660
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2649_15/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob5",
+      "frame": 210,
+      "depth": 20,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        27253,
+        1339
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2649_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob6",
+      "frame": 210,
+      "depth": 25,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25533,
+        1339
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2649_25/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob7",
+      "frame": 210,
+      "depth": 30,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        33274,
+        -1122
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2649_30/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob10",
+      "frame": 215,
+      "depth": 16,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        34720,
+        8885
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2649_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat1",
+      "frame": 215,
+      "depth": 21,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22045,
+        7623
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2675_21/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat2",
+      "frame": 215,
+      "depth": 25,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        14883,
+        11965
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2675_25/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat3",
+      "frame": 215,
+      "depth": 29,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        27806,
+        6585
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2675_29/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat4",
+      "frame": 215,
+      "depth": 33,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        31847,
+        6585
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2675_33/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob9",
+      "frame": 215,
+      "depth": 37,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        30571,
+        8965
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2649_37/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob11",
+      "frame": 215,
+      "depth": 42,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "contact_damage_code": "13 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        6553,
+        7809
+      ],
+      "script": "scripts/frame_215/PlaceObject2_2649_42/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 70"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn4",
+      "instance": "bat23",
+      "frame": 220,
+      "depth": 24,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12202,
+        2001
+      ],
+      "script": "scripts/frame_220/PlaceObject2_2675_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn4",
+      "instance": "bat24",
+      "frame": 220,
+      "depth": 28,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "contact_damage_code": "18 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        21025,
+        3033
+      ],
+      "script": "scripts/frame_220/PlaceObject2_2675_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi1",
+      "instance": "gob4",
+      "frame": 230,
+      "depth": 12,
+      "character_id": 2649,
+      "hp_code": "140 + random(25)",
+      "contact_damage_code": "16 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16675,
+        5314
+      ],
+      "script": "scripts/frame_230/PlaceObject2_2649_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi1",
+      "instance": "gob6",
+      "frame": 230,
+      "depth": 17,
+      "character_id": 2649,
+      "hp_code": "140 + random(25)",
+      "contact_damage_code": "16 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        23076,
+        6213
+      ],
+      "script": "scripts/frame_230/PlaceObject2_2649_17/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap1",
+      "frame": 230,
+      "depth": 30,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11555,
+        2104
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 230 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap2",
+      "frame": 230,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        19497,
+        2344
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 230 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap3",
+      "frame": 230,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        33661,
+        4014
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 230 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap4",
+      "frame": 230,
+      "depth": 44,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        29060,
+        -497
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 230 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap5",
+      "frame": 230,
+      "depth": 48,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        21698,
+        -2747
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 230 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap6",
+      "frame": 235,
+      "depth": 12,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16535,
+        1636
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 235 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap7",
+      "frame": 235,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12534,
+        11718
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 235 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap8",
+      "frame": 235,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8333,
+        -2776
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 235 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap9",
+      "frame": 235,
+      "depth": 44,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        38180,
+        -8418
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 235 (FFDec inventory join)"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi2",
+      "instance": "gob8",
+      "frame": 235,
+      "depth": 48,
+      "character_id": 2649,
+      "hp_code": "150 + random(25)",
+      "contact_damage_code": "16 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7643,
+        3624
+      ],
+      "script": "scripts/frame_235/PlaceObject2_2649_48/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap1",
+      "frame": 240,
+      "depth": 13,
+      "character_id": 2762,
+      "hp_code": "95 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12083,
+        221
+      ],
+      "script": "SWF AS2 hp=95 + random(10); character 2762, root frame 240 (FFDec inventory join)"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap2",
+      "frame": 240,
+      "depth": 36,
+      "character_id": 2762,
+      "hp_code": "95 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        18445,
+        4462
+      ],
+      "script": "SWF AS2 hp=95 + random(10); character 2762, root frame 240 (FFDec inventory join)"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap3",
+      "frame": 240,
+      "depth": 40,
+      "character_id": 2762,
+      "hp_code": "95 + random(15)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15313,
+        19066
+      ],
+      "script": "SWF AS2 hp=95 + random(15); character 2762, root frame 240 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi4",
+      "instance": "hap4",
+      "frame": 245,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        20434,
+        -5681
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 245 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi4",
+      "instance": "hap5",
+      "frame": 245,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        28678,
+        -4991
+      ],
+      "script": "SWF AS2 hp=80 + random(10); character 2726, root frame 245 (FFDec inventory join)"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "clg2",
+      "instance": "flower",
+      "frame": 580,
+      "depth": 17,
+      "character_id": 2318,
+      "hp_code": "1000 + random(5)",
+      "contact_damage_code": "8 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25717,
+        6299
+      ],
+      "script": "scripts/frame_580/PlaceObject2_2318_17/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap11",
+      "frame": 590,
+      "depth": 22,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        17143,
+        -11944
+      ],
+      "script": "SWF AS2 hp=1500 + random(10); character 2762, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap11",
+      "frame": 590,
+      "depth": 26,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8821,
+        -12047
+      ],
+      "script": "SWF AS2 hp=1000 + random(10); character 2726, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap13",
+      "frame": 590,
+      "depth": 32,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        18623,
+        -6246
+      ],
+      "script": "SWF AS2 hp=1000 + random(10); character 2726, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap12",
+      "frame": 590,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7580,
+        -5006
+      ],
+      "script": "SWF AS2 hp=1000 + random(10); character 2726, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap12",
+      "frame": 590,
+      "depth": 40,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13182,
+        699
+      ],
+      "script": "SWF AS2 hp=1500 + random(10); character 2762, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap13",
+      "frame": 590,
+      "depth": 44,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        19024,
+        -1046
+      ],
+      "script": "SWF AS2 hp=1500 + random(10); character 2762, root frame 590 (FFDec inventory join)"
+    },
+    {
+      "species": "vorpal_rabbit",
+      "label": "gs1",
+      "instance": "monti",
+      "depth": 32,
+      "character_id": 2588,
+      "hp_code": "350 + random(31)",
+      "frame": 185,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        14102,
+        5939
+      ],
+      "script": "scripts/frame_185/PlaceObject2_2588_32/CLIPACTIONRECORD onClipEvent(load).as",
+      "spawn_one_in": 3
+    },
+    {
+      "species": "vorpal_rabbit",
+      "label": "sn2",
+      "instance": "monti",
+      "depth": 43,
+      "character_id": 2588,
+      "hp_code": "500 + random(31)",
+      "frame": 210,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        36687,
+        -400
+      ],
+      "script": "scripts/frame_210/PlaceObject2_2588_43/CLIPACTIONRECORD onClipEvent(load).as",
+      "spawn_one_in": 3
+    },
+    {
+      "species": "seokcheonhong",
+      "label": "gi4",
+      "instance": "mhe",
+      "depth": 12,
+      "character_id": 2836,
+      "hp_code": "2200 + random(150)",
+      "frame": 245,
+      "contact_damage_code": "65 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        34075,
+        -1592
+      ],
+      "script": "scripts/frame_245/PlaceObject2_2836_12/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "cult_warden",
+      "label": "감금실",
+      "instance": "gmm",
+      "depth": 22,
+      "character_id": 3152,
+      "hp_code": "1000 + random(150)",
+      "frame": 350,
+      "contact_damage_code": "25 + random(6)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11082,
+        5515
+      ],
+      "script": "scripts/frame_350/PlaceObject2_3152_22/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(30) + 30",
+      "spawn_condition": {
+        "quest_flag": "MQ",
+        "maximum": 7
+      }
+    },
+    {
+      "species": "cult_boss",
+      "label": "희윤이네",
+      "instance": "boss",
+      "depth": 20,
+      "character_id": 3233,
+      "hp_code": "10000 + random(100)",
+      "frame": 355,
+      "contact_damage_code": "35 + random(6)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        14515,
+        5346
+      ],
+      "script": "scripts/frame_355/PlaceObject2_3233_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 11",
+      "spawn_condition": {
+        "quest_flag": "MQ",
+        "maximum": 9
+      }
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog1",
+      "depth": 10,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "frame": 415,
+      "contact_damage_code": "25 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10097,
+        5859
+      ],
+      "script": "scripts/frame_415/PlaceObject2_3377_10/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(70) + 130",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog2",
+      "depth": 14,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "frame": 415,
+      "contact_damage_code": "25 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13517,
+        5903
+      ],
+      "script": "scripts/frame_415/PlaceObject2_3377_14/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(70) + 130",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog3",
+      "depth": 18,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "frame": 415,
+      "contact_damage_code": "25 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22317,
+        5943
+      ],
+      "script": "scripts/frame_415/PlaceObject2_3377_18/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(70) + 130",
+      "contact_cooldown_code": "random(50) + 60"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman1",
+      "depth": 17,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 420,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15263,
+        13273
+      ],
+      "script": "scripts/frame_420/PlaceObject2_3388_17/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman2",
+      "depth": 22,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 420,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        19884,
+        13273
+      ],
+      "script": "scripts/frame_420/PlaceObject2_3388_22/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman3",
+      "depth": 27,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 420,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25084,
+        13273
+      ],
+      "script": "scripts/frame_420/PlaceObject2_3388_27/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman4",
+      "depth": 32,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 420,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        27225,
+        13273
+      ],
+      "script": "scripts/frame_420/PlaceObject2_3388_32/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume1",
+      "depth": 52,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 425,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        23802,
+        11203
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3425_52/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume5",
+      "depth": 64,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 425,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        33595,
+        12773
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3425_64/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume3",
+      "depth": 68,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 425,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        21223,
+        7742
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3425_68/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume4",
+      "depth": 72,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 425,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        33105,
+        8319
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3425_72/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume2",
+      "depth": 76,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 425,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15135,
+        9229
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3425_76/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt3",
+      "instance": "fishman6",
+      "depth": 80,
+      "character_id": 3388,
+      "hp_code": "250 + random(30)",
+      "frame": 425,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22794,
+        14884
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3388_80/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt3",
+      "instance": "fishman99",
+      "depth": 85,
+      "character_id": 3388,
+      "hp_code": "250 + random(30)",
+      "frame": 425,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16653,
+        14884
+      ],
+      "script": "scripts/frame_425/PlaceObject2_3388_85/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_ammonite",
+      "label": "wt4",
+      "instance": "ammo1",
+      "depth": 52,
+      "character_id": 3447,
+      "hp_code": "400 + random(50)",
+      "frame": 430,
+      "contact_damage_code": "20 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8823,
+        8675
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3447_52/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(40) + 40"
+    },
+    {
+      "species": "lake_ammonite",
+      "label": "wt4",
+      "instance": "ammo2",
+      "depth": 57,
+      "character_id": 3447,
+      "hp_code": "400 + random(50)",
+      "frame": 430,
+      "contact_damage_code": "20 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        31437,
+        8659
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3447_57/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(40) + 40"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt4",
+      "instance": "mume31",
+      "depth": 64,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 430,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16625,
+        3435
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3425_64/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt4",
+      "instance": "mume41",
+      "depth": 68,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "frame": 430,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        28107,
+        4700
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3425_68/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5",
+      "attack_period_code": "random(20) + 200"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman12",
+      "depth": 72,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 430,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16181,
+        8782
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3388_72/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman13",
+      "depth": 77,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 430,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22541,
+        8782
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3388_77/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman14",
+      "depth": 82,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "frame": 430,
+      "contact_damage_code": "30 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        26682,
+        8766
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3388_82/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 10",
+      "contact_cooldown_code": "random(40) + 30"
+    },
+    {
+      "species": "lake_mermaid_queen",
+      "label": "wt4",
+      "instance": "mume",
+      "depth": 87,
+      "character_id": 3459,
+      "hp_code": "1900 + random(100)",
+      "frame": 430,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        32808,
+        5574
+      ],
+      "script": "scripts/frame_430/PlaceObject2_3459_87/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(20) + 200",
+      "spawn_one_in": 3
+    },
+    {
+      "species": "cult_guard",
+      "label": "교회지하",
+      "instance": "sj1",
+      "depth": 24,
+      "character_id": 3131,
+      "hp_code": "500 + random(150)",
+      "frame": 345,
+      "contact_damage_code": "50 + random(10)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11623,
+        5681
+      ],
+      "script": "scripts/frame_345/PlaceObject2_3131_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "cult_guard",
+      "label": "교회지하",
+      "instance": "sj2",
+      "depth": 29,
+      "character_id": 3131,
+      "hp_code": "500 + random(150)",
+      "frame": 345,
+      "contact_damage_code": "50 + random(10)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16584,
+        5681
+      ],
+      "script": "scripts/frame_345/PlaceObject2_3131_29/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_cooldown_code": "random(50) + 50"
+    },
+    {
+      "species": "cult_wraith",
+      "label": "감금실",
+      "instance": "yr1",
+      "depth": 29,
+      "character_id": 3157,
+      "hp_code": "300 + random(50)",
+      "frame": 350,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        6557,
+        2419
+      ],
+      "script": "scripts/frame_350/PlaceObject2_3157_29/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "cult_wraith",
+      "label": "감금실",
+      "instance": "yr2",
+      "depth": 33,
+      "character_id": 3157,
+      "hp_code": "300 + random(50)",
+      "frame": 350,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13123,
+        4179
+      ],
+      "script": "scripts/frame_350/PlaceObject2_3157_33/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok1",
+      "depth": 6,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "35 + random(6)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8343,
+        5241
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3693_6/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok2",
+      "depth": 12,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13905,
+        5421
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3693_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok3",
+      "depth": 18,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        18446,
+        5541
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3693_18/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok4",
+      "depth": 24,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        32929,
+        6083
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3693_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok5",
+      "depth": 30,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        37811,
+        6083
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3693_30/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi2",
+      "instance": "dolman12",
+      "depth": 36,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "frame": 470,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        21144,
+        5875
+      ],
+      "script": "scripts/frame_470/PlaceObject2_3703_36/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo1",
+      "depth": 8,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        20082,
+        16624
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3727_8/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(8) + 10",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo2",
+      "depth": 12,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8622,
+        3761
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3727_12/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(8) + 10",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo3",
+      "depth": 16,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        32508,
+        16524
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3727_16/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(8) + 10",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi3",
+      "instance": "dolman1",
+      "depth": 20,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        23780,
+        18252
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3703_20/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi3",
+      "instance": "dolman2",
+      "depth": 24,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10141,
+        5529
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3703_24/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi3",
+      "instance": "yr3",
+      "depth": 28,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "frame": 475,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        27206,
+        16236
+      ],
+      "script": "scripts/frame_475/PlaceObject2_3157_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi4",
+      "instance": "ddo4",
+      "depth": 7,
+      "character_id": 3727,
+      "hp_code": "250 + random(20)",
+      "frame": 480,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        27626,
+        2921
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3727_7/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(8) + 10",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi4",
+      "instance": "ddo5",
+      "depth": 11,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        17784,
+        3881
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3727_11/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(8) + 10",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi4",
+      "instance": "dolman3",
+      "depth": 15,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        11532,
+        5775
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3703_15/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi4",
+      "instance": "yr1",
+      "depth": 19,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15224,
+        2920
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3157_19/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi4",
+      "instance": "yr2",
+      "depth": 23,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "50 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25346,
+        4939
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3157_23/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 5",
+      "contact_cooldown_code": "random(60) + 60",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi4",
+      "instance": "dolman43",
+      "depth": 27,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "16 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        9311,
+        5722
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3703_27/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 5",
+      "attack_period_code": "random(50) + 150",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi4",
+      "instance": "jomgok11",
+      "depth": 31,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "frame": 480,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        34788,
+        5697
+      ],
+      "script": "scripts/frame_480/PlaceObject2_3693_31/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(4) + 4",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "mine_boss",
+      "label": "mi5",
+      "instance": "boss",
+      "depth": 9,
+      "character_id": 3775,
+      "hp_code": "9000 + random(1000)",
+      "frame": 485,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12432,
+        1218
+      ],
+      "script": "scripts/frame_485/PlaceObject2_3775_9/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 8",
+      "declared_contact_damage_code": "45 + random(3)"
+    },
+    {
+      "species": "lake_moray",
+      "label": "wt5",
+      "instance": "boss",
+      "depth": 3,
+      "character_id": 3518,
+      "hp_code": "5600 + random(300)",
+      "frame": 435,
+      "parent_character_id": 3521,
+      "parent_depth": 4,
+      "matrix": null,
+      "placement_note": "Nested boss placement; exact local transform unconfirmed. The map must supply a 3D position.",
+      "contact_damage_code": "80",
+      "strike_damage_code": "95 + random(10)",
+      "contact_cooldown_code": "90",
+      "script": "scripts/DefineSprite_3521/frame_1/PlaceObject2_3518_3/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "fort_hexer",
+      "label": "br2",
+      "instance": "hokb",
+      "depth": 32,
+      "character_id": 3837,
+      "hp_code": "250 + random(30)",
+      "frame": 495,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        42856,
+        12368
+      ],
+      "script": "scripts/frame_495/PlaceObject2_3837_32/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(5) + 5"
+    },
+    {
+      "species": "fort_soldier",
+      "label": "br2",
+      "instance": "ok",
+      "depth": 40,
+      "character_id": 3843,
+      "hp_code": "530 + random(37)",
+      "frame": 495,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        44259,
+        12475
+      ],
+      "script": "scripts/frame_495/PlaceObject2_3843_40/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(7) + 10",
+      "contact_cooldown_code": "random(60) + 30"
+    },
+    {
+      "species": "fort_raider",
+      "label": "br2",
+      "instance": "kok",
+      "depth": 44,
+      "character_id": 3857,
+      "hp_code": "400 + random(35)",
+      "frame": 495,
+      "contact_damage_code": "20 + random(4)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        45231,
+        12333
+      ],
+      "script": "scripts/frame_495/PlaceObject2_3857_44/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(7) + 10",
+      "contact_cooldown_code": "random(60) + 30"
+    },
+    {
+      "species": "fort_boss",
+      "label": "br2",
+      "instance": "boss",
+      "depth": 61,
+      "character_id": 3932,
+      "hp_code": "13000 + random(800)",
+      "frame": 495,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        -3107,
+        -196
+      ],
+      "script": "scripts/frame_495/PlaceObject2_3932_61/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "50 + random(6)"
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su1",
+      "instance": "trap1",
+      "depth": 18,
+      "character_id": 3954,
+      "hp_code": "500",
+      "frame": 500,
+      "contact_damage_code": "99999",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        33562,
+        14528
+      ],
+      "script": "scripts/frame_500/PlaceObject2_3954_18/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su1",
+      "instance": "trap2",
+      "depth": 25,
+      "character_id": 3954,
+      "hp_code": "500",
+      "frame": 500,
+      "contact_damage_code": "99999",
+      "matrix": [
+        -1.024322509765625,
+        0.0,
+        0.0,
+        1.0,
+        11963,
+        14523
+      ],
+      "script": "scripts/frame_500/PlaceObject2_3954_25/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su1",
+      "instance": "suj1",
+      "depth": 38,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 500,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        9315,
+        6160
+      ],
+      "script": "scripts/frame_500/PlaceObject2_4009_38/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap1",
+      "depth": 36,
+      "character_id": 3954,
+      "hp_code": "500",
+      "frame": 505,
+      "contact_damage_code": "99999",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        26740,
+        -756
+      ],
+      "script": "scripts/frame_505/PlaceObject2_3954_36/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap2",
+      "depth": 43,
+      "character_id": 3954,
+      "hp_code": "500",
+      "frame": 505,
+      "contact_damage_code": "99999",
+      "matrix": [
+        -1.024322509765625,
+        0.0,
+        0.0,
+        1.0,
+        16036,
+        -5417
+      ],
+      "script": "scripts/frame_505/PlaceObject2_3954_43/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap3",
+      "depth": 50,
+      "character_id": 3954,
+      "hp_code": "500",
+      "frame": 505,
+      "contact_damage_code": "99999",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        26740,
+        -9678
+      ],
+      "script": "scripts/frame_505/PlaceObject2_3954_50/CLIPACTIONRECORD onClipEvent(load).as",
+      "contact_ignores_defense": true
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su2",
+      "instance": "sug1",
+      "depth": 57,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 505,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        12057,
+        5433
+      ],
+      "script": "scripts/frame_505/PlaceObject2_4110_57/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su2",
+      "instance": "sug2",
+      "depth": 67,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 505,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        5319,
+        -14092
+      ],
+      "script": "scripts/frame_505/PlaceObject2_4110_67/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su2",
+      "instance": "suj2",
+      "depth": 77,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 505,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        8673,
+        5504
+      ],
+      "script": "scripts/frame_505/PlaceObject2_4009_77/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_gate_boss",
+      "label": "su3",
+      "instance": "boss",
+      "depth": 18,
+      "character_id": 4273,
+      "hp_code": "25000",
+      "frame": 510,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        15426,
+        3607
+      ],
+      "script": "scripts/frame_510/PlaceObject2_4273_18/CLIPACTIONRECORD onClipEvent(load).as"
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su4",
+      "instance": "sug5",
+      "depth": 30,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 515,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        3449,
+        5325
+      ],
+      "script": "scripts/frame_515/PlaceObject2_4110_30/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su4",
+      "instance": "suj5",
+      "depth": 40,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 515,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        -3114,
+        5436
+      ],
+      "script": "scripts/frame_515/PlaceObject2_4009_40/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su4",
+      "instance": "suj6",
+      "depth": 49,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 515,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        -4715,
+        -2606
+      ],
+      "script": "scripts/frame_515/PlaceObject2_4009_49/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su4",
+      "instance": "sug8",
+      "depth": 58,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 515,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10971,
+        -6609
+      ],
+      "script": "scripts/frame_515/PlaceObject2_4110_58/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_champion",
+      "label": "su5",
+      "instance": "doon1",
+      "depth": 18,
+      "character_id": 4395,
+      "hp_code": "8000 + random(505)",
+      "frame": 520,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        19289,
+        4744
+      ],
+      "script": "scripts/frame_520/PlaceObject2_4395_18/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(3) + 6"
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su5",
+      "instance": "sug3",
+      "depth": 28,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 520,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        16554,
+        5413
+      ],
+      "script": "scripts/frame_520/PlaceObject2_4110_28/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su5",
+      "instance": "sug4",
+      "depth": 38,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "frame": 520,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        25958,
+        5413
+      ],
+      "script": "scripts/frame_520/PlaceObject2_4110_38/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "20 + random(4)",
+      "move_speed_tenths_code": "random(4) + 4"
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su5",
+      "instance": "suj3",
+      "depth": 48,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 520,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10792,
+        5614
+      ],
+      "script": "scripts/frame_520/PlaceObject2_4009_48/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su5",
+      "instance": "suj4",
+      "depth": 57,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "frame": 520,
+      "contact_damage_code": "35 + random(3)",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22975,
+        5434
+      ],
+      "script": "scripts/frame_520/PlaceObject2_4009_57/CLIPACTIONRECORD onClipEvent(load).as",
+      "move_speed_tenths_code": "random(3) + 9",
+      "contact_cooldown_code": "random(50) + 40"
+    },
+    {
+      "species": "citadel_vanguard_boss",
+      "label": "su7",
+      "instance": "boss",
+      "depth": 138,
+      "character_id": 4523,
+      "hp_code": "15000 + random(500)",
+      "frame": 530,
+      "contact_damage_code": null,
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        13913,
+        5581
+      ],
+      "script": "scripts/frame_530/PlaceObject3_4523_138/CLIPACTIONRECORD onClipEvent(load).as",
+      "declared_contact_damage_code": "50 + random(6)"
+    }
+  ],
+  "instances_note": "exact join: FFDec PlaceObject folder (root frame, depth, character) == static_inventory object; hp/mdmg are the AS2 load expressions of that very instance Added harpy/spore rows joined to static_inventory.json by labeled frame, character ID, depth, and instance name; HP expressions transcribed from SWF research.",
+  "contact_cooldown_note": "Per-instance AS2 dm load expression. Original enterFrame clears the contact gate when its periodic d counter reaches dm. The runtime uses that period as the cooldown between successful damage events."
+}

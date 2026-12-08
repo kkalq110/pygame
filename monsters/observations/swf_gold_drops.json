@@ -1,0 +1,5091 @@
+{
+  "schema_version": 1,
+  "generated": "2026-11-28",
+  "owner": "claude p8 (read-only review)",
+  "source": {
+    "swf_sha256": "a0c43cbfff419f8e49e2113aebc9bd055c24f2699e1ddb841bf1bc5cff5afaae",
+    "decompiler": "JPEXS FFDec 26.5.0",
+    "script_root": "scratchpad/as2 (FFDec export, script paths relative to it)",
+    "placement_names": "pygame_제작자료/assets/reference_maps/swf/static_inventory.json"
+  },
+  "pickup_rule": "on death a gold1 coin stays on the corpse; collected once when _root.jut.mom touches it and the corpse is grounded (jp == 0): money += golddrop; log \"<N> gold 를 습득했다\"; then gold1.gotoAndStop(\"먹음\")",
+  "extra_coin_rule": "bosses duplicate _root.don1/_root.don2 on death; each duplicate re-runs load (own random roll), pops up jp=-(3+random(4)) with random x drift, is collected on touch when grounded, removed when camera leaves frame 1",
+  "range_note": "random(N)+K -> [K, K+N-1] inclusive",
+  "status_legend": {
+    "swf_code": "own coin with pickup code",
+    "swf_code_no_own_coin": "golddrop declared but no pickup; only extra coins pay (fy4 big_flower)",
+    "confirmed_no_drop": "golddrop declared, no pickup code, no extra coins -> 0 gold (clg challenge maps)"
+  },
+  "video_evidence": {
+    "fy4 big_flower": "creator_part1 4:02-4:06 Money 502->690 (+188), 4:32-4:36 702->899 (+197); both within 6x don1 [162,216]"
+  },
+  "instances": [
+    {
+      "species": "big_flower",
+      "label": "fy4",
+      "instance": "bossflower",
+      "root_frame": 180,
+      "depth": 12,
+      "character_id": 2564,
+      "hp_code": "220 + random(31)",
+      "own_coin": {
+        "code": "random(15) + 48",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          48,
+          62
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 6,
+          "code": "random(10) + 27",
+          "range_each": [
+            27,
+            36
+          ],
+          "script": "scripts/frame_180/PlaceObject2_2293_30",
+          "source_loop": "while(i < 7) from i=1"
+        }
+      ],
+      "total_range": [
+        162,
+        216
+      ],
+      "status": "swf_code_no_own_coin",
+      "video": "confirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_180/PlaceObject2_2564_12"
+    },
+    {
+      "species": "big_flower",
+      "label": "gs4",
+      "instance": "bossflower",
+      "root_frame": 200,
+      "depth": 12,
+      "character_id": 2564,
+      "hp_code": "280 + random(50)",
+      "own_coin": {
+        "code": "random(20) + 50",
+        "range": [
+          50,
+          69
+        ],
+        "declared_range": [
+          50,
+          69
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 6,
+          "code": "random(10) + 27",
+          "range_each": [
+            27,
+            36
+          ],
+          "script": "scripts/frame_200/PlaceObject2_2293_39",
+          "source_loop": "while(i < 7) from i=1"
+        }
+      ],
+      "total_range": [
+        212,
+        285
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_200/PlaceObject2_2564_12"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap1",
+      "root_frame": 230,
+      "depth": 30,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 40",
+        "range": [
+          40,
+          49
+        ],
+        "declared_range": [
+          40,
+          49
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        49
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2726_30"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap2",
+      "root_frame": 230,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 40",
+        "range": [
+          40,
+          49
+        ],
+        "declared_range": [
+          40,
+          49
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        49
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2726_36"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap3",
+      "root_frame": 230,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 40",
+        "range": [
+          40,
+          49
+        ],
+        "declared_range": [
+          40,
+          49
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        49
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2726_40"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap4",
+      "root_frame": 230,
+      "depth": 44,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          40,
+          50
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        50
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2726_44"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi1",
+      "instance": "hap5",
+      "root_frame": 230,
+      "depth": 48,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2726_48"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap6",
+      "root_frame": 235,
+      "depth": 12,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 26",
+        "range": [
+          26,
+          31
+        ],
+        "declared_range": [
+          26,
+          31
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        26,
+        31
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_235/PlaceObject2_2726_12"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap7",
+      "root_frame": 235,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_235/PlaceObject2_2726_36"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap8",
+      "root_frame": 235,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          40,
+          50
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        50
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_235/PlaceObject2_2726_40"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi2",
+      "instance": "hap9",
+      "root_frame": 235,
+      "depth": 44,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_235/PlaceObject2_2726_44"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi4",
+      "instance": "hap4",
+      "root_frame": 245,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          40,
+          50
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        40,
+        50
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_245/PlaceObject2_2726_36"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "gi4",
+      "instance": "hap5",
+      "root_frame": 245,
+      "depth": 40,
+      "character_id": 2726,
+      "hp_code": "80 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_245/PlaceObject2_2726_40"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap11",
+      "root_frame": 590,
+      "depth": 26,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2726_26"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap12",
+      "root_frame": 590,
+      "depth": 36,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2726_36"
+    },
+    {
+      "species": "canyon_harpy",
+      "label": "clg4",
+      "instance": "hap13",
+      "root_frame": 590,
+      "depth": 32,
+      "character_id": 2726,
+      "hp_code": "1000 + random(10)",
+      "own_coin": {
+        "code": "random(11) + 40",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          40,
+          50
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2726_32"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat1",
+      "root_frame": 215,
+      "depth": 21,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2675_21"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat2",
+      "root_frame": 215,
+      "depth": 25,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2675_25"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat3",
+      "root_frame": 215,
+      "depth": 29,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2675_29"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn3",
+      "instance": "bat4",
+      "root_frame": 215,
+      "depth": 33,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2675_33"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn4",
+      "instance": "bat23",
+      "root_frame": 220,
+      "depth": 24,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_220/PlaceObject2_2675_24"
+    },
+    {
+      "species": "cave_bat",
+      "label": "sn4",
+      "instance": "bat24",
+      "root_frame": 220,
+      "depth": 28,
+      "character_id": 2675,
+      "hp_code": "85 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_220/PlaceObject2_2675_28"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn1",
+      "instance": "gob1",
+      "root_frame": 205,
+      "depth": 20,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_205/PlaceObject2_2649_20"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn1",
+      "instance": "gob2",
+      "root_frame": 205,
+      "depth": 25,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_205/PlaceObject2_2649_25"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob3",
+      "root_frame": 210,
+      "depth": 10,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_210/PlaceObject2_2649_10"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob4",
+      "root_frame": 210,
+      "depth": 15,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_210/PlaceObject2_2649_15"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob5",
+      "root_frame": 210,
+      "depth": 20,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_210/PlaceObject2_2649_20"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob6",
+      "root_frame": 210,
+      "depth": 25,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_210/PlaceObject2_2649_25"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn2",
+      "instance": "gob7",
+      "root_frame": 210,
+      "depth": 30,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_210/PlaceObject2_2649_30"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob10",
+      "root_frame": 215,
+      "depth": 16,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2649_16"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob11",
+      "root_frame": 215,
+      "depth": 42,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2649_42"
+    },
+    {
+      "species": "club_goblin",
+      "label": "sn3",
+      "instance": "gob9",
+      "root_frame": 215,
+      "depth": 37,
+      "character_id": 2649,
+      "hp_code": "120 + random(15)",
+      "own_coin": {
+        "code": "random(10) + 25",
+        "range": [
+          25,
+          34
+        ],
+        "declared_range": [
+          25,
+          34
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        25,
+        34
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_215/PlaceObject2_2649_37"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi1",
+      "instance": "gob4",
+      "root_frame": 230,
+      "depth": 12,
+      "character_id": 2649,
+      "hp_code": "140 + random(25)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2649_12"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi1",
+      "instance": "gob6",
+      "root_frame": 230,
+      "depth": 17,
+      "character_id": 2649,
+      "hp_code": "140 + random(25)",
+      "own_coin": {
+        "code": "random(6) + 35",
+        "range": [
+          35,
+          40
+        ],
+        "declared_range": [
+          35,
+          40
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        40
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_230/PlaceObject2_2649_17"
+    },
+    {
+      "species": "club_goblin",
+      "label": "gi2",
+      "instance": "gob8",
+      "root_frame": 235,
+      "depth": 48,
+      "character_id": 2649,
+      "hp_code": "150 + random(25)",
+      "own_coin": {
+        "code": "random(10) + 35",
+        "range": [
+          35,
+          44
+        ],
+        "declared_range": [
+          35,
+          44
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        44
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_235/PlaceObject2_2649_48"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "d1",
+      "instance": "flower2",
+      "root_frame": 115,
+      "depth": 9,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_115/PlaceObject2_2318_9"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "d2",
+      "instance": "flower2",
+      "root_frame": 120,
+      "depth": 9,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_120/PlaceObject2_2318_9"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower1",
+      "root_frame": 165,
+      "depth": 7,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_165/PlaceObject2_2318_7"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower2",
+      "root_frame": 165,
+      "depth": 11,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_165/PlaceObject2_2318_11"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower3",
+      "root_frame": 165,
+      "depth": 15,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_165/PlaceObject2_2318_15"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower4",
+      "root_frame": 165,
+      "depth": 19,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_165/PlaceObject2_2318_19"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy1",
+      "instance": "flower5",
+      "root_frame": 165,
+      "depth": 23,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_165/PlaceObject2_2318_23"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy4",
+      "instance": "flower21",
+      "root_frame": 180,
+      "depth": 22,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_180/PlaceObject2_2318_22"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "fy4",
+      "instance": "flower31",
+      "root_frame": 180,
+      "depth": 26,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_180/PlaceObject2_2318_26"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "gs4",
+      "instance": "flower21",
+      "root_frame": 200,
+      "depth": 31,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_200/PlaceObject2_2318_31"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "gs4",
+      "instance": "flower31",
+      "root_frame": 200,
+      "depth": 35,
+      "character_id": 2318,
+      "hp_code": "15 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_200/PlaceObject2_2318_35"
+    },
+    {
+      "species": "flower_hopper",
+      "label": "clg2",
+      "instance": "flower",
+      "root_frame": 580,
+      "depth": 17,
+      "character_id": 2318,
+      "hp_code": "1000 + random(5)",
+      "own_coin": {
+        "code": "",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": null,
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_580/PlaceObject2_2318_17"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman1",
+      "root_frame": 170,
+      "depth": 8,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_170/PlaceObject2_2537_8"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman2",
+      "root_frame": 170,
+      "depth": 12,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_170/PlaceObject2_2537_12"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman3",
+      "root_frame": 170,
+      "depth": 16,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_170/PlaceObject2_2537_16"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman4",
+      "root_frame": 170,
+      "depth": 20,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_170/PlaceObject2_2537_20"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy2",
+      "instance": "floman5",
+      "root_frame": 170,
+      "depth": 24,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_170/PlaceObject2_2537_24"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman21",
+      "root_frame": 175,
+      "depth": 20,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2537_20"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman31",
+      "root_frame": 175,
+      "depth": 24,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2537_24"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman41",
+      "root_frame": 175,
+      "depth": 28,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2537_28"
+    },
+    {
+      "species": "flower_man",
+      "label": "fy3",
+      "instance": "floman51",
+      "root_frame": 175,
+      "depth": 32,
+      "character_id": 2537,
+      "hp_code": "28 + random(5)",
+      "own_coin": {
+        "code": "random(5) + 6",
+        "range": [
+          6,
+          10
+        ],
+        "declared_range": [
+          6,
+          10
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        6,
+        10
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2537_32"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap1",
+      "root_frame": 240,
+      "depth": 13,
+      "character_id": 2762,
+      "hp_code": "95 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          50,
+          55
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        50,
+        55
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_240/PlaceObject2_2762_13"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap2",
+      "root_frame": 240,
+      "depth": 36,
+      "character_id": 2762,
+      "hp_code": "95 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          50,
+          55
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        50,
+        55
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_240/PlaceObject2_2762_36"
+    },
+    {
+      "species": "great_harpy",
+      "label": "gi3",
+      "instance": "mhap3",
+      "root_frame": 240,
+      "depth": 40,
+      "character_id": 2762,
+      "hp_code": "95 + random(15)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          50,
+          55
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        50,
+        55
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_240/PlaceObject2_2762_40"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap11",
+      "root_frame": 590,
+      "depth": 22,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2762_22"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap12",
+      "root_frame": 590,
+      "depth": 40,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2762_40"
+    },
+    {
+      "species": "great_harpy",
+      "label": "clg4",
+      "instance": "mhap13",
+      "root_frame": 590,
+      "depth": 44,
+      "character_id": 2762,
+      "hp_code": "1500 + random(10)",
+      "own_coin": {
+        "code": "random(6) + 50",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          50,
+          55
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [],
+      "total_range": [
+        0,
+        0
+      ],
+      "status": "confirmed_no_drop",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_590/PlaceObject2_2762_44"
+    },
+    {
+      "species": "intro_zombie",
+      "label": "d3",
+      "instance": "zombie",
+      "root_frame": 125,
+      "depth": 12,
+      "character_id": 2334,
+      "hp_code": "30",
+      "own_coin": {
+        "code": "random(5) + 5",
+        "range": [
+          5,
+          9
+        ],
+        "declared_range": [
+          5,
+          9
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        5,
+        9
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_125/PlaceObject2_2334_12"
+    },
+    {
+      "species": "intro_zombie",
+      "label": "신대륙",
+      "instance": "zombie",
+      "root_frame": 130,
+      "depth": 12,
+      "character_id": 2334,
+      "hp_code": "5",
+      "own_coin": {
+        "code": "35",
+        "range": [
+          35,
+          35
+        ],
+        "declared_range": [
+          35,
+          35
+        ],
+        "timing": "load",
+        "pickup_code": true,
+        "conditional": "if _global.좀비보물 == true: golddrop + 300 (35 -> 335)"
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        35
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": false,
+      "script": "scripts/frame_130/PlaceObject2_2334_12"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam1",
+      "root_frame": 205,
+      "depth": 8,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "own_coin": {
+        "code": "random(7) + 20",
+        "range": [
+          20,
+          26
+        ],
+        "declared_range": [
+          20,
+          26
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        20,
+        26
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_205/PlaceObject2_2642_8"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam2",
+      "root_frame": 205,
+      "depth": 12,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "own_coin": {
+        "code": "random(7) + 20",
+        "range": [
+          20,
+          26
+        ],
+        "declared_range": [
+          20,
+          26
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        20,
+        26
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_205/PlaceObject2_2642_12"
+    },
+    {
+      "species": "mountain_snake",
+      "label": "sn1",
+      "instance": "bam3",
+      "root_frame": 205,
+      "depth": 16,
+      "character_id": 2642,
+      "hp_code": "100 + random(15)",
+      "own_coin": {
+        "code": "random(7) + 20",
+        "range": [
+          20,
+          26
+        ],
+        "declared_range": [
+          20,
+          26
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        20,
+        26
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_205/PlaceObject2_2642_16"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut1",
+      "root_frame": 190,
+      "depth": 12,
+      "character_id": 2595,
+      "hp_code": "67 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_190/PlaceObject2_2595_12"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut2",
+      "root_frame": 190,
+      "depth": 24,
+      "character_id": 2595,
+      "hp_code": "67 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_190/PlaceObject2_2595_24"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs2",
+      "instance": "busut3",
+      "root_frame": 190,
+      "depth": 28,
+      "character_id": 2595,
+      "hp_code": "55 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_190/PlaceObject2_2595_28"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut21",
+      "root_frame": 195,
+      "depth": 10,
+      "character_id": 2595,
+      "hp_code": "70 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_195/PlaceObject2_2595_10"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut23",
+      "root_frame": 195,
+      "depth": 22,
+      "character_id": 2595,
+      "hp_code": "70 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_195/PlaceObject2_2595_22"
+    },
+    {
+      "species": "mushroom_hopper",
+      "label": "gs3",
+      "instance": "busut24",
+      "root_frame": 195,
+      "depth": 26,
+      "character_id": 2595,
+      "hp_code": "55 + random(10)",
+      "own_coin": {
+        "code": "random(5) + 14",
+        "range": [
+          14,
+          18
+        ],
+        "declared_range": [
+          14,
+          18
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        14,
+        18
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_195/PlaceObject2_2595_26"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "fy3",
+      "instance": "dog1",
+      "root_frame": 175,
+      "depth": 12,
+      "character_id": 2544,
+      "hp_code": "38 + random(6)",
+      "own_coin": {
+        "code": "random(5) + 7",
+        "range": [
+          7,
+          11
+        ],
+        "declared_range": [
+          7,
+          11
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        7,
+        11
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2544_12"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "fy3",
+      "instance": "dog2",
+      "root_frame": 175,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "38 + random(6)",
+      "own_coin": {
+        "code": "random(5) + 7",
+        "range": [
+          7,
+          11
+        ],
+        "declared_range": [
+          7,
+          11
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        7,
+        11
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_175/PlaceObject2_2544_16"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog1",
+      "root_frame": 185,
+      "depth": 12,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_185/PlaceObject2_2544_12"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog2",
+      "root_frame": 185,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_185/PlaceObject2_2544_16"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog3",
+      "root_frame": 185,
+      "depth": 20,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(10) + 35",
+        "range": [
+          35,
+          44
+        ],
+        "declared_range": [
+          35,
+          44
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        35,
+        44
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_185/PlaceObject2_2544_20"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog4",
+      "root_frame": 185,
+      "depth": 24,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_185/PlaceObject2_2544_24"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs1",
+      "instance": "dog5",
+      "root_frame": 185,
+      "depth": 28,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_185/PlaceObject2_2544_28"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs2",
+      "instance": "dog41",
+      "root_frame": 190,
+      "depth": 16,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_190/PlaceObject2_2544_16"
+    },
+    {
+      "species": "quadruped_wolf",
+      "label": "gs2",
+      "instance": "dog51",
+      "root_frame": 190,
+      "depth": 20,
+      "character_id": 2544,
+      "hp_code": "50 + random(10)",
+      "own_coin": {
+        "code": "random(4) + 10",
+        "range": [
+          10,
+          13
+        ],
+        "declared_range": [
+          10,
+          13
+        ],
+        "timing": "on_pickup",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "total_range": [
+        10,
+        13
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_190/PlaceObject2_2544_20"
+    },
+    {
+      "species": "spore_flower",
+      "label": "gs4",
+      "instance": "bossfl2",
+      "root_frame": 200,
+      "depth": 22,
+      "character_id": 2625,
+      "hp_code": "540 + random(51)",
+      "own_coin": {
+        "code": "random(28) + 78",
+        "range": [
+          78,
+          105
+        ],
+        "declared_range": [
+          78,
+          105
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 6,
+          "code": "random(10) + 27",
+          "range_each": [
+            27,
+            36
+          ],
+          "script": "scripts/frame_200/PlaceObject2_2293_39",
+          "source_loop": "while(i < 7) from i=1"
+        },
+        {
+          "clip": "don2",
+          "count": 2,
+          "code": "random(15) + 80",
+          "range_each": [
+            80,
+            94
+          ],
+          "script": "scripts/frame_200/PlaceObject2_2632_43",
+          "source_loop": "while(i < 3) from i=1"
+        }
+      ],
+      "total_range": [
+        400,
+        509
+      ],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "in_runtime_swf_monsters": true,
+      "script": "scripts/frame_200/PlaceObject2_2625_22"
+    },
+    {
+      "species": "vorpal_rabbit",
+      "label": "gs1",
+      "instance": "monti",
+      "depth": 32,
+      "character_id": 2588,
+      "hp_code": "350 + random(31)",
+      "root_frame": 185,
+      "script": "scripts/frame_185/PlaceObject2_2588_32",
+      "in_runtime_swf_monsters": true,
+      "own_coin": {
+        "code": "random(25) + 150",
+        "range": [
+          150,
+          174
+        ],
+        "declared_range": [
+          150,
+          174
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        150,
+        174
+      ]
+    },
+    {
+      "species": "vorpal_rabbit",
+      "label": "sn2",
+      "instance": "monti",
+      "depth": 43,
+      "character_id": 2588,
+      "hp_code": "500 + random(31)",
+      "root_frame": 210,
+      "script": "scripts/frame_210/PlaceObject2_2588_43",
+      "in_runtime_swf_monsters": true,
+      "own_coin": {
+        "code": "random(30) + 200",
+        "range": [
+          200,
+          229
+        ],
+        "declared_range": [
+          200,
+          229
+        ],
+        "timing": "load",
+        "pickup_code": true
+      },
+      "extra_coins": [],
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        200,
+        229
+      ]
+    },
+    {
+      "species": "seokcheonhong",
+      "label": "gi4",
+      "instance": "mhe",
+      "depth": 12,
+      "character_id": 2836,
+      "hp_code": "2200 + random(150)",
+      "root_frame": 245,
+      "script": "scripts/frame_245/PlaceObject2_2836_12",
+      "in_runtime_swf_monsters": true,
+      "own_coin": {
+        "code": "random(100) + 850",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          850,
+          949
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 3,
+          "code": "random(16) + 30",
+          "range_each": [
+            30,
+            45
+          ],
+          "script": "scripts/frame_245/PlaceObject2_2293_71",
+          "source_loop": "while(i < 4) from i=1"
+        },
+        {
+          "clip": "don2",
+          "count": 5,
+          "code": "random(26) + 135",
+          "range_each": [
+            135,
+            160
+          ],
+          "script": "scripts/frame_245/PlaceObject2_2632_75",
+          "source_loop": "while(i < 6) from i=1"
+        }
+      ],
+      "status": "swf_code_no_own_coin",
+      "video": "confirmed_video",
+      "total_range": [
+        765,
+        935
+      ],
+      "video_note": "p8 video audit TG28IjmNvgE episode 5 approx. 6:00 to 6:12: 508 to 1361 (+853)."
+    },
+    {
+      "species": "cult_warden",
+      "label": "감금실",
+      "instance": "gmm",
+      "depth": 22,
+      "character_id": 3152,
+      "hp_code": "1000 + random(150)",
+      "root_frame": 350,
+      "script": "scripts/frame_350/PlaceObject2_3152_22",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        169
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(50) + 120",
+        "range": [
+          120,
+          169
+        ],
+        "declared_range": [
+          120,
+          169
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_boss",
+      "label": "희윤이네",
+      "instance": "boss",
+      "depth": 20,
+      "character_id": 3233,
+      "hp_code": "10000 + random(100)",
+      "root_frame": 355,
+      "script": "scripts/frame_355/PlaceObject2_3233_20",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        500,
+        599
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(100) + 500",
+        "range": [
+          500,
+          599
+        ],
+        "declared_range": [
+          500,
+          599
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog1",
+      "depth": 10,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "root_frame": 415,
+      "script": "scripts/frame_415/PlaceObject2_3377_10",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        65,
+        76
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(12) + 65",
+        "range": [
+          65,
+          76
+        ],
+        "declared_range": [
+          65,
+          76
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog2",
+      "depth": 14,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "root_frame": 415,
+      "script": "scripts/frame_415/PlaceObject2_3377_14",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        65,
+        76
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(12) + 65",
+        "range": [
+          65,
+          76
+        ],
+        "declared_range": [
+          65,
+          76
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_jump_dog",
+      "label": "wt1",
+      "instance": "jumpdog3",
+      "depth": 18,
+      "character_id": 3377,
+      "hp_code": "220 + random(31)",
+      "root_frame": 415,
+      "script": "scripts/frame_415/PlaceObject2_3377_18",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        65,
+        76
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(12) + 65",
+        "range": [
+          65,
+          76
+        ],
+        "declared_range": [
+          65,
+          76
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman1",
+      "depth": 17,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 420,
+      "script": "scripts/frame_420/PlaceObject2_3388_17",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman2",
+      "depth": 22,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 420,
+      "script": "scripts/frame_420/PlaceObject2_3388_22",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman3",
+      "depth": 27,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 420,
+      "script": "scripts/frame_420/PlaceObject2_3388_27",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt2",
+      "instance": "fishman4",
+      "depth": 32,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 420,
+      "script": "scripts/frame_420/PlaceObject2_3388_32",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume1",
+      "depth": 52,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3425_52",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume5",
+      "depth": 64,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3425_64",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume3",
+      "depth": 68,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3425_68",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume4",
+      "depth": 72,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3425_72",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt3",
+      "instance": "mume2",
+      "depth": 76,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3425_76",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt3",
+      "instance": "fishman6",
+      "depth": 80,
+      "character_id": 3388,
+      "hp_code": "250 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3388_80",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        53,
+        62
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 53",
+        "range": [
+          53,
+          62
+        ],
+        "declared_range": [
+          53,
+          62
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt3",
+      "instance": "fishman99",
+      "depth": 85,
+      "character_id": 3388,
+      "hp_code": "250 + random(30)",
+      "root_frame": 425,
+      "script": "scripts/frame_425/PlaceObject2_3388_85",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        53,
+        62
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 53",
+        "range": [
+          53,
+          62
+        ],
+        "declared_range": [
+          53,
+          62
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_ammonite",
+      "label": "wt4",
+      "instance": "ammo1",
+      "depth": 52,
+      "character_id": 3447,
+      "hp_code": "400 + random(50)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3447_52",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        150,
+        179
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(30) + 150",
+        "range": [
+          150,
+          179
+        ],
+        "declared_range": [
+          150,
+          179
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_ammonite",
+      "label": "wt4",
+      "instance": "ammo2",
+      "depth": 57,
+      "character_id": 3447,
+      "hp_code": "400 + random(50)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3447_57",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        150,
+        179
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(30) + 150",
+        "range": [
+          150,
+          179
+        ],
+        "declared_range": [
+          150,
+          179
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt4",
+      "instance": "mume31",
+      "depth": 64,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3425_64",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid",
+      "label": "wt4",
+      "instance": "mume41",
+      "depth": 68,
+      "character_id": 3425,
+      "hp_code": "130 + random(30)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3425_68",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        80,
+        94
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 80",
+        "range": [
+          80,
+          94
+        ],
+        "declared_range": [
+          80,
+          94
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman12",
+      "depth": 72,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3388_72",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman13",
+      "depth": 77,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3388_77",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_fishman",
+      "label": "wt4",
+      "instance": "fishman14",
+      "depth": 82,
+      "character_id": 3388,
+      "hp_code": "250 + random(31)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3388_82",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        75,
+        89
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 75",
+        "range": [
+          75,
+          89
+        ],
+        "declared_range": [
+          75,
+          89
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "lake_mermaid_queen",
+      "label": "wt4",
+      "instance": "mume",
+      "depth": 87,
+      "character_id": 3459,
+      "hp_code": "1900 + random(100)",
+      "root_frame": 430,
+      "script": "scripts/frame_430/PlaceObject2_3459_87",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        1000,
+        1049
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(50) + 1000",
+        "range": [
+          1000,
+          1049
+        ],
+        "declared_range": [
+          1000,
+          1049
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_guard",
+      "label": "교회지하",
+      "instance": "sj1",
+      "depth": 24,
+      "character_id": 3131,
+      "hp_code": "500 + random(150)",
+      "root_frame": 345,
+      "script": "scripts/frame_345/PlaceObject2_3131_24",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        100,
+        149
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(50) + 100",
+        "range": [
+          100,
+          149
+        ],
+        "declared_range": [
+          100,
+          149
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_guard",
+      "label": "교회지하",
+      "instance": "sj2",
+      "depth": 29,
+      "character_id": 3131,
+      "hp_code": "500 + random(150)",
+      "root_frame": 345,
+      "script": "scripts/frame_345/PlaceObject2_3131_29",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        100,
+        149
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(50) + 100",
+        "range": [
+          100,
+          149
+        ],
+        "declared_range": [
+          100,
+          149
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_wraith",
+      "label": "감금실",
+      "instance": "yr1",
+      "depth": 29,
+      "character_id": 3157,
+      "hp_code": "300 + random(50)",
+      "root_frame": 350,
+      "script": "scripts/frame_350/PlaceObject2_3157_29",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        60,
+        69
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 60",
+        "range": [
+          60,
+          69
+        ],
+        "declared_range": [
+          60,
+          69
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_wraith",
+      "label": "감금실",
+      "instance": "yr2",
+      "depth": 33,
+      "character_id": 3157,
+      "hp_code": "300 + random(50)",
+      "root_frame": 350,
+      "script": "scripts/frame_350/PlaceObject2_3157_33",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        60,
+        69
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 60",
+        "range": [
+          60,
+          69
+        ],
+        "declared_range": [
+          60,
+          69
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok1",
+      "depth": 6,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3693_6",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok2",
+      "depth": 12,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3693_12",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok3",
+      "depth": 18,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3693_18",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok4",
+      "depth": 24,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3693_24",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi2",
+      "instance": "jomgok5",
+      "depth": 30,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3693_30",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi2",
+      "instance": "dolman12",
+      "depth": 36,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "root_frame": 470,
+      "script": "scripts/frame_470/PlaceObject2_3703_36",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        134
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 120",
+        "range": [
+          120,
+          134
+        ],
+        "declared_range": [
+          120,
+          134
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo1",
+      "depth": 8,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3727_8",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        189
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 180",
+        "range": [
+          180,
+          189
+        ],
+        "declared_range": [
+          180,
+          189
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo2",
+      "depth": 12,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3727_12",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        189
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 180",
+        "range": [
+          180,
+          189
+        ],
+        "declared_range": [
+          180,
+          189
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi3",
+      "instance": "ddo3",
+      "depth": 16,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3727_16",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        189
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 180",
+        "range": [
+          180,
+          189
+        ],
+        "declared_range": [
+          180,
+          189
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi3",
+      "instance": "dolman1",
+      "depth": 20,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3703_20",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        140,
+        154
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 140",
+        "range": [
+          140,
+          154
+        ],
+        "declared_range": [
+          140,
+          154
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi3",
+      "instance": "dolman2",
+      "depth": 24,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3703_24",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        140,
+        154
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 140",
+        "range": [
+          140,
+          154
+        ],
+        "declared_range": [
+          140,
+          154
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi3",
+      "instance": "yr3",
+      "depth": 28,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "root_frame": 475,
+      "script": "scripts/frame_475/PlaceObject2_3157_28",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        230,
+        239
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 230",
+        "range": [
+          230,
+          239
+        ],
+        "declared_range": [
+          230,
+          239
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi4",
+      "instance": "ddo4",
+      "depth": 7,
+      "character_id": 3727,
+      "hp_code": "250 + random(20)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3727_7",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        189
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 180",
+        "range": [
+          180,
+          189
+        ],
+        "declared_range": [
+          180,
+          189
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_wraith",
+      "label": "mi4",
+      "instance": "ddo5",
+      "depth": 11,
+      "character_id": 3727,
+      "hp_code": "250 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3727_11",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        189
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 180",
+        "range": [
+          180,
+          189
+        ],
+        "declared_range": [
+          180,
+          189
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi4",
+      "instance": "dolman3",
+      "depth": 15,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3703_15",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        140,
+        154
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 140",
+        "range": [
+          140,
+          154
+        ],
+        "declared_range": [
+          140,
+          154
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi4",
+      "instance": "yr1",
+      "depth": 19,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3157_19",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        210,
+        219
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 210",
+        "range": [
+          210,
+          219
+        ],
+        "declared_range": [
+          210,
+          219
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "cult_wraith",
+      "label": "mi4",
+      "instance": "yr2",
+      "depth": 23,
+      "character_id": 3157,
+      "hp_code": "200 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3157_23",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        220,
+        229
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(10) + 220",
+        "range": [
+          220,
+          229
+        ],
+        "declared_range": [
+          220,
+          229
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_roller",
+      "label": "mi4",
+      "instance": "dolman43",
+      "depth": 27,
+      "character_id": 3703,
+      "hp_code": "400 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3703_27",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        140,
+        154
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(15) + 140",
+        "range": [
+          140,
+          154
+        ],
+        "declared_range": [
+          140,
+          154
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_scout",
+      "label": "mi4",
+      "instance": "jomgok11",
+      "depth": 31,
+      "character_id": 3693,
+      "hp_code": "350 + random(50)",
+      "root_frame": 480,
+      "script": "scripts/frame_480/PlaceObject2_3693_31",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "video": "unconfirmed_video",
+      "total_range": [
+        120,
+        144
+      ],
+      "extra_coins": [],
+      "own_coin": {
+        "code": "random(25) + 120",
+        "range": [
+          120,
+          144
+        ],
+        "declared_range": [
+          120,
+          144
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "mine_boss",
+      "label": "mi5",
+      "instance": "boss",
+      "depth": 9,
+      "character_id": 3775,
+      "hp_code": "9000 + random(1000)",
+      "root_frame": 485,
+      "script": "scripts/frame_485/PlaceObject2_3775_9",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code_no_own_coin",
+      "video": "unconfirmed_video",
+      "total_range": [
+        3680,
+        4046
+      ],
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 4,
+          "code": "random(16) + 65",
+          "range_each": [
+            65,
+            80
+          ],
+          "script": "scripts/frame_485/PlaceObject2_2293_25",
+          "source_loop": "while(i < 5) from i=1"
+        },
+        {
+          "clip": "don2",
+          "count": 9,
+          "code": "random(35) + 380",
+          "range_each": [
+            380,
+            414
+          ],
+          "script": "scripts/frame_485/PlaceObject2_2632_29",
+          "source_loop": "while(i < 10) from i=1"
+        }
+      ],
+      "own_coin": {
+        "code": "random(100) + 500",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          500,
+          599
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "lake_moray",
+      "label": "wt5",
+      "instance": "boss",
+      "depth": 3,
+      "character_id": 3518,
+      "hp_code": "5600 + random(300)",
+      "root_frame": 435,
+      "script": "scripts/DefineSprite_3521/frame_1/PlaceObject2_3518_3",
+      "in_runtime_swf_monsters": true,
+      "video": "unconfirmed_video",
+      "status": "swf_code_no_own_coin",
+      "own_coin": {
+        "code": "random(300) + 1200",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          1200,
+          1499
+        ],
+        "timing": "load",
+        "pickup_code": false
+      },
+      "total_range": [
+        3450,
+        3831
+      ],
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 5,
+          "code": "random(16) + 60",
+          "range_each": [
+            60,
+            75
+          ],
+          "script": "scripts/frame_435/PlaceObject2_2293_55",
+          "source_loop": "while(i < 6) from i=1"
+        },
+        {
+          "clip": "don2",
+          "count": 9,
+          "code": "random(35) + 350",
+          "range_each": [
+            350,
+            384
+          ],
+          "script": "scripts/frame_435/PlaceObject2_2632_59",
+          "source_loop": "while(i < 10) from i=1"
+        }
+      ]
+    },
+    {
+      "species": "fort_hexer",
+      "label": "br2",
+      "instance": "hokb",
+      "depth": 32,
+      "character_id": 3837,
+      "hp_code": "250 + random(30)",
+      "root_frame": 495,
+      "script": "scripts/frame_495/PlaceObject2_3837_32",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        230,
+        264
+      ],
+      "own_coin": {
+        "code": "random(35) + 230",
+        "range": [
+          230,
+          264
+        ],
+        "declared_range": [
+          230,
+          264
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "fort_soldier",
+      "label": "br2",
+      "instance": "ok",
+      "depth": 40,
+      "character_id": 3843,
+      "hp_code": "530 + random(37)",
+      "root_frame": 495,
+      "script": "scripts/frame_495/PlaceObject2_3843_40",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        214
+      ],
+      "own_coin": {
+        "code": "random(35) + 180",
+        "range": [
+          180,
+          214
+        ],
+        "declared_range": [
+          180,
+          214
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "fort_raider",
+      "label": "br2",
+      "instance": "kok",
+      "depth": 44,
+      "character_id": 3857,
+      "hp_code": "400 + random(35)",
+      "root_frame": 495,
+      "script": "scripts/frame_495/PlaceObject2_3857_44",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        180,
+        214
+      ],
+      "own_coin": {
+        "code": "random(35) + 180",
+        "range": [
+          180,
+          214
+        ],
+        "declared_range": [
+          180,
+          214
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "fort_boss",
+      "label": "br2",
+      "instance": "boss",
+      "depth": 61,
+      "character_id": 3932,
+      "hp_code": "13000 + random(800)",
+      "root_frame": 495,
+      "script": "scripts/frame_495/PlaceObject2_3932_61",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code_no_own_coin",
+      "extra_coins": [
+        {
+          "clip": "don1",
+          "count": 7,
+          "code": "random(16) + 70",
+          "range_each": [
+            70,
+            85
+          ],
+          "script": "scripts/frame_495/PlaceObject2_2293_51",
+          "source_loop": "while(i < 8) from i=1"
+        },
+        {
+          "clip": "don2",
+          "count": 10,
+          "code": "random(35) + 400",
+          "range_each": [
+            400,
+            434
+          ],
+          "script": "scripts/frame_495/PlaceObject2_2632_55",
+          "source_loop": "while(i < 11) from i=1"
+        }
+      ],
+      "video": "unconfirmed_video",
+      "total_range": [
+        4490,
+        4935
+      ],
+      "own_coin": {
+        "code": "random(100) + 500",
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          500,
+          599
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su1",
+      "instance": "trap1",
+      "depth": 18,
+      "character_id": 3954,
+      "hp_code": "500",
+      "root_frame": 500,
+      "script": "scripts/frame_500/PlaceObject2_3954_18",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su1",
+      "instance": "trap2",
+      "depth": 25,
+      "character_id": 3954,
+      "hp_code": "500",
+      "root_frame": 500,
+      "script": "scripts/frame_500/PlaceObject2_3954_25",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su1",
+      "instance": "suj1",
+      "depth": 38,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 500,
+      "script": "scripts/frame_500/PlaceObject2_4009_38",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        340,
+        364
+      ],
+      "own_coin": {
+        "code": "random(25) + 340",
+        "range": [
+          340,
+          364
+        ],
+        "declared_range": [
+          340,
+          364
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap1",
+      "depth": 36,
+      "character_id": 3954,
+      "hp_code": "500",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_3954_36",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap2",
+      "depth": 43,
+      "character_id": 3954,
+      "hp_code": "500",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_3954_43",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_trap",
+      "label": "su2",
+      "instance": "trap3",
+      "depth": 50,
+      "character_id": 3954,
+      "hp_code": "500",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_3954_50",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su2",
+      "instance": "sug1",
+      "depth": 57,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_4110_57",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su2",
+      "instance": "sug2",
+      "depth": 67,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_4110_67",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su2",
+      "instance": "suj2",
+      "depth": 77,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 505,
+      "script": "scripts/frame_505/PlaceObject2_4009_77",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        340,
+        364
+      ],
+      "own_coin": {
+        "code": "random(25) + 340",
+        "range": [
+          340,
+          364
+        ],
+        "declared_range": [
+          340,
+          364
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_gate_boss",
+      "label": "su3",
+      "instance": "boss",
+      "depth": 18,
+      "character_id": 4273,
+      "hp_code": "25000",
+      "root_frame": 510,
+      "script": "scripts/frame_510/PlaceObject2_4273_18",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su4",
+      "instance": "sug5",
+      "depth": 30,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 515,
+      "script": "scripts/frame_515/PlaceObject2_4110_30",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su4",
+      "instance": "suj5",
+      "depth": 40,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 515,
+      "script": "scripts/frame_515/PlaceObject2_4009_40",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        360,
+        384
+      ],
+      "own_coin": {
+        "code": "random(25) + 360",
+        "range": [
+          360,
+          384
+        ],
+        "declared_range": [
+          360,
+          384
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su4",
+      "instance": "suj6",
+      "depth": 49,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 515,
+      "script": "scripts/frame_515/PlaceObject2_4009_49",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        360,
+        384
+      ],
+      "own_coin": {
+        "code": "random(25) + 360",
+        "range": [
+          360,
+          384
+        ],
+        "declared_range": [
+          360,
+          384
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su4",
+      "instance": "sug8",
+      "depth": 58,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 515,
+      "script": "scripts/frame_515/PlaceObject2_4110_58",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_champion",
+      "label": "su5",
+      "instance": "doon1",
+      "depth": 18,
+      "character_id": 4395,
+      "hp_code": "8000 + random(505)",
+      "root_frame": 520,
+      "script": "scripts/frame_520/PlaceObject2_4395_18",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        4000,
+        4034
+      ],
+      "own_coin": {
+        "code": "random(35) + 4000",
+        "range": [
+          4000,
+          4034
+        ],
+        "declared_range": [
+          4000,
+          4034
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su5",
+      "instance": "sug3",
+      "depth": 28,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 520,
+      "script": "scripts/frame_520/PlaceObject2_4110_28",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_heavy",
+      "label": "su5",
+      "instance": "sug4",
+      "depth": 38,
+      "character_id": 4110,
+      "hp_code": "1400 + random(35)",
+      "root_frame": 520,
+      "script": "scripts/frame_520/PlaceObject2_4110_38",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        400,
+        424
+      ],
+      "own_coin": {
+        "code": "random(25) + 400",
+        "range": [
+          400,
+          424
+        ],
+        "declared_range": [
+          400,
+          424
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su5",
+      "instance": "suj3",
+      "depth": 48,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 520,
+      "script": "scripts/frame_520/PlaceObject2_4009_48",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        360,
+        384
+      ],
+      "own_coin": {
+        "code": "random(25) + 360",
+        "range": [
+          360,
+          384
+        ],
+        "declared_range": [
+          360,
+          384
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_sentinel",
+      "label": "su5",
+      "instance": "suj4",
+      "depth": 57,
+      "character_id": 4009,
+      "hp_code": "800 + random(100)",
+      "root_frame": 520,
+      "script": "scripts/frame_520/PlaceObject2_4009_57",
+      "in_runtime_swf_monsters": true,
+      "status": "swf_code",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        360,
+        384
+      ],
+      "own_coin": {
+        "code": "random(25) + 360",
+        "range": [
+          360,
+          384
+        ],
+        "declared_range": [
+          360,
+          384
+        ],
+        "timing": "load",
+        "pickup_code": true
+      }
+    },
+    {
+      "species": "citadel_vanguard_boss",
+      "label": "su7",
+      "instance": "boss",
+      "depth": 138,
+      "character_id": 4523,
+      "hp_code": "15000 + random(500)",
+      "root_frame": 530,
+      "script": "scripts/frame_530/PlaceObject3_4523_138",
+      "in_runtime_swf_monsters": true,
+      "status": "confirmed_no_drop",
+      "extra_coins": [],
+      "video": "unconfirmed_video",
+      "total_range": [
+        0,
+        0
+      ],
+      "own_coin": {
+        "code": null,
+        "range": [
+          0,
+          0
+        ],
+        "declared_range": [
+          0,
+          0
+        ],
+        "timing": "load",
+        "pickup_code": false
+      }
+    }
+  ]
+}
